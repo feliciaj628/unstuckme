@@ -817,32 +817,6 @@
   opacity: 0.6;
 }
 
-/* pearl: faint lilac-to-mint iridescence - graphite-violet buttons */
-[data-theme="pearl"] {
-  --bg: #e7efec;
-  --bg-1: #eeecf3;
-  --bg-3: #d8e2de;
-  --card-tint: rgb(252 252 253);
-  --card-alpha: 0.62;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(252 252 253 / 0.78);
-  --pill-hover: rgb(252 252 253 / 0.96);
-  --panel-bg: rgb(252 252 253 / 0.92);
-  --chip-bg: rgb(252 252 253 / 0.85);
-  --field-border: color-mix(in oklch, var(--bg) 55%, var(--btn-base));
-  --text-main: #34374a;
-  --text-soft: color-mix(in oklch, #34374a 78%, white);
-  --text-faint: color-mix(in oklch, #34374a 59%, white);
-  --overlay-bg: rgb(252 252 253 / 0.8);
-  --nav-active: #8b7b99;
-  --nav-text: #44475e;
-  --title-text: #44475e;
-  --title-base: #44475e;
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #4a4e6a;
-}
-
 /* paper: cream writing paper - ruled lines, ink-blue title and buttons */
 [data-theme="paper"] {
   --bg: #ece4d2;
@@ -875,41 +849,191 @@
   --bloom-2: rgb(255 255 255 / 0);
 }
 
-/* blanket: wrapped in an off-white knit throw - oat-cream sheet, chunky
-   knit stitches, soft folds draped in from the edges, pillowy cards */
-[data-theme="blanket"] {
-  --bg: #f1ebe1;
-  --bg-1: #faf7f1;
-  --bg-3: #e9e0d2;
-  --card-tint: rgb(255 253 249);
+
+/* ---- halloween (seasonal) ----
+   boneyard / witchy / haunted are dark (they join the dark variant lists);
+   pumpkinpatch / cobweb / candycorn are light with dark ink titles.
+   decorations live under "halloween decorations" below. */
+
+/* boneyard: midnight crypt — charcoal page, scattered skulls and crossed
+   bones, a skeleton dangling on a thread; bone-white accent */
+[data-theme="boneyard"] {
+  --bg: #1f1c24;
+  --bg-1: #121016;
+  --bg-2: #1f1c24;
+  --bg-3: #2c2733;
+  --card-tint: rgb(38 34 44);
+  --card-alpha: 0.62;
+  --card-border: rgb(230 220 196 / 0.22);
+  --pill-bg: rgb(56 50 64 / 0.65);
+  --pill-hover: rgb(74 66 84 / 0.85);
+  --panel-bg: rgb(30 27 35 / 0.95);
+  --chip-bg: rgb(56 50 64 / 0.7);
+  --field-border: #4d4558;
+  --text-main: #ebe4d4;
+  --text-soft: #c9c0ae;
+  --text-faint: #a39a8a;
+  --overlay-bg: rgb(10 8 12 / 0.78);
+  --nav-active: #e8dcc0;
+  --nav-text: #ebe4d4;
+  --title-text: color-mix(in oklch, #f5efe2 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f5efe2 72%, var(--nav-active));
+  --btn-base: #e2d6b8;
+  --bloom-1: rgb(230 220 196 / 0.08);
+  --bloom-2: rgb(150 130 180 / 0.08);
+  --bone-opacity: 0.16;
+}
+
+/* witchy: witch's brew — deep violet night, a full moon with a witch
+   crossing it, a bubbling cauldron, potion-green accent */
+[data-theme="witchy"] {
+  --bg: #2a1640;
+  --bg-1: #140a22;
+  --bg-2: #2a1640;
+  --bg-3: #3a1f52;
+  --card-tint: rgb(44 26 64);
+  --card-alpha: 0.6;
+  --card-border: rgb(160 230 120 / 0.25);
+  --pill-bg: rgb(62 38 88 / 0.65);
+  --pill-hover: rgb(80 50 110 / 0.85);
+  --panel-bg: rgb(34 20 50 / 0.95);
+  --chip-bg: rgb(62 38 88 / 0.7);
+  --field-border: #573a7a;
+  --text-main: #ece0f6;
+  --text-soft: #c8b6dc;
+  --text-faint: #a38fba;
+  --overlay-bg: rgb(14 6 24 / 0.78);
+  --nav-active: #9be877;
+  --nav-text: #ece0f6;
+  --title-text: color-mix(in oklch, #f2eafa 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f2eafa 72%, var(--nav-active));
+  --btn-base: #8fdc6a;
+  --bloom-1: rgb(143 220 106 / 0.14);
+  --bloom-2: rgb(170 110 230 / 0.14);
+  --witch-opacity: 0.9;
+}
+
+/* haunted: foggy graveyard — cold blue-slate night, little ghosts floating
+   up through the page, mist pooling at the bottom; ectoplasm-cyan accent */
+[data-theme="haunted"] {
+  --bg: #1c2a33;
+  --bg-1: #0f171d;
+  --bg-2: #1c2a33;
+  --bg-3: #283a44;
+  --card-tint: rgb(32 46 56);
+  --card-alpha: 0.6;
+  --card-border: rgb(200 235 240 / 0.25);
+  --pill-bg: rgb(46 64 76 / 0.65);
+  --pill-hover: rgb(60 82 96 / 0.85);
+  --panel-bg: rgb(24 36 44 / 0.95);
+  --chip-bg: rgb(46 64 76 / 0.7);
+  --field-border: #3e5867;
+  --text-main: #e0edf0;
+  --text-soft: #b8cdd3;
+  --text-faint: #93aab2;
+  --overlay-bg: rgb(8 14 18 / 0.78);
+  --nav-active: #bfeff2;
+  --nav-text: #e0edf0;
+  --title-text: color-mix(in oklch, #eef8fa 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #eef8fa 72%, var(--nav-active));
+  --btn-base: #9fdfe6;
+  --bloom-1: rgb(160 225 235 / 0.12);
+  --bloom-2: rgb(200 240 245 / 0.08);
+  --ghost-opacity: 0.32;
+}
+
+/* pumpkin patch: warm oat-beige page with small pumpkins scattered across
+   it, cream cards, burnt-orange accent and brown ink */
+[data-theme="pumpkinpatch"] {
+  --bg: #efe4d0;
+  --bg-1: #f8f1e4;
+  --bg-3: #e6d6bc;
+  --card-tint: rgb(255 250 241);
   --card-alpha: 0.74;
   --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
   --card-border: rgb(255 255 255 / 0.9);
-  --pill-bg: rgb(255 253 249 / 0.8);
-  --pill-hover: rgb(255 253 249 / 0.97);
-  --panel-bg: rgb(255 253 249 / 0.94);
-  --chip-bg: rgb(250 246 239 / 0.9);
-  --field-border: #e2d6c4;
-  --text-main: #4a4038;
-  --text-soft: color-mix(in oklch, #4a4038 80%, white);
-  --text-faint: color-mix(in oklch, #4a4038 60%, white);
-  --overlay-bg: rgb(255 253 249 / 0.8);
-  --nav-active: #8c6c55;
-  --nav-text: #4a4038;
-  --title-text: #7a6250;
-  --title-base: #7a6250;
+  --pill-bg: rgb(255 250 241 / 0.8);
+  --pill-hover: rgb(255 250 241 / 0.97);
+  --panel-bg: rgb(255 250 242 / 0.95);
+  --chip-bg: rgb(250 240 224 / 0.9);
+  --field-border: #e2cba8;
+  --text-main: #45301f;
+  --text-soft: color-mix(in oklch, #45301f 82%, white);
+  --text-faint: color-mix(in oklch, #45301f 62%, white);
+  --overlay-bg: rgb(255 250 241 / 0.8);
+  --nav-active: #a8461a;
+  --nav-text: #45301f;
+  --title-text: #9a3f14;
+  --title-base: #9a3f14;
   --title-shadow: rgb(255 255 255 / 0.95);
-  --btn-base: #8a7060;
-  --shadow-tint: #6b5848;
-  /* stitch + fold strength - variants change these, not the cream */
-  --knit-opacity: 0.55;
-  --fold-opacity: 0.75;
-  /* button-color blooms read as a stain on cream; keep only warm light */
-  --bloom-1: rgb(255 248 236 / 0.5);
-  --bloom-2: rgb(255 255 255 / 0);
+  --btn-base: #b0491a;
+  --shadow-tint: #6b4a30;
+  /* button-color blooms stain the beige; keep a warm harvest glow */
+  --bloom-1: rgb(240 150 70 / 0.16);
+  --bloom-2: rgb(255 248 236 / 0);
+  --pumpkin-opacity: 0.7;
 }
 
+/* cobweb: dusty attic — pale mist-gray page, cobwebs strung across the top
+   corners and spiders dangling on threads; deep crimson accent */
+[data-theme="cobweb"] {
+  --bg: #dcd8e0;
+  --bg-1: #efedf2;
+  --bg-3: #cbc6d2;
+  --card-tint: rgb(250 249 252);
+  --card-alpha: 0.68;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.72);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(250 249 252 / 0.95);
+  --chip-bg: rgb(240 237 244 / 0.9);
+  --field-border: #bdb5c6;
+  --text-main: #2b2433;
+  --text-soft: #463d50;
+  --text-faint: #6a6174;
+  --overlay-bg: rgb(245 243 248 / 0.82);
+  --nav-active: #8e1f3a;
+  --nav-text: #2b2433;
+  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #8e1f3a;
+  --shadow-tint: #2b2433;
+  --bloom-1: rgb(255 255 255 / 0.25);
+  --bloom-2: rgb(255 255 255 / 0);
+  --web-opacity: 0.55;
+}
 
+/* candy corn: the classic stripes top to bottom — cream sky, butter-yellow
+   middle, orange at the bottom, with candy corns scattered around */
+[data-theme="candycorn"] {
+  --bg: #ffd27a;
+  --bg-1: #fff6e2;
+  --bg-2: #ffd27a;
+  --bg-3: #f6a04d;
+  --card-tint: rgb(255 251 242);
+  --card-alpha: 0.74;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 251 242 / 0.8);
+  --pill-hover: rgb(255 251 242 / 0.97);
+  --panel-bg: rgb(255 251 242 / 0.95);
+  --chip-bg: rgb(255 243 220 / 0.9);
+  --field-border: #ecc27c;
+  --text-main: #4a2a10;
+  --text-soft: #5e3a1c;
+  --text-faint: #7d5634;
+  --overlay-bg: rgb(255 249 236 / 0.82);
+  --nav-active: #a8420a;
+  --nav-text: #4a2a10;
+  --title-base: #a8420a;
+  --title-shadow: rgb(255 255 255 / 0.95);
+  --btn-base: #b9500e;
+  --shadow-tint: #7a3a0c;
+  --bloom-1: rgb(255 255 255 / 0.2);
+  --bloom-2: rgb(255 255 255 / 0);
+  --candy-opacity: 0.75;
+}
 
 [data-theme="night"] {
   --bg: #1e293b;
@@ -1056,6 +1180,9 @@
 [data-theme="moonlit"][data-variant="faded"],
 [data-theme="winter"][data-variant="faded"],
 [data-theme="twilight"][data-variant="faded"],
+[data-theme="boneyard"][data-variant="faded"],
+[data-theme="witchy"][data-variant="faded"],
+[data-theme="haunted"][data-variant="faded"],
 [data-theme="lumen"][data-variant="faded"] {
   --bg-1: color-mix(in oklch, var(--bg) 82%, #64748b);
   --bg-2: color-mix(in oklch, var(--bg) 78%, #64748b);
@@ -1077,6 +1204,9 @@
 [data-theme="moonlit"][data-variant="vivid"],
 [data-theme="winter"][data-variant="vivid"],
 [data-theme="twilight"][data-variant="vivid"],
+[data-theme="boneyard"][data-variant="vivid"],
+[data-theme="witchy"][data-variant="vivid"],
+[data-theme="haunted"][data-variant="vivid"],
 [data-theme="lumen"][data-variant="vivid"] {
   --bg-1: color-mix(in oklch, var(--bg) 70%, #02040a);
   --bg-2: color-mix(in oklch, var(--bg) 62%, #02040a);
@@ -1091,78 +1221,6 @@
   --aurora-opacity: 1;
 }
 
-/* coffee: espresso-dark page (deep roast at the top warming to a
-   milk-chocolate crema at the bottom) under light latte cards with
-   espresso ink. nav + titles sit on the dark page, so they're light
-   foam/caramel; card content stays dark-on-light. */
-[data-theme="coffee"] {
-  --bg: #3b2519;
-  --bg-1: #2a1a12;
-  --bg-2: #3b2519;
-  --bg-3: #5a3a28;
-  --card-tint: rgb(250 242 230);
-  /* translucent latte glass: the roast shows through, but the cream still
-     reads as cream. with the deepened espresso ink below, hint text stays
-     >= 4.5:1 on the lightest page stop */
-  --card-alpha: 0.7;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  /* light foam rim on cards, like the white rim on the light themes (warm
-     cream instead of pure white). caramel stays on buttons, the active nav
-     link, focus rings and the title bar. */
-  --caramel: #c89a6a;
-  --card-border: rgb(255 244 228 / 0.8);
-  --pill-bg: rgb(236 222 204 / 0.7);
-  --pill-hover: rgb(228 210 188 / 0.9);
-  --panel-bg: rgb(250 243 233 / 0.97);
-  --chip-bg: rgb(238 226 210 / 0.9);
-  --field-border: #c9a27c;
-  --text-main: #140b06;
-  --text-soft: #2a1911;
-  --text-faint: #4a3326;
-  --overlay-bg: rgb(30 18 12 / 0.7);
-  --nav-active: #f0c68e;
-  --nav-text: #f3e6d6;
-  --title-base: #f6ead8;
-  --page-link: var(--nav-text);
-  --btn-base: #5a3620;
-  --shadow-tint: #120a06;
-  /* title glow + accent bar in caramel rather than the dark button brown */
-  --title-edge: var(--caramel);
-  --title-edge-deep: #1a0f09;
-  /* warm crema glow low on the page instead of a button-color bloom */
-  --bloom-1: rgb(200 140 90 / 0.22);
-  --bloom-2: rgb(240 200 150 / 0.1);
-}
-
-/* faded: lighter roast - top stays dark enough for the light nav/title */
-[data-theme="coffee"][data-variant="faded"] {
-  --bg-1: #3e2a1f;
-  --bg-2: #52372a;
-  --bg-3: #74523d;
-  --title-text: var(--title-base);
-  --title-shadow: initial;
-  --btn-bottom: var(--btn-base);
-  --btn-top: color-mix(in oklch, var(--btn-base) 88%, white);
-}
-
-/* vivid: dark roast */
-[data-theme="coffee"][data-variant="vivid"] {
-  --bg-1: #1c110b;
-  --bg-2: #2c1b12;
-  --bg-3: #4a2f20;
-}
-
-/* the nav sits on the dark page, not on a card: give its pills (active
-   link, hover, calm-mode chip) a dark roast glass instead of the light
-   card pill, so caramel/foam text keeps its contrast */
-[data-theme="coffee"] nav .pill,
-[data-theme="coffee"] nav .hover\:pill:hover {
-  background-color: rgb(255 236 214 / 0.12);
-}
-
-[data-theme="coffee"] .calm-chip {
-  background-color: rgb(255 236 214 / 0.12);
-}
 
 /* pink sunset's nav sits on the violet top of its sky with light ink; a
    light glass under the calm chip would erase it, so it gets a dusky one */
@@ -1170,55 +1228,7 @@
   background-color: rgb(40 12 45 / 0.28);
 }
 
-/* caramel accents: a thin caramel ring on the active nav link, a caramel
-   rim + inner highlight on buttons, and a caramel title bar */
-[data-theme="coffee"] nav .pill {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--caramel) 65%, transparent);
-}
 
-[data-theme="coffee"] .button {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--caramel) 75%, transparent),
-    inset 0 1px 0 rgb(255 225 190 / 0.3),
-    0 3px 8px color-mix(in srgb, var(--shadow-tint) 35%, transparent);
-}
-
-[data-theme="coffee"] .title-accent {
-  background: linear-gradient(90deg, transparent, #e2b98a 25%, var(--caramel) 75%, transparent);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--caramel) 50%, transparent);
-}
-
-[data-theme="coffee"] .field:focus {
-  border-color: var(--caramel);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--caramel) 30%, transparent);
-}
-
-/* bingo squares, popovers: theme-tinted borders read as caramel here */
-[data-theme="coffee"] :is(.pill, .panel).border {
-  border-color: color-mix(in srgb, var(--caramel) 45%, transparent);
-}
-
-
-/* glossy latte glass: a soft light sheen across the top of each card, over
-   the card's own background so the cream still shows. background-image sits
-   above background-color, so the translucent fill underneath is untouched. */
-[data-theme="coffee"] .card {
-  background-image: linear-gradient(
-    170deg,
-    rgb(255 250 242 / 0.55) 0%,
-    rgb(255 250 242 / 0.12) 38%,
-    transparent 60%
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 245 230 / 0.85),
-    inset 0 0 0 1px rgb(255 240 220 / 0.18),
-    0 12px 32px color-mix(in srgb, var(--shadow-tint) 35%, transparent),
-    0 2px 6px color-mix(in srgb, var(--shadow-tint) 20%, transparent);
-}
-
-[data-calm="true"][data-theme="coffee"] .card {
-  background-image: none;
-}
 
 /* pink sunset (premium): dusky-violet sky overhead melting through hot pink
    into a golden horizon. the top of the page is dark, so nav + titles are
@@ -1525,75 +1535,6 @@ body {
   --line-opacity: 0.38;
 }
 
-/* blanket knit: stockinette - rows of V stitches (two leaning yarn loops,
-   lit on top, oat-shaded below) that nest into the row beneath, scaled up
-   like a chunky throw. static. */
-[data-theme="blanket"]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--knit-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cdefs%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fffefb'/%3E%3Cstop offset='1' stop-color='%23efe6d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23y)' stroke='%23a8927a' stroke-opacity='0.4' stroke-width='0.9'%3E%3Cellipse cx='6.5' cy='-10' rx='5.6' ry='11.5' transform='rotate(-24 6.5 -10)'/%3E%3Cellipse cx='17.5' cy='-10' rx='5.6' ry='11.5' transform='rotate(24 17.5 -10)'/%3E%3Cellipse cx='6.5' cy='10' rx='5.6' ry='11.5' transform='rotate(-24 6.5 10)'/%3E%3Cellipse cx='17.5' cy='10' rx='5.6' ry='11.5' transform='rotate(24 17.5 10)'/%3E%3Cellipse cx='6.5' cy='30' rx='5.6' ry='11.5' transform='rotate(-24 6.5 30)'/%3E%3Cellipse cx='17.5' cy='30' rx='5.6' ry='11.5' transform='rotate(24 17.5 30)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 36px 30px;
-}
-
-/* blanket folds: the throw tucked around you - deep soft creases down both
-   sides, a rolled edge along the top, a highlight on each fold's crest */
-[data-theme="blanket"]::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--fold-opacity);
-  background:
-    /* left wrap: shadow at the edge, lit crest, shadowed crease inside */
-    linear-gradient(90deg,
-      rgb(140 115 90 / 0.22) 0,
-      rgb(255 252 245 / 0.55) 3.5%,
-      rgb(160 135 108 / 0.14) 7%,
-      rgb(255 252 245 / 0.35) 9.5%,
-      transparent 14%),
-    /* right wrap, mirrored */
-    linear-gradient(270deg,
-      rgb(140 115 90 / 0.22) 0,
-      rgb(255 252 245 / 0.55) 3.5%,
-      rgb(160 135 108 / 0.14) 7%,
-      rgb(255 252 245 / 0.35) 9.5%,
-      transparent 14%),
-    /* rolled top edge, like the blanket pulled up to your chin */
-    linear-gradient(180deg,
-      rgb(140 115 90 / 0.12) 0,
-      rgb(255 252 245 / 0.5) 18px,
-      transparent 60px),
-    /* soft warmth pooling at the bottom where it's bunched up */
-    radial-gradient(120% 30% at 50% 108%, rgb(170 145 115 / 0.16), transparent 70%);
-}
-
-/* intensity = how chunky/deep the knit reads; the cream stays put */
-[data-theme="blanket"][data-variant="faded"] {
-  --bg-1: #fbf9f4;
-  --bg-2: #f3eee6;
-  --bg-3: #ece5d9;
-  --knit-opacity: 0.3;
-  --fold-opacity: 0.45;
-  /* soften toward the cream rather than the generic cool gray */
-  --btn-bottom: color-mix(in oklch, var(--btn-base) 88%, #f1ebe1);
-}
-
-[data-theme="blanket"][data-variant="vivid"] {
-  --bg-1: #f8f3ea;
-  --bg-2: #eee6d8;
-  --bg-3: #e4d8c5;
-  --knit-opacity: 0.85;
-  --fold-opacity: 1;
-}
-
-[data-calm="true"][data-theme="blanket"]::before {
-  opacity: calc(var(--knit-opacity) * 0.5);
-}
 
 
 
@@ -1615,9 +1556,9 @@ body {
    at coprime sizes so the pattern doesn't visibly repeat; a mask fades them
    toward the bottom "horizon". Twinkle animates opacity only
    (compositor-friendly). --star-opacity scales the dim field per theme. */
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"])::after,
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"])::after,
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::before,
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -1626,7 +1567,7 @@ body {
   mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 95%);
 }
 
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"])::after {
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"])::after {
   background:
     radial-gradient(circle at 23px 41px, rgb(255 255 255 / 0.75) 0 0.8px, transparent 1.4px) 0 0 / 173px 151px,
     radial-gradient(circle at 97px 12px, rgb(200 230 255 / 0.65) 0 0.7px, transparent 1.3px) 0 0 / 241px 197px,
@@ -1637,7 +1578,7 @@ body {
   opacity: var(--star-opacity, 1);
 }
 
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before {
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::before {
   background:
     radial-gradient(circle at 40px 60px, #fff 0 1.1px, rgb(255 255 255 / 0.35) 1.6px, transparent 3px) 0 0 / 379px 311px,
     radial-gradient(circle at 250px 190px, rgb(210 240 255) 0 1px, rgb(210 240 255 / 0.3) 1.5px, transparent 2.8px) 0 0 / 457px 401px,
@@ -1645,7 +1586,7 @@ body {
   animation: star-twinkle 5.5s ease-in-out infinite;
 }
 
-:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::after {
   background:
     radial-gradient(circle at 170px 110px, #fff 0 1.1px, rgb(255 255 255 / 0.35) 1.6px, transparent 3px) 0 0 / 419px 353px,
     radial-gradient(circle at 60px 300px, rgb(235 220 255) 0 1px, rgb(235 220 255 / 0.3) 1.5px, transparent 2.8px) 0 0 / 523px 467px,
@@ -1673,8 +1614,8 @@ body {
   opacity: 0.5;
 }
 
-[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
-[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::before,
+[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::after {
   animation: none;
   opacity: 0.7;
 }
@@ -1682,8 +1623,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [data-theme="aurora"]::before,
   [data-theme="lumen"]::before,
-  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
-  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::before,
+  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::after {
     animation: none;
   }
 }
@@ -1707,6 +1648,175 @@ body {
   }
 }
 
+
+/* ---- halloween decorations ----
+   html::before = static scatter (z -1). boneyard/cobweb hang things from
+   the top on html::after; haunted's ghosts rise on body::before. calm
+   drops the layers to 0.6 and stops motion; reduced motion stops motion. */
+:is([data-theme="boneyard"], [data-theme="witchy"], [data-theme="haunted"], [data-theme="pumpkinpatch"], [data-theme="cobweb"], [data-theme="candycorn"])::before,
+:is([data-theme="boneyard"], [data-theme="cobweb"], [data-theme="haunted"])::after,
+[data-theme="haunted"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* boneyard: skulls + crossed bones scattered at a coprime tile */
+[data-theme="boneyard"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260' viewBox='0 0 300 260'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath fill='%23d9d0bb' d='M0-15c-8.5 0-14 5.8-14 13 0 4.4 2 7.6 5 9.4V12h18V7.4c3-1.8 5-5 5-9.4 0-7.2-5.5-13-14-13z'/%3E%3Crect fill='%23d9d0bb' x='-6' y='11' width='12' height='5' rx='1.5'/%3E%3Cg fill='%231c1a21'%3E%3Cellipse cx='-5.5' cy='-1' rx='3.6' ry='4.2'/%3E%3Cellipse cx='5.5' cy='-1' rx='3.6' ry='4.2'/%3E%3Cpath d='M0 4l-2 4h4z'/%3E%3Crect x='-2.6' y='11' width='1.2' height='5'/%3E%3Crect x='1.4' y='11' width='1.2' height='5'/%3E%3C/g%3E%3C/g%3E%3Cg id='b' fill='%23d9d0bb'%3E%3Crect x='-14' y='-2' width='28' height='4' rx='2'/%3E%3Ccircle cx='-14' cy='-2.6' r='2.8'/%3E%3Ccircle cx='-14' cy='2.6' r='2.8'/%3E%3Ccircle cx='14' cy='-2.6' r='2.8'/%3E%3Ccircle cx='14' cy='2.6' r='2.8'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(60 70) rotate(-8)'/%3E%3Cuse href='%23b' transform='translate(210 185) rotate(35)'/%3E%3Cuse href='%23b' transform='translate(210 185) rotate(-35)'/%3E%3Cuse href='%23b' transform='translate(235 55) rotate(18) scale(.8)'/%3E%3Cuse href='%23s' transform='translate(115 205) rotate(12) scale(.7)'/%3E%3Cuse href='%23b' transform='translate(30 175) rotate(-60) scale(.6)'/%3E%3C/svg%3E") 0 0 / 300px 260px;
+  opacity: var(--bone-opacity);
+}
+
+/* boneyard: a skeleton dangling from the top right, swaying on its thread */
+[data-theme="boneyard"]::after {
+  inset: 0 3% auto auto;
+  width: clamp(70px, 9vw, 120px);
+  height: clamp(210px, 27vw, 360px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300'%3E%3Cpath d='M50 0V80' stroke='%23e6dcc4' stroke-opacity='.55' stroke-width='1'/%3E%3Cg transform='translate(0 60)'%3E%3Cg fill='none' stroke='%23e6dcc4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 52V122' stroke-width='5' stroke-dasharray='4 2.2'/%3E%3Cpath d='M33 58H67' stroke-width='3.5'/%3E%3Cpath d='M50 64c-14 0-17 9-11 12M50 64c14 0 17 9 11 12M50 74c-12 0-15 8-9 10M50 74c12 0 15 8 9 10M50 84c-10 0-12 6-7 8M50 84c10 0 12 6 7 8' stroke-width='3'/%3E%3Cpath d='M33 58L27 92L29 124M67 58L73 92L71 124' stroke-width='3.5'/%3E%3Cpath d='M29 124l-3 7M29 124v8M29 124l3 7M71 124l-3 7M71 124v8M71 124l3 7' stroke-width='1.8'/%3E%3Cpath d='M38 124c0-6 6-8 12-4c6-4 12-2 12 4c0 6-6 10-12 10s-12-4-12-10z' stroke-width='3'/%3E%3Cpath d='M43 134L40 178L42 222M57 134L60 178L58 222' stroke-width='4'/%3E%3Cpath d='M42 222h-8M58 222h8' stroke-width='3'/%3E%3C/g%3E%3Cg fill='%23e6dcc4'%3E%3Ccircle cx='27' cy='92' r='3'/%3E%3Ccircle cx='73' cy='92' r='3'/%3E%3Ccircle cx='40' cy='178' r='3.4'/%3E%3Ccircle cx='60' cy='178' r='3.4'/%3E%3Ccircle cx='33' cy='58' r='3'/%3E%3Ccircle cx='67' cy='58' r='3'/%3E%3Cpath d='M50 18c-10 0-17 7-17 16 0 5.5 2.6 9.5 6 11.5V50h22v-4.5c3.4-2 6-6 6-11.5 0-9-7-16-17-16z'/%3E%3C/g%3E%3Cg fill='%231c1a21'%3E%3Cellipse cx='43.5' cy='34' rx='4.2' ry='5'/%3E%3Cellipse cx='56.5' cy='34' rx='4.2' ry='5'/%3E%3Cpath d='M50 40l-2.2 4.4h4.4z'/%3E%3C/g%3E%3Cpath d='M42 48h16' stroke='%231c1a21' stroke-width='1.2' stroke-dasharray='1.6 1.4'/%3E%3C/g%3E%3C/svg%3E") top center / contain no-repeat;
+  opacity: 0.75;
+  transform-origin: 50% 0;
+  animation: halloween-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes halloween-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* witchy: full moon with a witch crossing it (top right) and a bubbling
+   cauldron (bottom left); stars come from the shared starry layers */
+[data-theme="witchy"]::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='98' fill='%23f6eec8' fill-opacity='.08'/%3E%3Ccircle cx='100' cy='100' r='84' fill='%23f6eec8' fill-opacity='.12'/%3E%3Ccircle cx='100' cy='100' r='70' fill='%23f6eec8'/%3E%3Cg fill='%23e4d8a8'%3E%3Ccircle cx='75' cy='80' r='11'/%3E%3Ccircle cx='125' cy='130' r='15'/%3E%3Ccircle cx='130' cy='70' r='7'/%3E%3Ccircle cx='80' cy='140' r='6'/%3E%3C/g%3E%3Cg fill='%23170c22'%3E%3Cpath d='M30 130L160 100' stroke='%23170c22' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M34 129L4 116L10 133L2 146z'/%3E%3Cpath d='M96 118L124 112L118 84Q104 74 96 86z'/%3E%3Cpath d='M100 86Q74 92 58 124L98 116z'/%3E%3Cpath d='M112 90L132 106' stroke='%23170c22' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M108 114L120 126L128 125' stroke='%23170c22' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='114' cy='76' r='7'/%3E%3Cpath d='M117 77l7 2-7 1z'/%3E%3Cellipse cx='113' cy='69' rx='14' ry='3' transform='rotate(-10 113 69)'/%3E%3Cpath d='M104 69L95 38L122 66z'/%3E%3C/g%3E%3C/svg%3E") right 3% top 64px / clamp(130px, 20vmin, 230px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cellipse cx='60' cy='56' rx='52' ry='16' fill='%238fe06a' fill-opacity='.25'/%3E%3Cg fill='%239be877'%3E%3Ccircle cx='46' cy='38' r='5' fill-opacity='.8'/%3E%3Ccircle cx='66' cy='28' r='3.5' fill-opacity='.7'/%3E%3Ccircle cx='74' cy='42' r='4' fill-opacity='.8'/%3E%3Ccircle cx='56' cy='16' r='2.5' fill-opacity='.5'/%3E%3Ccircle cx='40' cy='22' r='2' fill-opacity='.45'/%3E%3C/g%3E%3Cellipse cx='60' cy='58' rx='44' ry='7' fill='%238fe06a'/%3E%3Cpath d='M18 60Q16 108 60 108Q104 108 102 60z' fill='%23120a1a'/%3E%3Crect x='10' y='54' width='100' height='10' rx='5' fill='%231d1128'/%3E%3Cpath d='M30 104l-6 12M90 104l6 12' stroke='%23120a1a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") left 2% bottom 2% / clamp(80px, 12vmin, 130px) no-repeat;
+  opacity: var(--witch-opacity);
+}
+
+/* haunted: mist pooling along the bottom */
+[data-theme="haunted"]::after {
+  background:
+    radial-gradient(120% 35% at 50% 108%, rgb(200 230 240 / 0.3), transparent 70%),
+    radial-gradient(60% 22% at 12% 102%, rgb(180 215 225 / 0.22), transparent 70%),
+    radial-gradient(60% 22% at 88% 102%, rgb(180 215 225 / 0.22), transparent 70%);
+}
+
+/* haunted: little ghosts floating up, near (600px tile) + far (400px
+   tile, smaller); both heights divide the 1200px deco-rise distance */
+[data-theme="haunted"] body::before {
+  bottom: -1200px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='600' viewBox='0 0 420 600'%3E%3Cdefs%3E%3Cg id='g'%3E%3Cpath fill='%23eef6f8' d='M-16 18V-4C-16-14-9-22 0-22S16-14 16-4V18c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0z'/%3E%3Cg fill='%23232b3a'%3E%3Cellipse cx='-5' cy='-6' rx='2.4' ry='3.4'/%3E%3Cellipse cx='5' cy='-6' rx='2.4' ry='3.4'/%3E%3Cellipse cx='0' cy='2' rx='2.2' ry='2.8'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23g' transform='translate(60 80) rotate(-8)'/%3E%3Cuse href='%23g' transform='translate(300 210) rotate(6) scale(.75)'/%3E%3Cuse href='%23g' transform='translate(160 360) rotate(-4) scale(1.15)'/%3E%3Cuse href='%23g' transform='translate(370 500) rotate(10) scale(.6)'/%3E%3Cuse href='%23g' transform='translate(40 540) rotate(4) scale(.8)'/%3E%3C/svg%3E") 0 0 / 420px 600px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='600' viewBox='0 0 420 600'%3E%3Cdefs%3E%3Cg id='g'%3E%3Cpath fill='%23eef6f8' d='M-16 18V-4C-16-14-9-22 0-22S16-14 16-4V18c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0c-1-3-4.33-3-5.33 0z'/%3E%3Cg fill='%23232b3a'%3E%3Cellipse cx='-5' cy='-6' rx='2.4' ry='3.4'/%3E%3Cellipse cx='5' cy='-6' rx='2.4' ry='3.4'/%3E%3Cellipse cx='0' cy='2' rx='2.2' ry='2.8'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23g' transform='translate(60 80) rotate(-8)'/%3E%3Cuse href='%23g' transform='translate(300 210) rotate(6) scale(.75)'/%3E%3Cuse href='%23g' transform='translate(160 360) rotate(-4) scale(1.15)'/%3E%3Cuse href='%23g' transform='translate(370 500) rotate(10) scale(.6)'/%3E%3Cuse href='%23g' transform='translate(40 540) rotate(4) scale(.8)'/%3E%3C/svg%3E") 170px 230px / 280px 400px;
+  opacity: var(--ghost-opacity);
+  animation: deco-rise 90s linear infinite;
+}
+
+@keyframes deco-rise {
+  to {
+    transform: translateY(-1200px);
+  }
+}
+
+/* pumpkin patch: small pumpkins scattered at a coprime tile */
+[data-theme="pumpkinpatch"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='300' viewBox='0 0 340 300'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cg stroke='%23c25a16' stroke-width='1'%3E%3Cellipse cx='-8' cy='1' rx='8' ry='11' fill='%23e8782a'/%3E%3Cellipse cx='8' cy='1' rx='8' ry='11' fill='%23e8782a'/%3E%3Cellipse cx='-3.5' cy='1' rx='7' ry='12' fill='%23ee8432'/%3E%3Cellipse cx='3.5' cy='1' rx='7' ry='12' fill='%23ee8432'/%3E%3Cellipse cx='0' cy='1' rx='4.5' ry='12.5' fill='%23f5923e'/%3E%3C/g%3E%3Cpath d='M0-10c0-4 1-6 3-7.5' stroke='%235b6b2e' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M2.5-12.5c4-4.5 9.5-3.5 10.5-.5c-4.5 2.5-8.5 2.5-10.5.5z' fill='%237a8f3a'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(50 60) rotate(-8)'/%3E%3Cuse href='%23p' transform='translate(215 40) rotate(10) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(290 170) rotate(6) scale(1.1)'/%3E%3Cuse href='%23p' transform='translate(125 180) rotate(-14) scale(.8)'/%3E%3Cuse href='%23p' transform='translate(40 262) rotate(12) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(232 268) rotate(-6) scale(.75)'/%3E%3C/svg%3E") 0 0 / 340px 300px;
+  opacity: var(--pumpkin-opacity);
+}
+
+/* cobweb: webs strung across both top corners under the navbar */
+[data-theme="cobweb"]::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M0 0L178.0 0.0M0 0L171.9 46.1M0 0L154.2 89.0M0 0L125.9 125.9M0 0L89.0 154.2M0 0L46.1 171.9M0 0L0.0 178.0M24.0 0.0Q20.5 2.7 23.2 6.2Q19.1 7.9 20.8 12.0Q16.4 12.6 17.0 17.0Q12.6 16.4 12.0 20.8Q7.9 19.1 6.2 23.2Q2.7 20.5 0.0 24.0M46.0 0.0Q39.2 5.2 44.4 11.9Q36.5 15.1 39.8 23.0Q31.4 24.1 32.5 32.5Q24.1 31.4 23.0 39.8Q15.1 36.5 11.9 44.4Q5.2 39.2 0.0 46.0M70.0 0.0Q59.7 7.9 67.6 18.1Q55.6 23.0 60.6 35.0Q47.8 36.6 49.5 49.5Q36.6 47.8 35.0 60.6Q23.0 55.6 18.1 67.6Q7.9 59.7 0.0 70.0M96.0 0.0Q81.9 10.8 92.7 24.8Q76.3 31.6 83.1 48.0Q65.5 50.3 67.9 67.9Q50.3 65.5 48.0 83.1Q31.6 76.3 24.8 92.7Q10.8 81.9 0.0 96.0M124.0 0.0Q105.7 13.9 119.8 32.1Q98.5 40.8 107.4 62.0Q84.6 64.9 87.7 87.7Q64.9 84.6 62.0 107.4Q40.8 98.5 32.1 119.8Q13.9 105.7 0.0 124.0M152.0 0.0Q129.6 17.1 146.8 39.3Q120.8 50.0 131.6 76.0Q103.7 79.6 107.5 107.5Q79.6 103.7 76.0 131.6Q50.0 120.8 39.3 146.8Q17.1 129.6 0.0 152.0' fill='none' stroke='%233a3145' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E") left 0 top 56px / clamp(160px, 26vmin, 280px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath transform='translate(200 0) scale(-1 1)' d='M0 0L178.0 0.0M0 0L171.9 46.1M0 0L154.2 89.0M0 0L125.9 125.9M0 0L89.0 154.2M0 0L46.1 171.9M0 0L0.0 178.0M24.0 0.0Q20.5 2.7 23.2 6.2Q19.1 7.9 20.8 12.0Q16.4 12.6 17.0 17.0Q12.6 16.4 12.0 20.8Q7.9 19.1 6.2 23.2Q2.7 20.5 0.0 24.0M46.0 0.0Q39.2 5.2 44.4 11.9Q36.5 15.1 39.8 23.0Q31.4 24.1 32.5 32.5Q24.1 31.4 23.0 39.8Q15.1 36.5 11.9 44.4Q5.2 39.2 0.0 46.0M70.0 0.0Q59.7 7.9 67.6 18.1Q55.6 23.0 60.6 35.0Q47.8 36.6 49.5 49.5Q36.6 47.8 35.0 60.6Q23.0 55.6 18.1 67.6Q7.9 59.7 0.0 70.0M96.0 0.0Q81.9 10.8 92.7 24.8Q76.3 31.6 83.1 48.0Q65.5 50.3 67.9 67.9Q50.3 65.5 48.0 83.1Q31.6 76.3 24.8 92.7Q10.8 81.9 0.0 96.0M124.0 0.0Q105.7 13.9 119.8 32.1Q98.5 40.8 107.4 62.0Q84.6 64.9 87.7 87.7Q64.9 84.6 62.0 107.4Q40.8 98.5 32.1 119.8Q13.9 105.7 0.0 124.0M152.0 0.0Q129.6 17.1 146.8 39.3Q120.8 50.0 131.6 76.0Q103.7 79.6 107.5 107.5Q79.6 103.7 76.0 131.6Q50.0 120.8 39.3 146.8Q17.1 129.6 0.0 152.0' fill='none' stroke='%233a3145' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E") right 0 top 56px / clamp(160px, 26vmin, 280px) no-repeat;
+  opacity: var(--web-opacity);
+}
+
+/* cobweb: spiders dangling on threads, bobbing up and down */
+[data-theme="cobweb"]::after {
+  inset: 0 0 auto 0;
+  height: 340px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -200 40 220'%3E%3Cpath d='M0-200V-6' stroke='%233a3145' stroke-opacity='.7' stroke-width='.8'/%3E%3Cg stroke='%23211a29' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-3-1l-8-6-4 4M-3 1l-9-2-5 4M-3 3l-9 3-4 6M-3 5l-7 7-2 7'/%3E%3Cpath d='M3-1l8-6 4 4M3 1l9-2 5 4M3 3l9 3 4 6M3 5l7 7 2 7'/%3E%3C/g%3E%3Cellipse cy='9' rx='6' ry='7.5' fill='%23211a29'/%3E%3Ccircle cy='-2' r='4.2' fill='%23211a29'/%3E%3Ccircle cx='-1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3Ccircle cx='1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3C/svg%3E") left 18% top 0 / 26px 143px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -200 40 220'%3E%3Cpath d='M0-200V-6' stroke='%233a3145' stroke-opacity='.7' stroke-width='.8'/%3E%3Cg stroke='%23211a29' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-3-1l-8-6-4 4M-3 1l-9-2-5 4M-3 3l-9 3-4 6M-3 5l-7 7-2 7'/%3E%3Cpath d='M3-1l8-6 4 4M3 1l9-2 5 4M3 3l9 3 4 6M3 5l7 7 2 7'/%3E%3C/g%3E%3Cellipse cy='9' rx='6' ry='7.5' fill='%23211a29'/%3E%3Ccircle cy='-2' r='4.2' fill='%23211a29'/%3E%3Ccircle cx='-1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3Ccircle cx='1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3C/svg%3E") right 22% top 0 / 34px 187px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -200 40 220'%3E%3Cpath d='M0-200V-6' stroke='%233a3145' stroke-opacity='.7' stroke-width='.8'/%3E%3Cg stroke='%23211a29' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-3-1l-8-6-4 4M-3 1l-9-2-5 4M-3 3l-9 3-4 6M-3 5l-7 7-2 7'/%3E%3Cpath d='M3-1l8-6 4 4M3 1l9-2 5 4M3 3l9 3 4 6M3 5l7 7 2 7'/%3E%3C/g%3E%3Cellipse cy='9' rx='6' ry='7.5' fill='%23211a29'/%3E%3Ccircle cy='-2' r='4.2' fill='%23211a29'/%3E%3Ccircle cx='-1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3Ccircle cx='1.5' cy='-2.6' r='.9' fill='%23f3eef8'/%3E%3C/svg%3E") left 46% top 0 / 20px 110px no-repeat;
+  opacity: 0.85;
+  animation: halloween-bob 6s ease-in-out infinite alternate;
+}
+
+@keyframes halloween-bob {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+
+/* candy corn: candy corns scattered at a coprime tile */
+[data-theme="candycorn"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280' viewBox='0 0 320 280'%3E%3Cdefs%3E%3CclipPath id='k'%3E%3Cpath d='M0-12C3-12 9 6 9 9c0 2-4 3-9 3s-9-1-9-3c0-3 6-21 9-21z'/%3E%3C/clipPath%3E%3Cg id='c'%3E%3Cg clip-path='url(%23k)'%3E%3Crect x='-10' y='-13' width='20' height='26' fill='%23fdf6e8'/%3E%3Crect x='-10' y='-4' width='20' height='17' fill='%23f28a1e'/%3E%3Crect x='-10' y='4.5' width='20' height='9' fill='%23fcc730'/%3E%3C/g%3E%3Cpath d='M0-12C3-12 9 6 9 9c0 2-4 3-9 3s-9-1-9-3c0-3 6-21 9-21z' fill='none' stroke='%23c46a14' stroke-opacity='.45' stroke-width='.8'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' transform='translate(40 50) rotate(-20)'/%3E%3Cuse href='%23c' transform='translate(190 35) rotate(25) scale(.8)'/%3E%3Cuse href='%23c' transform='translate(280 140) rotate(-40) scale(1.1)'/%3E%3Cuse href='%23c' transform='translate(110 150) rotate(160) scale(.9)'/%3E%3Cuse href='%23c' transform='translate(30 240) rotate(70) scale(.7)'/%3E%3Cuse href='%23c' transform='translate(215 240) rotate(-110) scale(.85)'/%3E%3C/svg%3E") 0 0 / 320px 280px;
+  opacity: var(--candy-opacity);
+}
+
+/* intensity = how much decoration shows */
+[data-theme="boneyard"][data-variant="faded"] { --bone-opacity: 0.09; }
+[data-theme="boneyard"][data-variant="vivid"] { --bone-opacity: 0.24; }
+[data-theme="witchy"][data-variant="faded"] { --witch-opacity: 0.6; }
+[data-theme="witchy"][data-variant="vivid"] { --witch-opacity: 1; }
+[data-theme="haunted"][data-variant="faded"] { --ghost-opacity: 0.2; }
+[data-theme="haunted"][data-variant="vivid"] { --ghost-opacity: 0.45; }
+[data-theme="cobweb"][data-variant="faded"] { --web-opacity: 0.35; }
+[data-theme="cobweb"][data-variant="vivid"] { --web-opacity: 0.8; }
+
+/* light halloween themes: faded softens toward their own page color, not
+   the generic cool gray; pumpkin patch keeps its beige in every variant */
+[data-theme="pumpkinpatch"][data-variant="faded"] {
+  --bg-1: #faf5ec;
+  --bg-2: #f3ebdd;
+  --bg-3: #ece0cc;
+  --pumpkin-opacity: 0.45;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 90%, #efe4d0);
+}
+
+[data-theme="pumpkinpatch"][data-variant="vivid"] {
+  --bg-1: #f6ecda;
+  --bg-2: #eadbc0;
+  --bg-3: #dfcaa8;
+  --pumpkin-opacity: 0.9;
+}
+
+[data-theme="cobweb"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 90%, #dcd8e0);
+}
+
+[data-theme="candycorn"][data-variant="faded"] {
+  --candy-opacity: 0.5;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 95%, #ffd27a);
+}
+
+[data-theme="candycorn"][data-variant="vivid"] {
+  --candy-opacity: 0.95;
+}
+
+[data-calm="true"]:is([data-theme="boneyard"], [data-theme="witchy"], [data-theme="haunted"], [data-theme="pumpkinpatch"], [data-theme="cobweb"], [data-theme="candycorn"])::before,
+[data-calm="true"]:is([data-theme="boneyard"], [data-theme="cobweb"])::after,
+[data-calm="true"][data-theme="haunted"] body::before {
+  animation: none;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-theme="boneyard"], [data-theme="cobweb"])::after,
+  [data-theme="haunted"] body::before {
+    animation: none;
+  }
+}
 
 ::selection {
   background: color-mix(in srgb, var(--btn-top) 35%, transparent);
@@ -1737,7 +1847,7 @@ body {
 
   /* embossed cards: pressed-into-paper feel on the pale pastel trio.
      shadow-lip below + pale highlight above, soft ambient lift */
-  :is([data-theme="rose"], [data-theme="pearl"], [data-theme="celadon"]) .card {
+  :is([data-theme="rose"], [data-theme="celadon"]) .card {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.9),
       inset 0 -1px 0 color-mix(in oklch, var(--text-main) 14%, transparent),
@@ -1746,15 +1856,6 @@ body {
       0 6px 18px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
   }
 
-  /* blanket: puffy quilted cards - rounder, lit top, soft shaded underside */
-  [data-theme="blanket"] .card {
-    border-radius: 1.4rem;
-    box-shadow:
-      inset 0 2px 0 rgb(255 255 255 / 0.95),
-      inset 0 -8px 16px rgb(150 125 100 / 0.07),
-      0 14px 34px color-mix(in srgb, var(--shadow-tint) 14%, transparent),
-      0 3px 8px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
-  }
 
 
   /* opaque variant for floating menus (nav dropdown, popovers) - same
@@ -2016,7 +2117,7 @@ body {
 
   /* links that sit on the page itself (not in a card), e.g. "← Back".
      same ink as the page subtitle so they read on every sky; themes with
-     light cards on a dark page (coffee, pinksunset) can override with
+    light cards on a dark page (pinksunset) can override with
      --page-link. padded to a comfortable tap size without shifting layout */
   .page-link {
     display: inline-block;

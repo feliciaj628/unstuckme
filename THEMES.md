@@ -39,13 +39,25 @@ Every theme × variant was checked against these minimums (WCAG ratios, measured
 
 When you recolor a theme, first move `--btn-base`, `--nav-*` or `--text-faint` in lightness only (e.g. `oklch(from #hex calc(l - 0.05) c h)`), so the hue stays and the number passes. Sky-colored light themes (ocean, sakura, matcha, lavender) keep white titles by design; the outline carries their legibility.
 
-Retired or renamed theme IDs are mapped in `THEME_ALIASES` in `themes.js` (exact matches only), e.g. `porcelain`/`marble` → `pearl`, `clementine`/`lemonade`/`apricot`/`terracotta`/`peach` → `blossom`, `mocha` → `coffee`, `sunset` → `twilight`. A new theme can't reuse an alias key; that's why the pink sunset theme is `pinksunset`. Display names can change freely without an alias: the Sea Glass theme keeps the id `lagoon`.
+Retired or renamed theme IDs are mapped in `THEME_ALIASES` in `themes.js` (exact matches only), e.g. `porcelain`/`marble`/`pearl`/`blanket`/`coffee`/`mocha` → `frost`, `clementine`/`lemonade`/`apricot`/`terracotta`/`peach` → `blossom`, `sunset` → `twilight`. A new theme can't reuse an alias key; that's why the pink sunset theme is `pinksunset`. Display names can change freely without an alias: the Sea Glass theme keeps the id `lagoon`.
 
-`coffee` is the one free theme with a dark page and light cards. Its nav sits on the dark page, so it overrides the nav pills (active link, hover, calm-mode chip) with a translucent light glass; see the `[data-theme="coffee"] nav` rules. Its cards are 70% opaque latte glass with a light foam rim (like the white rim on the light themes) and a glossy sheen (`background-image` on `.card`, dropped in calm mode). Caramel (`--caramel`) is kept for the accents: button rims, the active nav link ring, focus rings, the title bar. The espresso text inks are deepened to hold contrast through the translucent cards. Going below 0.6 grays the cream and pushes hint text toward 3:1.
 
 ## Seasonal themes
 
-`SEASONS` in `themes.js` lists seasonal collections. Each renders as its own labelled section in the Settings picker, after Premium, and its themes are left out of the free/premium lists. The themes stay in `THEMES`, so saved picks keep working, and they keep any `PREMIUM_THEMES` flag. To add one, append an entry such as `{ id: "autumn", name: "Autumn", themes: [...] }`. Currently: Winter → `winter` (Winter Night).
+`SEASONS` in `themes.js` lists seasonal collections. Each renders as its own labelled section in the Settings picker, after Premium, and its themes are left out of the free/premium lists. The themes stay in `THEMES`, so saved picks keep working, and they keep any `PREMIUM_THEMES` flag. To add one, append an entry such as `{ id: "autumn", name: "Autumn", themes: [...] }`. Currently: Halloween → `boneyard`, `pumpkinpatch`, `witchy`, `cobweb`, `haunted`, `candycorn`; Winter → `winter` (Winter Night).
+
+### Halloween
+
+Tokens sit after `paper` in `App.css`; decorations are in the "halloween decorations" block above `::selection`. `boneyard`, `witchy` and `haunted` are dark and are in the dark-variant lists; `witchy` is also in the starry `:is(...)` lists. The three light ones use dark ink titles with a white edge. Each decoration's strength is a variable that faded/vivid change.
+
+| Theme | Look | Decoration | Motion |
+|---|---|---|---|
+| `boneyard` (premium) | charcoal, bone-white accent | skull + crossed-bone scatter (`--bone-opacity`) + a skeleton hanging top right (`::after`) | skeleton sways |
+| `pumpkinpatch` | beige, burnt orange | small pumpkins scattered on a 340×300 tile (`--pumpkin-opacity`); keeps its beige in every variant | none |
+| `witchy` (premium) | deep violet, potion green | full moon with a witch on a broom + bubbling cauldron (`--witch-opacity`), shared stars | stars twinkle |
+| `cobweb` (premium) | mist gray, crimson | cobwebs in both top corners (`--web-opacity`) + three spiders on threads (`::after`) | spiders bob |
+| `haunted` (premium) | blue slate, ecto cyan | bottom mist (`::after`) + two layers of rising ghosts (`body::before`, `--ghost-opacity`, tiles 600/400px high so `deco-rise` loops seamlessly) | ghosts rise |
+| `candycorn` | cream → yellow → orange stripes | candy corn scatter (`--candy-opacity`) | none |
 
 ## Fonts
 
@@ -53,7 +65,7 @@ Each `[data-font="…"]` block in `App.css` sets `--font-title`, `--font-body`, 
 
 Script fonts belong in titles only; pair them with a plain sans body (the `script` option uses Dancing Script + Figtree). Keep `--title-tracking: 0` for connected scripts, because letter-spacing breaks the joins between letters.
 
-Text that sits directly on the page rather than inside a card (e.g. "← Back" links) should use `.page-link`. It uses `--text-soft` by default; themes whose cards are light but whose page is dark (`coffee`, `pinksunset`) set `--page-link` to their light nav colour so these links stay readable.
+Text that sits directly on the page rather than inside a card (e.g. "← Back" links) should use `.page-link`. It uses `--text-soft` by default; themes whose cards are light but whose page is dark (`pinksunset`) set `--page-link` to their light nav colour so these links stay readable.
 
 Page titles (`PageTitle`) have three parts: `.page-title` (fade/rise entrance), `.page-title-text` (gradient fill + drop-shadow edge), and `.title-accent` (a small glowing bar). Pass emoji through the `emoji` prop, not inside the title text, because gradient-clipped text turns emoji into flat silhouettes. Calm mode and `prefers-reduced-motion` turn off the entrance animation; calm mode also softens the shadow. Titles display in lowercase to match the "unstuckme" wordmark. This is done with `text-transform` on `.page-title`, so write titles in normal case in the JSX.
 

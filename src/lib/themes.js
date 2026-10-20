@@ -6,12 +6,13 @@ export const VARIANTS = [
 
 // order = display order; premium themes render under a divider at the
 // bottom - they'll gate on a subscription later
-export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "starry", "abyss", "deepblue", "nebula", "moonlit", "winter", "lumen", "twilight", "pinksunset", "paper"];
+export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "starry", "abyss", "deepblue", "nebula", "moonlit", "winter", "lumen", "twilight", "pinksunset", "paper", "boneyard", "witchy", "haunted", "cobweb"];
 
 // seasonal collections: listed in their own section below free/premium and
 // kept out of those lists. themes stay in THEMES (so saved picks still
 // apply) and keep their premium flag for when gating lands.
 export const SEASONS = [
+  { id: "halloween", name: "Halloween", themes: ["boneyard", "pumpkinpatch", "witchy", "cobweb", "haunted", "candycorn"] },
   { id: "winter", name: "Winter", themes: ["winter"] },
 ];
 
@@ -29,11 +30,8 @@ export const THEMES = [
   { id: "lagoon", name: "Sea Glass", bg: "linear-gradient(160deg,#e2f6f3,#8fd3cf 55%,#6cc1c3)", card: "rgba(238,250,248,0.6)", button: "#00646a" },
   { id: "celadon", name: "Celadon", bg: "linear-gradient(160deg,#e0ebe3,#cfe0d5)", card: "rgba(248,252,249,0.62)", button: "#2b6854" },
   { id: "rose", name: "Rosé", bg: "linear-gradient(160deg,#fbefe9,#eec9c3 55%,#e2aca6)", card: "rgba(255,249,246,0.64)", button: "#8e2945" },
-  { id: "pearl", name: "Pearl", bg: "linear-gradient(160deg,#eeecf3,#e7efec)", card: "rgba(252,252,253,0.62)", button: "#4a4e6a" },
   { id: "paper", name: "Paper", bg: "linear-gradient(160deg,#f5efe0,#ece4d2)", card: "rgba(251,248,238,0.7)", button: "#375799" },
-  { id: "blanket", name: "Cozy Blanket", bg: "linear-gradient(160deg,#faf7f1,#f1ebe1 55%,#e9e0d2)", card: "rgba(255,253,249,0.74)", button: "#8a7060" },
   { id: "deepblue", name: "Deep Blue", bg: "#14486e", card: "rgba(26,60,92,0.6)", button: "#6cb8f0" },
-  { id: "coffee", name: "Coffee", bg: "linear-gradient(180deg,#2a1a12,#3b2519 50%,#5a3a28)", card: "rgba(250,242,230,0.7)", button: "#5a3620" },
   { id: "night", name: "Night", bg: "#1e293b", card: "rgba(51,65,85,0.6)", button: "#9185db" },
   { id: "forest", name: "Forest", bg: "#21483a", card: "rgba(40,78,64,0.6)", button: "#5fbf8f" },
   { id: "dusk", name: "Dusk", bg: "#1f1630", card: "rgba(43,32,63,0.6)", button: "#cf94c0" },
@@ -46,6 +44,12 @@ export const THEMES = [
   { id: "twilight", name: "Twilight", bg: "#4a2c6e", card: "rgba(52,34,80,0.6)", button: "#c09ae8" },
   // id isn't "sunset": that's a legacy alias migrated to twilight
   { id: "pinksunset", name: "Pink Sunset", bg: "linear-gradient(180deg,#6a3a86,#e0628e 50%,#ffb070)", card: "rgba(255,242,245,0.74)", button: "#c2305f" },
+  { id: "boneyard", name: "Boneyard", bg: "linear-gradient(160deg,#121016,#1f1c24 50%,#2c2733)", card: "rgba(38,34,44,0.62)", button: "#e2d6b8" },
+  { id: "pumpkinpatch", name: "Pumpkin Patch", bg: "linear-gradient(160deg,#f8f1e4,#efe4d0 55%,#e6d6bc)", card: "rgba(255,250,241,0.74)", button: "#b0491a" },
+  { id: "witchy", name: "Witch's Brew", bg: "linear-gradient(160deg,#140a22,#2a1640 50%,#3a1f52)", card: "rgba(44,26,64,0.6)", button: "#8fdc6a" },
+  { id: "cobweb", name: "Cobweb", bg: "linear-gradient(160deg,#efedf2,#dcd8e0 55%,#cbc6d2)", card: "rgba(250,249,252,0.68)", button: "#8e1f3a" },
+  { id: "haunted", name: "Haunted", bg: "linear-gradient(160deg,#0f171d,#1c2a33 50%,#283a44)", card: "rgba(32,46,56,0.6)", button: "#9fdfe6" },
+  { id: "candycorn", name: "Candy Corn", bg: "linear-gradient(180deg,#fff6e2,#ffd27a 50%,#f6a04d)", card: "rgba(255,251,242,0.74)", button: "#b9500e" },
   { id: "aurora", name: "Aurora", bg: "linear-gradient(160deg,#070b1e 20%,#1f9e78 55%,#6a4fc9 80%,#0b1430)", card: "rgba(16,26,54,0.55)", button: "#9b79fe" },
 ];
 
@@ -107,11 +111,14 @@ const THEME_ALIASES = {
   pebble: "frost",
   oatmilk: "frost",
   cloud: "frost",
-  porcelain: "pearl",
-  marble: "pearl",
+  porcelain: "frost",
+  marble: "frost",
+  pearl: "frost",
+  blanket: "frost",
+  coffee: "frost",
   sunset: "twilight",
   terracotta: "blossom",
-  mocha: "coffee",
+  mocha: "frost",
 };
 
 export function currentSettings() {
