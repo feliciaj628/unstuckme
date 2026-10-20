@@ -67,7 +67,7 @@ Script fonts belong in titles only; pair them with a plain sans body (the `scrip
 
 Text that sits directly on the page rather than inside a card (e.g. "← Back" links) should use `.page-link`. It uses `--text-soft` by default; themes whose cards are light but whose page is dark (`pinksunset`) set `--page-link` to their light nav colour so these links stay readable.
 
-Page titles (`PageTitle`) have three parts: `.page-title` (fade/rise entrance), `.page-title-text` (gradient fill + drop-shadow edge), and `.title-accent` (a small glowing bar). Pass emoji through the `emoji` prop, not inside the title text, because gradient-clipped text turns emoji into flat silhouettes. Calm mode and `prefers-reduced-motion` turn off the entrance animation; calm mode also softens the shadow. Titles display in lowercase to match the "unstuckme" wordmark. This is done with `text-transform` on `.page-title`, so write titles in normal case in the JSX.
+Page titles (`PageTitle`) have three parts: `.page-title` (fade/rise entrance), `.page-title-text` (gradient fill + drop-shadow edge), and `.title-accent` (a small glowing bar). Pass emoji through the `emoji` prop, not inside the title text, because gradient-clipped text turns emoji into flat silhouettes. Calm mode and `prefers-reduced-motion` turn off the entrance animation. Titles display in lowercase to match the "unstuckme" wordmark. This is done with `text-transform` on `.page-title`, so write titles in normal case in the JSX.
 
 ## Making a change uniform across all themes
 
@@ -100,7 +100,7 @@ Stars sit one layer further back (`z-index: -2`).
 
 `--star-opacity` (default 1) scales the dim field; aurora ties it to `--aurora-opacity` so Faded dims the stars along with the ribbons.
 
-Calm mode and `prefers-reduced-motion` stop the drift and twinkle; calm also dims aurora's ribbons and holds the bright stars at 0.7 opacity.
+Calm mode and `prefers-reduced-motion` stop the drift and twinkle; theme colors stay identical in calm mode.
 
 ## Theme decorations (every other theme)
 
@@ -141,4 +141,4 @@ Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduc
 npm run dev → Settings → pick theme + variant → click around Hub/tasks
 ```
 
-DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode overrides (`[data-calm="true"]` block ~line 391) ride on top - test with it on too.
+DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode now only kills motion (`animation: none`, zeroed transitions, no hover lifts); it no longer changes colors, shadows, or surfaces.

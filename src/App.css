@@ -562,9 +562,6 @@
   opacity: var(--bloom-opacity);
 }
 
-[data-calm="true"][data-theme="blossom"]::before {
-  opacity: 0.5;
-}
 
 /* frost's pale blues are too close under the generic variant mixes -
    push faded toward white and vivid toward a clear ice blue. */
@@ -813,9 +810,6 @@
   mask-image: linear-gradient(to left, black 20%, transparent);
 }
 
-[data-calm="true"][data-theme="rose"]::before {
-  opacity: 0.6;
-}
 
 /* paper: cream writing paper - ruled lines, ink-blue title and buttons */
 [data-theme="paper"] {
@@ -1324,15 +1318,6 @@ body {
   transition: background 0.25s ease;
 }
 
-/* calm mode wants quieter color - strip the decorative blooms */
-[data-calm="true"] body {
-  background-image: linear-gradient(
-    160deg,
-    var(--bg-1) 0%,
-    var(--bg-2) 45%,
-    var(--bg-3) 100%
-  );
-}
 
 /* ---- aurora ribbons ----
    html::before paints soft blurred color bands (green → teal → violet,
@@ -1411,7 +1396,6 @@ body {
 
 [data-calm="true"][data-theme="pinksunset"]::before {
   animation: none;
-  opacity: 0.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1608,16 +1592,14 @@ body {
   }
 }
 
-/* calm + reduced motion: keep the sky, stop the drift/twinkle and dim it */
+/* calm + reduced motion: keep the sky, stop the drift/twinkle */
 [data-calm="true"]:is([data-theme="aurora"], [data-theme="lumen"])::before {
   animation: none;
-  opacity: 0.5;
 }
 
 [data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::before,
 [data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"], [data-theme="witchy"]) body::after {
   animation: none;
-  opacity: 0.7;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1808,7 +1790,6 @@ body {
 [data-calm="true"]:is([data-theme="boneyard"], [data-theme="cobweb"])::after,
 [data-calm="true"][data-theme="haunted"] body::before {
   animation: none;
-  opacity: 0.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1998,16 +1979,6 @@ body {
     }
   }
 
-  /* ---- calm mode: flatter, quieter surfaces; no decorative motion ---- */
-  [data-calm="true"] .card {
-    box-shadow: none;
-    background-color: color-mix(in srgb, var(--card-bg) 80%, transparent);
-    border-color: transparent;
-  }
-
-  [data-calm="true"] .pill {
-    background-color: color-mix(in srgb, var(--pill-bg) 55%, transparent);
-  }
 
   /* kill hover lifts/scales and transitions on interactive surfaces */
   [data-calm="true"] * {
@@ -2198,15 +2169,8 @@ body {
       transform: scaleX(0);
     }
   }
-
-  [data-calm="true"] .page-title-text {
-    filter: drop-shadow(0 1px 0 color-mix(in oklch, var(--title-edge) 40%, transparent));
-  }
   [data-calm="true"] :is(.page-title, .title-accent) {
     animation: none;
-  }
-  [data-calm="true"] .title-accent {
-    box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
     :is(.page-title, .title-accent) {
