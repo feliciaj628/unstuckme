@@ -76,11 +76,11 @@
    hue at a fixed deep lightness — reads as the theme's colour, clears 4.5:1
    on every stop of the gradient. the big title keeps its own style (large
    and outlined). dark themes keep the default light title colour. */
-:is(:root, [data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+:is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
   --subtitle-ink: var(--text-main);
 }
 @supports (color: oklch(from red 0.3 c h)) {
-  :is(:root, [data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+  :is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
     --subtitle-ink: oklch(from var(--bg) 0.26 calc(c * 0.9) h);
   }
 }
