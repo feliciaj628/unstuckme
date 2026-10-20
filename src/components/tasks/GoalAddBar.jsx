@@ -113,7 +113,7 @@ export default function GoalAddBar({ onAdd, pinArmed, onPinChange, inputRef, pro
           <div className="flex flex-col gap-1 max-h-48 overflow-y-auto">
             {presets.length === 0 && (
               <p className="text-sm text-soft italic px-1">
-                No presets yet — save one below.
+                No presets yet. Save one below.
               </p>
             )}
             {presets.map((preset) => (

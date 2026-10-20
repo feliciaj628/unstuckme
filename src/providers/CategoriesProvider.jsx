@@ -27,7 +27,7 @@ function loadEmojis() {
   return { ...CATEGORY_EMOJIS };
 }
 
-// onRename(oldName, newName) — caller migrates tasks pointing at the old name
+// onRename(oldName, newName) - caller migrates tasks pointing at the old name
 export default function CategoriesProvider({ onRename, children }) {
   const [categories, setCategories] = useState(loadCategories);
   const [emojis, setEmojis] = useState(loadEmojis);

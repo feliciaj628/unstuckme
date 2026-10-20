@@ -3,7 +3,7 @@ import { useLocalList } from "../../utils/localList";
 
 // saved quotes shown as a small stack on the hub; the add form hides behind
 // a dashed "+ Add quote" tile to keep the widget quiet.
-// body only — SortableWidget draws the card + header around this
+// body only - SortableWidget draws the card + header around this
 export default function FavoriteQuotes({ editMode = false }) {
   const { items, add, remove } = useLocalList("hubQuotes");
   const [adding, setAdding] = useState(false);
@@ -32,7 +32,7 @@ export default function FavoriteQuotes({ editMode = false }) {
             </span>
             {q.author && (
               <span className="block text-xs text-soft mt-1">
-                — {q.author}
+                · {q.author}
               </span>
             )}
           </span>
@@ -48,7 +48,7 @@ export default function FavoriteQuotes({ editMode = false }) {
       ))}
       {items.length === 0 && !adding && (
         <p className="text-sm text-soft italic">
-          No quotes yet — save one below.
+          No quotes yet. Save one below.
         </p>
       )}
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocalList } from "../../utils/localList";
 
 // user-pinned links; each tile opens in a new tab.
-// body only — SortableWidget draws the card + header around this
+// body only - SortableWidget draws the card + header around this
 export default function PinnedLinks({ editMode = false }) {
   const { items, add, remove } = useLocalList("hubLinks");
   const [label, setLabel] = useState("");
@@ -52,7 +52,7 @@ export default function PinnedLinks({ editMode = false }) {
       ))}
       {items.length === 0 && (
         <p className="text-sm text-soft italic">
-          {editMode ? "No links yet — pin one below." : "No links pinned."}
+          {editMode ? "No links yet. Pin one below." : "No links pinned."}
         </p>
       )}
       {editMode && (

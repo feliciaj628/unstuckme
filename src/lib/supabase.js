@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-// null until .env.local has real values — callers must guard on `supabase`
+// null until .env.local has real values - callers must guard on `supabase`
 export const supabase = url && key ? createClient(url, key) : null;
 
 // ---- tasks sync ------------------------------------------------------------
@@ -118,7 +118,7 @@ export function saveProjects(userId, projects) {
 }
 
 // ---- settings sync ---------------------------------------------------------
-// data: { [localStorageKey]: string } — see utils/settingsSync.js
+// data: { [localStorageKey]: string } - see utils/settingsSync.js
 export async function fetchSettings(userId) {
   const { data, error } = await supabase
     .from("user_settings")

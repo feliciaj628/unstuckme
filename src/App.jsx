@@ -76,7 +76,7 @@ function AppInner() {
     };
   }, [user]);
 
-  // sync writes — gated on hydration so the empty initial state never
+  // sync writes - gated on hydration so the empty initial state never
   // wipes remote data before the first fetch resolves
   useEffect(() => {
     if (hydrated) {
@@ -125,7 +125,7 @@ function AppInner() {
       while (keys.length > 400) delete history[keys.shift()];
       localStorage.setItem("dayCompletions", JSON.stringify(history));
     } catch {
-      /* corrupt history — leave as-is */
+      /* corrupt history - leave as-is */
     }
   }, [progress]);
 

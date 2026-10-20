@@ -48,7 +48,7 @@ export default function TodayGoals({
         {!isCollapsed &&
           (activeTasks.length === 0 ? (
             <p className="text-sm text-soft italic py-6 pl-5">
-              No active tasks — add one above.
+              No active tasks. Add one above.
             </p>
           ) : (
             <div>

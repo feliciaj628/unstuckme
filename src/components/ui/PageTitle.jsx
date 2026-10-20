@@ -1,6 +1,6 @@
 // Shared page header: gradient sticker title in the title font with an accent
 // bar, optional subtitle line in the body font, and an optional action pinned
-// to the right. Keeps the title centered even with an action present — the
+// to the right. Keeps the title centered even with an action present - the
 // action is absolutely placed. `emoji` renders outside the gradient-clipped
 // text so it keeps its colors.
 export default function PageTitle({

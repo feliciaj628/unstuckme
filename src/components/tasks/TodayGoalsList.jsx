@@ -10,7 +10,7 @@ import Popover from "../ui/Popover";
 import { useCategories } from "../../providers/categories";
 import { useToday } from "../../utils/useToday";
 
-// view settings popover — rendered in the widget header via Hub's actions slot
+// view settings popover - rendered in the widget header via Hub's actions slot
 export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
   return (
     <Popover
@@ -151,7 +151,7 @@ export default function TodayGoalsList({
   };
 
   const todayKey = localDateKey(useToday());
-  // deferred past today (or until today — those surface as active anyway)
+  // deferred past today (or until today - those surface as active anyway)
   const todayTasks = tasks.filter(
     (t) => t.done || !t.deferredUntil || t.deferredUntil <= todayKey,
   );
@@ -160,7 +160,7 @@ export default function TodayGoalsList({
     .sort((a, b) => a.deferredUntil.localeCompare(b.deferredUntil));
   const upcomingCollapsed = collapsedCategories["section-upcoming"];
 
-  // body only — SortableWidget draws the card + header around this
+  // body only - SortableWidget draws the card + header around this
   return (
     <div>
       <GoalAddBar

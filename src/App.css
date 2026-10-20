@@ -54,7 +54,7 @@
 }
 
 /* sky blue titles: the white title's edge and glow come from a deep sky
-   blue instead of the purple button color, at about half the strength — the
+   blue instead of the purple button color, at about half the strength; the
    purple rim read as heavy against the blue sky. still enough outline for
    the white title to hold up. faded is excluded: it switches to a dark
    title with a white edge, which the shared rules already handle. */
@@ -73,7 +73,7 @@
 
 /* page subtitles: body-size text straight on the sky. on light-sky themes a
    white line washes out (down to 1.2:1), so the subtitle takes the sky's own
-   hue at a fixed deep lightness — reads as the theme's colour, clears 4.5:1
+   hue at a fixed deep lightness; reads as the theme's colour, clears 4.5:1
    on every stop of the gradient. the big title keeps its own style (large
    and outlined). dark themes keep the default light title colour. */
 :is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
@@ -85,7 +85,7 @@
   }
 }
 
-/* shared derivations — every theme inherits these unless it overrides */
+/* shared derivations - every theme inherits these unless it overrides */
 [data-theme] {
   --card-tint: rgb(255 255 255);
   --card-alpha: 0.5;
@@ -95,13 +95,13 @@
   --bg-1: color-mix(in oklch, var(--bg) 92%, white);
   --bg-2: var(--bg);
   --bg-3: color-mix(in oklch, var(--bg) 93%, white);
-  /* dashed/secondary borders — lifted toward the theme's main text color so
+  /* dashed/secondary borders - lifted toward the theme's main text color so
      they stay visible on both light and dark themes */
   --field-border-lite: color-mix(in oklch, var(--field-border) 62%, var(--text-main));
   /* streak semantics: done tracks the button accent; paused days are a
      muted, warm tint of it */
   --done: var(--btn-base);
-  /* page titles: plain white on light themes — dark themes override
+  /* page titles: plain white on light themes - dark themes override
      with a light tint pulled toward their accent */
   --title-base: #ffffff;
   --title-text: var(--title-base);
@@ -109,7 +109,7 @@
   /* button label: white fallback; the @supports block below picks dark
      or white per theme from the button's own lightness */
   --btn-text: #ffffff;
-  /* ambient shadows take the theme's hue instead of neutral slate —
+  /* ambient shadows take the theme's hue instead of neutral slate -
      colored shadows read as depth, gray ones as dirt on warm themes */
   --shadow-tint: color-mix(in oklch, var(--bg) 40%, #0f172a);
   /* page-title edges: glow in the accent; outline/lip in a deepened accent
@@ -132,7 +132,7 @@
 }
 
 /* bloom colors pre-computed here so the body gradient only references
-   finished vars — var() inside color-mix inside a gradient is unreliable */
+   finished vars; var() inside color-mix inside a gradient is unreliable */
 [data-theme] {
   --bloom-1: color-mix(in srgb, var(--btn-top) 32%, transparent);
   --bloom-2: color-mix(in srgb, var(--btn-top) 14%, transparent);
@@ -213,7 +213,7 @@
   --title-style: normal;
 }
 
-/* script: flowing connected cursive for titles only — body stays a clean
+/* script: flowing connected cursive for titles only - body stays a clean
    sans so lists and task text remain easy to read. slightly larger feel
    comes from the script's own proportions; no tracking (it breaks joins) */
 [data-font="script"] {
@@ -306,7 +306,7 @@
 }
 
 
-/* lavender: lilac-field sky, heather cards, plum accent — one family from
+/* lavender: lilac-field sky, heather cards, plum accent - one family from
    bloom to stem instead of the old green accent */
 [data-theme="lavender"] {
   --bg: #b9a6e0;
@@ -404,7 +404,7 @@
   --bg-3: #0e5a64;
 }
 
-/* deep blue: true navy depths — cooler than abyss's teal */
+/* deep blue: true navy depths - cooler than abyss's teal */
 [data-theme="deepblue"] {
   --bg: #14486e;
   --card-tint: rgb(26 60 92);
@@ -501,7 +501,7 @@
   --bg-3: #3a4e68;
 }
 
-/* blossom: cherry trees in spring — petal-white sky blushing pink toward the
+/* blossom: cherry trees in spring - petal-white sky blushing pink toward the
    bottom, cream-pink cards, deep cherry-rose accent (dark bark-plum ink).
    softer and whiter than bubblegum, cooler than shortcake. ::before
    scatters a few soft blooms in the corners. */
@@ -524,7 +524,7 @@
   --overlay-bg: rgb(255 246 250 / 0.82);
   --nav-active: #b0346a;
   --nav-text: #4a2233;
-  /* too pale for white titles — cherry ink with a white sticker edge */
+  /* too pale for white titles - cherry ink with a white sticker edge */
   --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
   --title-shadow: rgb(255 255 255 / 0.9);
   --btn-base: #b8376e;
@@ -534,7 +534,7 @@
 
 [data-theme="blossom"][data-variant="faded"] {
   --bloom-opacity: 0.55;
-  /* soften toward petal pink rather than gray — keeps white labels */
+  /* soften toward petal pink rather than gray - keeps white labels */
   --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f6d3e1);
 }
 
@@ -566,7 +566,7 @@
   opacity: 0.5;
 }
 
-/* frost's pale blues are too close under the generic variant mixes —
+/* frost's pale blues are too close under the generic variant mixes -
    push faded toward white and vivid toward a clear ice blue. */
 [data-theme="frost"][data-variant="faded"] {
   --bg: #b6cede;
@@ -638,7 +638,7 @@
   --bg-2: #f9d7dd;
   --bg-3: #f3b4c2;
   --seed-opacity: 0.35;
-  /* soften toward strawberry milk, not gray — keeps white labels legible */
+  /* soften toward strawberry milk, not gray - keeps white labels legible */
   --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f4b9c5);
 }
 
@@ -719,7 +719,7 @@
   --btn-base: #c09ae8;
 }
 
-/* celadon: pale jade tea house — deep-jade buttons, sage accents */
+/* celadon: pale jade tea house - deep-jade buttons, sage accents */
 [data-theme="celadon"] {
   --bg: #cfe0d5;
   --bg-1: #e0ebe3;
@@ -745,7 +745,7 @@
   --btn-base: #2b6854;
 }
 
-/* rosé: a glass of rosé wine — champagne-blush page deepening to a
+/* rosé: a glass of rosé wine - champagne-blush page deepening to a
    salmon-rose base, pearly cards, rose-gold rims and a deep wine accent.
    the grown-up pink: dustier than blossom, cooler than shortcake. */
 [data-theme="rose"] {
@@ -817,7 +817,7 @@
   opacity: 0.6;
 }
 
-/* pearl: faint lilac-to-mint iridescence — graphite-violet buttons */
+/* pearl: faint lilac-to-mint iridescence - graphite-violet buttons */
 [data-theme="pearl"] {
   --bg: #e7efec;
   --bg-1: #eeecf3;
@@ -843,7 +843,7 @@
   --btn-base: #4a4e6a;
 }
 
-/* paper: cream writing paper — ruled lines, ink-blue title and buttons */
+/* paper: cream writing paper - ruled lines, ink-blue title and buttons */
 [data-theme="paper"] {
   --bg: #ece4d2;
   --bg-1: #f5efe0;
@@ -867,15 +867,15 @@
   --title-base: #3a5a9c;
   --title-shadow: rgb(255 255 255 / 0.9);
   --btn-base: #375799;
-  /* ruled-line ink darkness — variants fade/ink it without touching the sheet */
+  /* ruled-line ink darkness - variants fade/ink it without touching the sheet */
   --line-opacity: 0.22;
-  /* paper reads as a real sheet — the ambient button-color blooms read
+  /* paper reads as a real sheet - the ambient button-color blooms read
      as a weird dark cast on cream, so neutralize them */
   --bloom-1: rgb(255 255 255 / 0);
   --bloom-2: rgb(255 255 255 / 0);
 }
 
-/* blanket: wrapped in an off-white knit throw — oat-cream sheet, chunky
+/* blanket: wrapped in an off-white knit throw - oat-cream sheet, chunky
    knit stitches, soft folds draped in from the edges, pillowy cards */
 [data-theme="blanket"] {
   --bg: #f1ebe1;
@@ -901,7 +901,7 @@
   --title-shadow: rgb(255 255 255 / 0.95);
   --btn-base: #8a7060;
   --shadow-tint: #6b5848;
-  /* stitch + fold strength — variants change these, not the cream */
+  /* stitch + fold strength - variants change these, not the cream */
   --knit-opacity: 0.55;
   --fold-opacity: 0.75;
   /* button-color blooms read as a stain on cream; keep only warm light */
@@ -1009,7 +1009,7 @@
   --star-opacity: calc(var(--aurora-opacity) + 0.15);
 }
 
-/* ---- intensity variants, computed — one pair covers every theme ----
+/* ---- intensity variants, computed - one pair covers every theme ----
    faded: lighter + softer (same hue, higher lightness; more translucent
    card, toned-down button). vivid: saturated bg, crisper card, punchier
    button. dark themes override the mix endpoints below. */
@@ -1020,14 +1020,14 @@
   --card-bg: rgb(from var(--card-tint) r g b / 0.45);
   --btn-bottom: color-mix(in oklch, var(--btn-base) 78%, #cbd5e1);
   --btn-top: color-mix(in oklch, var(--btn-base) 92%, white);
-  /* white titles wash out on the lighter bg — use the theme's own ink,
+  /* white titles wash out on the lighter bg - use the theme's own ink,
      nudged toward its accent so each theme keeps its hue */
   --title-text: color-mix(in oklch, var(--text-main) 75%, var(--btn-base));
-  /* dark title on a light bg — light edge instead of a dark-on-dark shadow */
+  /* dark title on a light bg - light edge instead of a dark-on-dark shadow */
   --title-shadow: rgb(255 255 255 / 0.9);
 }
 
-/* vivid: more of the theme's own color — chroma up, a touch deeper — rather
+/* vivid: more of the theme's own color - chroma up, a touch deeper - rather
    than mixing toward a fixed blue (which turned warm themes purple).
    out-of-gamut results are gamut-mapped by the browser. without relative
    color support vivid bg renders like balanced. */
@@ -1060,7 +1060,7 @@
   --bg-1: color-mix(in oklch, var(--bg) 82%, #64748b);
   --bg-2: color-mix(in oklch, var(--bg) 78%, #64748b);
   --bg-3: color-mix(in oklch, var(--bg) 88%, #64748b);
-  /* faded dark bg is still dark — keep the theme's light title and undo the
+  /* faded dark bg is still dark - keep the theme's light title and undo the
      generic faded white edge, so the edge falls back to the deep accent */
   --title-text: var(--title-base);
   --title-shadow: initial;
@@ -1134,7 +1134,7 @@
   --bloom-2: rgb(240 200 150 / 0.1);
 }
 
-/* faded: lighter roast — top stays dark enough for the light nav/title */
+/* faded: lighter roast - top stays dark enough for the light nav/title */
 [data-theme="coffee"][data-variant="faded"] {
   --bg-1: #3e2a1f;
   --bg-2: #52372a;
@@ -1246,7 +1246,7 @@
   --nav-text: #fdeaf2;
   --title-base: #fff6f0;
   /* the subtitle sits over the pink-to-gold middle of the sky: deep plum ink
-     reads there, where light text fails (2.3–3.2:1) */
+     reads there, where light text fails (2.3-3.2:1) */
   --subtitle-ink: #26091f;
   --btn-base: #c2305f;
   --shadow-tint: #5a1f45;
@@ -1256,7 +1256,7 @@
   --sun-opacity: 0.8;
 }
 
-/* faded: pastel evening — top stays deep enough for the light nav/title */
+/* faded: pastel evening - top stays deep enough for the light nav/title */
 [data-theme="pinksunset"][data-variant="faded"] {
   --bg-1: #85559a;
   --bg-2: #ea8fb0;
@@ -1264,11 +1264,11 @@
   --title-text: var(--title-base);
   --title-shadow: initial;
   --sun-opacity: 0.65;
-  /* soften toward the pink sky rather than gray — keeps white labels */
+  /* soften toward the pink sky rather than gray - keeps white labels */
   --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #e0628e);
 }
 
-/* vivid: the full blaze — rich violet, hot pink, deep gold. pins card and
+/* vivid: the full blaze - rich violet, hot pink, deep gold. pins card and
    button values to the base ones so the generic vivid tweaks (thinner
    cards, brighter button top) don't stack on top */
 [data-theme="pinksunset"][data-variant="vivid"] {
@@ -1282,7 +1282,7 @@
 }
 body {
   /* flat gradient + two ambient blooms: light sheen top-left, accent glow
-     bottom-right — color-mixed from the theme's button color */
+     bottom-right, color-mixed from the theme's button color */
   background-image:
     radial-gradient(
       65vw 65vw at 18% -5%,
@@ -1314,7 +1314,7 @@ body {
   transition: background 0.25s ease;
 }
 
-/* calm mode wants quieter color — strip the decorative blooms */
+/* calm mode wants quieter color - strip the decorative blooms */
 [data-calm="true"] body {
   background-image: linear-gradient(
     160deg,
@@ -1358,7 +1358,7 @@ body {
     transform: skewY(-5deg) translateX(4%) scaleY(1.12);
   }
 }
-/* twilight's mist layer — same fixed full-viewport shell as the starfield. */
+/* twilight's mist layer - same fixed full-viewport shell as the starfield. */
 [data-theme="twilight"]::after {
   content: "";
   position: fixed;
@@ -1412,7 +1412,7 @@ body {
 
 
 
-/* lumen: warm emberlight ribbons rising like a slow dawn — inverted
+/* lumen: warm emberlight ribbons rising like a slow dawn - inverted
    cousin of aurora's arcs, drifting gently upward. */
 [data-theme="lumen"]::before {
   content: "";
@@ -1447,7 +1447,7 @@ body {
 /* shortcake: a frosting band behind the navbar with scallops dripping off
    its bottom edge, drawn on the nav itself so it always matches the nav's
    height (60px, taller when the links wrap on narrow screens) and scrolls
-   with it. strawberry seeds — tiny golden teardrops at coprime tiles —
+   with it. strawberry seeds: tiny golden teardrops at coprime tiles,
    are masked so they only appear in the berry half of the page. */
 [data-theme="shortcake"] nav {
   position: relative;
@@ -1509,7 +1509,7 @@ body {
     );
 }
 
-/* intensity = ink darkness, not paper color — re-pin the sheet's bg vars
+/* intensity = ink darkness, not paper color - re-pin the sheet's bg vars
    here (after the generic variant mixes) so only the lines change */
 [data-theme="paper"][data-variant="faded"] {
   --bg-1: #f5efe0;
@@ -1525,7 +1525,7 @@ body {
   --line-opacity: 0.38;
 }
 
-/* blanket knit: stockinette — rows of V stitches (two leaning yarn loops,
+/* blanket knit: stockinette - rows of V stitches (two leaning yarn loops,
    lit on top, oat-shaded below) that nest into the row beneath, scaled up
    like a chunky throw. static. */
 [data-theme="blanket"]::before {
@@ -1539,7 +1539,7 @@ body {
   background-size: 36px 30px;
 }
 
-/* blanket folds: the throw tucked around you — deep soft creases down both
+/* blanket folds: the throw tucked around you - deep soft creases down both
    sides, a rolled edge along the top, a highlight on each fold's crest */
 [data-theme="blanket"]::after {
   content: "";
@@ -1726,7 +1726,7 @@ body {
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 1rem;
-    /* inner top highlight + ambient depth — gives the glass a lit edge */
+    /* inner top highlight + ambient depth - gives the glass a lit edge */
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.6),
       0 12px 32px color-mix(in srgb, var(--shadow-tint) 22%, transparent),
@@ -1746,7 +1746,7 @@ body {
       0 6px 18px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
   }
 
-  /* blanket: puffy quilted cards — rounder, lit top, soft shaded underside */
+  /* blanket: puffy quilted cards - rounder, lit top, soft shaded underside */
   [data-theme="blanket"] .card {
     border-radius: 1.4rem;
     box-shadow:
@@ -1757,7 +1757,7 @@ body {
   }
 
 
-  /* opaque variant for floating menus (nav dropdown, popovers) — same
+  /* opaque variant for floating menus (nav dropdown, popovers) - same
      theme hue as .card but alpha forced to 1 so content below can't bleed */
   .card-solid {
     background-color: rgb(from var(--card-bg) r g b / 1);
@@ -1775,7 +1775,7 @@ body {
     background-color: var(--pill-bg);
   }
 
-  /* lighter variant for big list containers — more see-through */
+  /* lighter variant for big list containers - more see-through */
   .pill-soft {
     background-color: color-mix(in srgb, var(--pill-bg) 45%, transparent);
   }
@@ -2048,7 +2048,7 @@ body {
 
   /* subtitle under a page title: the title colour by default; light-sky
      themes set --subtitle-ink to a deep sky-tinted ink instead (see top of
-     file). full opacity — it's small text and needs every bit of contrast */
+     file). full opacity; it's small text and needs every bit of contrast */
   .page-subtitle {
     color: var(--subtitle-ink, var(--title-text));
   }

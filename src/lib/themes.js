@@ -5,7 +5,7 @@ export const VARIANTS = [
 ];
 
 // order = display order; premium themes render under a divider at the
-// bottom — they'll gate on a subscription later
+// bottom - they'll gate on a subscription later
 export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "starry", "abyss", "deepblue", "nebula", "moonlit", "winter", "lumen", "twilight", "pinksunset", "paper"];
 
 // seasonal collections: listed in their own section below free/premium and

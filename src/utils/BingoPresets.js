@@ -1,4 +1,4 @@
-// themed bingo presets — each theme has an easy/medium/hard pool, and every
+// themed bingo presets - each theme has an easy/medium/hard pool, and every
 // pool is larger than the board so loading a preset deals a random subset
 // every time. easy = a few minutes, medium = 10-30 minutes, hard = an hour+,
 // a whole day, or something you've been avoiding.
@@ -424,7 +424,7 @@ export const BINGO_PRESETS = [
   {
     id: "mixed",
     name: "🎲 Mixed bag",
-    desc: "A little of everything — self care, chores, fitness, productivity.",
+    desc: "A little of everything: self care, chores, fitness, productivity.",
     // same-level pools merged at deal time
     items: null,
   },

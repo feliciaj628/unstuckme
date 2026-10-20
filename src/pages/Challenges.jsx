@@ -25,7 +25,7 @@ const CHALLENGES = [
     id: "oneshot",
     emoji: "🎯",
     title: "One Shot",
-    desc: "Finish without interruptions — leaving the page fails the run",
+    desc: "Finish without interruptions. Leaving the page fails the run",
     mode: "countup",
   },
   {
@@ -145,7 +145,7 @@ export default function Challenges({ tasks = [] }) {
         success: beat,
         message: beat
           ? `New best: ${formatTime(secs)}!`
-          : `${formatTime(secs)} — didn't beat ${formatTime(prev)}.`,
+          : `${formatTime(secs)}. Didn't beat ${formatTime(prev)}.`,
       });
     } else {
       setResult({
@@ -162,7 +162,7 @@ export default function Challenges({ tasks = [] }) {
   useEffect(() => {
     if (!session?.durationSec || result) return;
     const t = setTimeout(() => {
-      finish(true, { message: "You made it — time's up!" }, session.durationSec);
+      finish(true, { message: "You made it, time's up!" }, session.durationSec);
     }, session.durationSec * 1000);
     return () => clearTimeout(t);
   }, [session, result, finish]);
@@ -171,7 +171,7 @@ export default function Challenges({ tasks = [] }) {
   useEffect(() => {
     if (!session || challenge?.id !== "oneshot" || result) return;
     const onHide = () => {
-      setResult({ success: false, message: "Interrupted — you left the page." });
+      setResult({ success: false, message: "Interrupted. You left the page." });
     };
     const onVis = () => {
       if (document.hidden) onHide();
@@ -250,7 +250,7 @@ export default function Challenges({ tasks = [] }) {
               {challenge.id === "combo" && (
                 <>
                   <p className="text-sm text-soft">
-                    Check off 3 tasks in a row — {comboDone.length}/3 done
+                    Check off 3 tasks in a row. {comboDone.length}/3 done
                   </p>
                   {comboDone.length > 0 && (
                     <ul className="text-left flex flex-col gap-2">
@@ -289,7 +289,7 @@ export default function Challenges({ tasks = [] }) {
                           setComboDone(next);
                           if (next.length >= 3) {
                             finish(true, {
-                              message: "Combo complete — 3 in a row!",
+                              message: "Combo complete, 3 in a row!",
                             });
                           }
                         }}
@@ -439,7 +439,7 @@ export default function Challenges({ tasks = [] }) {
           ← Back
         </Link>
       </div>
-      <PageTitle subtitle="Pick one — small, timed, done.">
+      <PageTitle subtitle="Pick one: small, timed, done.">
         Choose a challenge
       </PageTitle>
       <div className="mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-4 px-6">

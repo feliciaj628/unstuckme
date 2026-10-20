@@ -3,9 +3,9 @@ import { useLocalList } from "../../utils/localList";
 import { localDateKey } from "../../utils/dates";
 
 // long-running goals ("resolutions" that can start any day), always on the
-// hub as a quiet reminder. no deadlines, progress bars or day counts — just
+// hub as a quiet reminder. no deadlines, progress bars or day counts - just
 // the goal, why it matters, and when it started.
-// body only — SortableWidget draws the card + header around this
+// body only - SortableWidget draws the card + header around this
 
 function formatStart(dateKey) {
   const d = new Date(`${dateKey}T12:00:00`);

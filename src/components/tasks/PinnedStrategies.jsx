@@ -7,7 +7,7 @@ import { useLocalList } from "../../utils/localList";
 
 // pinned go-to strategies; each tile links to its /start flow or page.
 // custom strategies (name + optional description/link) live in localStorage
-// next to the pinned ones. body only — SortableWidget draws the card + header
+// next to the pinned ones. body only - SortableWidget draws the card + header
 export default function PinnedStrategies({ editMode = false }) {
   const { favorites, pinned, toggleFavorite } = useFavoriteStrategies();
   const customs = useLocalList("customStrategies");
@@ -63,7 +63,7 @@ export default function PinnedStrategies({ editMode = false }) {
     </Popover>
   );
 
-  // "+ your own" tile — opens the small custom form (Customize mode only)
+  // "+ your own" tile - opens the small custom form (Customize mode only)
   const addCustomTile = editMode && (
     <Popover
       panelClassName="w-64"
@@ -163,8 +163,8 @@ export default function PinnedStrategies({ editMode = false }) {
         <div className="flex flex-col gap-2">
           <p className="text-sm text-soft italic">
             {editMode
-              ? "Nothing pinned yet — pin a strategy below, star one on the Get Started page, or add your own."
-              : "Nothing pinned yet — star one on the Get Started page."}
+              ? "Nothing pinned yet. Pin a strategy below, star one on the Get Started page, or add your own."
+              : "Nothing pinned yet. Star one on the Get Started page."}
           </p>
           {pinPicker}
           {addCustomTile}

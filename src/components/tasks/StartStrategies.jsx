@@ -85,7 +85,7 @@ export function BreakItDown({ task, updateTask, onDone }) {
   return (
     <div className="flex flex-col gap-2 py-1">
       <p className="text-xs text-soft">
-        List a few small steps — put the easiest one first. Each should feel
+        List a few small steps, easiest one first. Each should feel
         doable on its own.
       </p>
       {task.subtasks.length > 0 && (
@@ -110,7 +110,7 @@ export function BreakItDown({ task, updateTask, onDone }) {
         onKeyDown={(e) => e.key === "Enter" && add()}
         placeholder={
           task.subtasks.length === 0
-            ? "The tiniest first step — e.g. open the doc"
+            ? "The tiniest first step, e.g. open the doc"
             : "Next small step, then Enter"
         }
         className="field px-2 py-1 text-sm w-full"
@@ -136,7 +136,7 @@ export function BreakItDown({ task, updateTask, onDone }) {
   );
 }
 
-// smallest step: just name the tiniest first move — no list required
+// smallest step: just name the tiniest first move - no list required
 export function SmallestStep({ task, updateTask, onDone }) {
   const [text, setText] = useState("");
   const submit = () => {
@@ -152,7 +152,7 @@ export function SmallestStep({ task, updateTask, onDone }) {
   return (
     <div className="flex flex-col gap-2 py-1">
       <p className="text-xs text-soft">
-        Don't plan the whole thing — just name the smallest possible first
+        Don't plan the whole thing. Just name the smallest possible first
         move. Open the doc. Put on shoes. One line.
       </p>
       <input
@@ -287,7 +287,7 @@ export function Breather({ onDone }) {
             onClick={onDone}
             className="button px-4 py-1.5 rounded text-sm cursor-pointer"
           >
-            {left === 0 ? "Done — I'm a bit calmer" : "I've breathed enough"}
+            {left === 0 ? "Done, I'm a bit calmer" : "I've breathed enough"}
           </button>
         )}
       </div>
@@ -368,7 +368,7 @@ export function Exposure({ task, updateTask, onDone }) {
   return (
     <div className="flex flex-col gap-2 py-1">
       <p className="text-xs text-soft">
-        List tiny exposures, easiest first — like "just open the doc". Each one
+        List tiny exposures, easiest first, like "just open the doc". Each one
         you do makes the next less scary.
       </p>
       {ladder.length > 0 && (
@@ -465,7 +465,7 @@ export function Transition({ task, updateTask, onDone }) {
   );
 }
 
-// refine: turn the vague "not good enough" feeling into named weak spots —
+// refine: turn the vague "not good enough" feeling into named weak spots -
 // each one becomes a concrete fix step on the task
 export function Refine({ task, updateTask, onDone }) {
   const [text, setText] = useState("");
@@ -485,7 +485,7 @@ export function Refine({ task, updateTask, onDone }) {
   return (
     <div className="flex flex-col gap-2 py-1">
       <p className="text-xs text-soft">
-        You already have a draft — "not good enough" is a feeling, not a step.
+        You already have a draft. "Not good enough" is a feeling, not a step.
         Name the specific spots that could be better (a paragraph, a section, a
         detail). Each one becomes a fix you can actually do.
       </p>
@@ -537,7 +537,7 @@ export function Refine({ task, updateTask, onDone }) {
   );
 }
 
-// rebel: reverse psychology — you are NOT allowed to do the task itself,
+// rebel: reverse psychology - you are NOT allowed to do the task itself,
 // only the trivial precursor step. Rebelling "upward" does the rest.
 export function Rebel({ task, updateTask, onDone }) {
   const [text, setText] = useState("");
@@ -560,7 +560,7 @@ export function Rebel({ task, updateTask, onDone }) {
     <div className="flex flex-col gap-2 py-1">
       <p className="text-xs text-soft">
         You're officially banned from doing this task. You're only allowed the
-        tiny precursor — "I'm not going to the store, I'm just getting
+        tiny precursor: "I'm not going to the store, I'm just getting
         dressed." What's your not-the-task step?
       </p>
       <input

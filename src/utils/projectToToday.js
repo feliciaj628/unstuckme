@@ -1,4 +1,4 @@
-// copies a project task — or one of its subtasks — into the shape of a today
+// copies a project task - or one of its subtasks - into the shape of a today
 // goal (no id; caller assigns). Subtasks fall back to their parent's category
 // and priority so the goal still groups/sorts sensibly on the Hub.
 export function toTodayGoal(item, parent) {

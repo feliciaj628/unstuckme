@@ -1,4 +1,4 @@
-// PARKED with ./Streak.jsx — see that file for how to re-add the streak.
+// PARKED with ./Streak.jsx - see that file for how to re-add the streak.
 import { localDateKey as dateKey } from "../../utils/dates";
 
 // empty days pause the streak automatically; this many in a row are forgiven,

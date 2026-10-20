@@ -1,4 +1,4 @@
-// PARKED — not imported anywhere. The streak was removed from the Hub stats
+// PARKED - not imported anywhere. The streak was removed from the Hub stats
 // bar (TodayStrip) but kept here and in ./useStreak.js, working, in case it
 // comes back.
 //
@@ -38,8 +38,8 @@ export function StreakButton({ streak, doneToday, className, onClick }) {
           className="text-xs rounded-full px-2 py-0.5 text-(--paused) bg-(--chip-bg)"
           title={
             streak.lastChance
-              ? "Last paused day — finish a goal today to keep the streak"
-              : "Streak paused — finish a goal to pick it back up"
+              ? "Last paused day. Finish a goal today to keep the streak"
+              : "Streak paused. Finish a goal to pick it back up"
           }
         >
           ⏸ paused
@@ -56,7 +56,7 @@ export function StreakDetail({ streak, doneToday }) {
     <div className="w-full pt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
       <div
         className="flex items-center gap-1"
-        title="Recent days — accent = goal completed, muted = paused"
+        title="Recent days: accent = goal completed, muted = paused"
       >
         {Array.from({ length: 14 }, (_, i) => {
           const d = shiftDays(now, -(13 - i));
@@ -77,8 +77,8 @@ export function StreakDetail({ streak, doneToday }) {
       {paused && (
         <span className="text-xs text-soft">
           {lastChance
-            ? "Paused — today's the last day to keep it going"
-            : "Paused — finish a goal to pick it back up"}
+            ? "Paused. Today's the last day to keep it going"
+            : "Paused. Finish a goal to pick it back up"}
         </span>
       )}
       <Popover

@@ -88,7 +88,7 @@ export default function ProjectDetail({
 
   // subtasks are one level deep: the task's own subtasks are lifted to sit
   // right after it under the new parent. all fields are kept so promoting it
-  // back restores the task. finished tasks can't be nested — their win is
+  // back restores the task. finished tasks can't be nested - their win is
   // already counted, and subtask checkboxes don't track that
   const nestTask = (taskId, parentId) => {
     const task = project.tasks.find((t) => t.id === taskId);

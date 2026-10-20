@@ -7,7 +7,7 @@ import {
   saveTodayEnergy,
 } from "../../utils/energy";
 
-// slim stat bar: energy check-in, today's count and a 7-day sparkline —
+// slim stat bar: energy check-in, today's count and a 7-day sparkline -
 // clicking a segment expands its detail (energy picker, chips for today, a
 // Mon→Sun chart for the week).
 // the streak segment used to lead this bar; it's parked in ./Streak.jsx

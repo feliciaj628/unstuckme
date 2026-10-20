@@ -27,7 +27,7 @@ function loadSaved() {
       };
     }
   } catch {
-    /* corrupt — start fresh */
+    /* corrupt - start fresh */
   }
   return null;
 }

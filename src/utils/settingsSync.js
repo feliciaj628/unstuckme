@@ -47,7 +47,7 @@ function restoreLocal(data) {
   }
 }
 // module-level so the sign-out button can force the last upload before the
-// session dies — after signOut resolves, RLS rejects the write and the stale
+// session dies - after signOut resolves, RLS rejects the write and the stale
 // remote would clobber local changes on the next login
 let flush = null;
 
@@ -70,7 +70,7 @@ export function useSettingsSync(userId) {
     let cancelled = false;
     let timer;
 
-    // meta.saved is only written after the upsert succeeds — marking it early
+    // meta.saved is only written after the upsert succeeds - marking it early
     // made a failed save look current, so the next login restored stale remote
     const upload = async () => {
       const local = canonical(snapshotLocal());

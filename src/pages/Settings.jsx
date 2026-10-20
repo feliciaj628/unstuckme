@@ -190,7 +190,7 @@ function CategoryManager({ open, onToggle }) {
         )}
         {categories.length === 0 && (
           <p className="text-sm text-soft italic">
-            No categories — tasks will be Uncategorized.
+            No categories. Tasks will be Uncategorized.
           </p>
         )}
       </ul>
@@ -203,7 +203,7 @@ function CalmSection({ open, onToggle }) {
   return (
     <Section
       title="Calm mode"
-      desc="A quieter, simpler app — fewer things on screen, less motion and color."
+      desc="A quieter, simpler app: fewer things on screen, less motion and color."
       open={open}
       onToggle={onToggle}
     >
@@ -211,7 +211,7 @@ function CalmSection({ open, onToggle }) {
         <div>
           <p className="font-bold text-sm text-main">Calm mode</p>
           <p className="text-xs text-soft">
-            Everything below turns on at once — toggle options to fine-tune.
+            Everything below turns on at once. Toggle options to fine-tune.
           </p>
         </div>
         <Toggle
@@ -313,11 +313,11 @@ function Settings() {
         {/* Color theme */}
         <Section
           title="Color theme"
-          desc="Pick a vibe — it applies instantly and sticks around."
+          desc="Pick a vibe; it applies instantly and sticks around."
           open={open.theme}
           onToggle={() => toggleSection("theme")}
         >
-          {/* intensity bar — sticky so it stays in reach while scrolling themes */}
+          {/* intensity bar, sticky so it stays in reach while scrolling themes */}
           <div className="sticky top-3 z-10 -mx-2 px-2 pb-3 mb-4 backdrop-blur-sm">
             <div className="card p-3 flex items-center gap-3 shadow-lg">
               <span className="text-xs font-semibold text-soft uppercase tracking-wide shrink-0">
@@ -456,7 +456,7 @@ function Settings() {
                         }`}
                       >
                         <span className="block title-font text-2xl text-main mb-1">
-                          {f.name} — Aa Bb
+                          {f.name} · Aa Bb
                         </span>
                         <span className="block text-sm text-soft font-(family-name:--font-body)">
                           {f.desc}. The quick brown fox jumps over the lazy dog.

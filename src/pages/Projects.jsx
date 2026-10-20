@@ -5,7 +5,7 @@ import Popover from "../components/ui/Popover";
 import PageTitle from "../components/ui/PageTitle";
 
 
-// project accent colors — quiet dot beside the name
+// project accent colors - quiet dot beside the name
 const PROJECT_COLORS = {
   red: "bg-red-400",
   orange: "bg-orange-400",
@@ -15,7 +15,7 @@ const PROJECT_COLORS = {
   violet: "bg-violet-400",
 };
 
-// one project in the sidebar — click to select, hover reveals edit/delete
+// one project in the sidebar - click to select, hover reveals edit/delete
 function ProjectRow({ project, selected, onSelect, onRename, onDelete, onPin, onColor }) {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(project.name);
@@ -282,7 +282,7 @@ export default function Projects({ projects, setProjects, tasks, setTasks, setPr
 
               {projects.length === 0 && (
                 <p className="text-sm text-soft italic text-center py-8">
-                  No projects yet — add one above to get started.
+                  No projects yet. Add one above to get started.
                 </p>
               )}
             </div>

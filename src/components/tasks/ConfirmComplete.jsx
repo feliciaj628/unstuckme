@@ -1,4 +1,4 @@
-// completion confirm — covers the task surface, asks before marking done.
+// completion confirm - covers the task surface, asks before marking done.
 // one horizontal line so it fits short surfaces: on a single task row
 // (under ~64px tall) the task-name line hides, since the row itself already
 // shows the name behind the dim overlay

@@ -6,7 +6,7 @@ import { toTodayGoal } from "../../utils/projectToToday";
 // subtask to today in one click. Stays open so several can be picked in a row.
 export default function ProjectPicker({ projects, onAdd }) {
   const [query, setQuery] = useState("");
-  // keys added while this popover session is open — feedback only
+  // keys added while this popover session is open - feedback only
   const [added, setAdded] = useState(() => new Set());
 
   const q = query.trim().toLowerCase();

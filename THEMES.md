@@ -2,8 +2,8 @@
 
 Everything visual lives in two places:
 
-- **`src/App.css`** — the actual colors. Each theme is a `[data-theme="…"]` block of CSS variables setting base tokens (`--bg`, `--card-tint`, `--btn-base`, text colors, surfaces). Gradient stops (`--bg-1/3`), `--card-bg`, and `--btn-top` are derived automatically in the shared `[data-theme]` block, and `faded`/`vivid` variants are computed with `color-mix` — no per-theme variant blocks needed.
-- **`src/lib/themes.js`** — `THEMES` (names/emojis/swatches for the Settings picker), `VARIANTS`, `FONTS`. Update this when adding/removing themes or fonts; the CSS is what actually paints. Old theme IDs get renamed in `currentSettings()` so saved choices carry over.
+- **`src/App.css`** - the actual colors. Each theme is a `[data-theme="…"]` block of CSS variables setting base tokens (`--bg`, `--card-tint`, `--btn-base`, text colors, surfaces). Gradient stops (`--bg-1/3`), `--card-bg`, and `--btn-top` are derived automatically in the shared `[data-theme]` block, and `faded`/`vivid` variants are computed with `color-mix` - no per-theme variant blocks needed.
+- **`src/lib/themes.js`** - `THEMES` (names/emojis/swatches for the Settings picker), `VARIANTS`, `FONTS`. Update this when adding/removing themes or fonts; the CSS is what actually paints. Old theme IDs get renamed in `currentSettings()` so saved choices carry over.
 
 ## The variables
 
@@ -12,7 +12,7 @@ Each theme block sets the same tokens. What they drive:
 | Token | Used for |
 |---|---|
 | `--bg-1/2/3` | page background gradient (three stops) |
-| `--card-bg`, `--card-border` | big surfaces — `.card`, `.card-solid` derives its opaque color from `--card-bg` |
+| `--card-bg`, `--card-border` | big surfaces - `.card`, `.card-solid` derives its opaque color from `--card-bg` |
 | `--pill-bg`, `--pill-hover`, `--pill-soft` | task rows, option tiles, menu items (`pill-soft` = 45% of `pill-bg`) |
 | `--panel-bg` | popovers/dropdowns (`.panel`) |
 | `--chip-bg` | small tags (`.chip`) |
@@ -25,7 +25,7 @@ Each theme block sets the same tokens. What they drive:
 | `--btn-text` | button label color, derived automatically: dark accent-tinted ink when `--btn-bottom` is lighter than oklch L 0.6, white otherwise. Never hard-code `text-white` on `.button`: Tailwind utilities beat component styles |
 | `--shadow-tint` | card/button shadow color, derived from `--bg` so shadows carry the theme's hue |
 
-Shared bits that are the same in every theme (`--font-*`, shadows, radii) live in `.card`/`.pill`/etc. in the `@layer components` block below the themes — change those once and they apply everywhere.
+Shared bits that are the same in every theme (`--font-*`, shadows, radii) live in `.card`/`.pill`/etc. in the `@layer components` block below the themes - change those once and they apply everywhere.
 
 ## Contrast targets
 
@@ -61,7 +61,7 @@ Page titles (`PageTitle`) have three parts: `.page-title` (fade/rise entrance), 
 
 Two ways, pick per change:
 
-1. **Token-level (every theme same value).** If the token is identical across themes already (e.g. all light themes use `rgb(255 255 255 / 0.7)` for `--pill-bg`), edit each `[data-theme]` block the same way. Tip: `Ctrl+F` the old value — if it appears verbatim in every block, find-and-replace is safe and uniform. `night` is the exception — it uses dark values on purpose.
+1. **Token-level (every theme same value).** If the token is identical across themes already (e.g. all light themes use `rgb(255 255 255 / 0.7)` for `--pill-bg`), edit each `[data-theme]` block the same way. Tip: `Ctrl+F` the old value - if it appears verbatim in every block, find-and-replace is safe and uniform. `night` is the exception - it uses dark values on purpose.
 
 2. **Semantic change.** If you mean "always 10% lighter" rather than "always this hex", adjust each theme's value proportionally instead of copying one hex. Copying a hex across themes bakes one theme's hue into all of them.
 
@@ -74,7 +74,7 @@ Two ways, pick per change:
 - **faded** mixes toward white. Titles switch to the theme's own ink (`--text-main` nudged toward `--btn-base`).
 - **vivid** raises the theme's own chroma with relative oklch colors, so warm themes stay warm; the old mix toward a fixed blue turned them purple. Browsers without relative-color support render vivid backgrounds like balanced.
 
-Dark themes override both with their own gloom mixes. To change intensity behavior, edit those shared blocks — no per-theme variant blocks exist apart from frost's.
+Dark themes override both with their own gloom mixes. To change intensity behavior, edit those shared blocks - no per-theme variant blocks exist apart from frost's.
 
 ## Aurora
 
@@ -108,10 +108,10 @@ Every non-starry theme gets its own background decoration in the same three fixe
 | `blossom` | five-petal cherry blossoms (inline SVG) down the right edge and in the bottom-left corner (`::before`, strength via `--bloom-opacity`) | none |
 | `rose` | a few still champagne bubbles up the right side (`::before`), plus rose-gold card rims, button rims, focus glow and title bar (`--rose-gold`) | none |
 
-Rules for moving layers — breaking them makes the loop visibly jump:
+Rules for moving layers - breaking them makes the loop visibly jump:
 
 - Moving layers extend past the viewport (e.g. `bottom: -1200px`) and animate one shared keyframe by a fixed distance: `deco-rise` (−1200px Y), `deco-fall` (600px X, 1200px Y), `deco-drift-x` (1200px X).
-- Every tile in the layer must divide that distance on the moving axis (rise: heights divide 1200; fall: widths divide 600 and heights divide 1200; drift-x: widths divide 1200). Non-moving axes are free — use odd, coprime sizes so dots don't line up in columns.
+- Every tile in the layer must divide that distance on the moving axis (rise: heights divide 1200; fall: widths divide 600 and heights divide 1200; drift-x: widths divide 1200). Non-moving axes are free - use odd, coprime sizes so dots don't line up in columns.
 - Shapes that aren't circles (petals, pines) are inline SVG `data:` URIs. Leave a transparent row at the edge of `repeat-x` SVG tiles, or the tile edge draws a seam line.
 
 Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduced-motion` stops the motion.
@@ -120,7 +120,7 @@ Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduc
 
 1. Copy a `[data-theme]` block, rename the selector, recolor tokens (`--bg`, `--card-tint`, `--btn-base`, `--nav-active`, `--nav-text`, `--title-text`, the three text colors, `--field-border`, `--chip-bg`, `--overlay-bg`).
 2. If retiring an old theme ID, chain a `.replace("oldId", "newId")` in `currentSettings()` in `themes.js`.
-3. Add an entry to `THEMES` in `themes.js` — `bg`/`card`/`button` fields are just the Settings-picker swatch; keep them matching the CSS values.
+3. Add an entry to `THEMES` in `themes.js` - `bg`/`card`/`button` fields are just the Settings-picker swatch; keep them matching the CSS values.
 4. Sanity-check: set it in Settings, flip variants, check contrast on buttons + nav.
 
 ## Quick verification loop
@@ -129,4 +129,4 @@ Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduc
 npm run dev → Settings → pick theme + variant → click around Hub/tasks
 ```
 
-DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode overrides (`[data-calm="true"]` block ~line 391) ride on top — test with it on too.
+DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode overrides (`[data-calm="true"]` block ~line 391) ride on top - test with it on too.

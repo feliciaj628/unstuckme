@@ -57,7 +57,7 @@ function StatCard({ icon, label, total, noun, empty, counts }) {
   );
 }
 
-// low-pressure by design: only what got done is shown — no targets,
+// low-pressure by design: only what got done is shown - no targets,
 // comparisons, percentages, or zero counts for untouched categories
 export default function Progress({ progress }) {
   const { emojiFor } = useCategories();

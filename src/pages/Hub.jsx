@@ -562,7 +562,7 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
                         className="flex items-center gap-2 text-sm cursor-pointer rounded px-1 py-1 hover:chip"
                         title={
                           calm.on
-                            ? "Calm Mode controls this — see Calm settings"
+                            ? "Calm Mode controls this. See Calm settings"
                             : undefined
                         }
                       >

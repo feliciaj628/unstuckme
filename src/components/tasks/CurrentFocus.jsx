@@ -56,13 +56,13 @@ export default function CurrentFocus({
   // calm's simpler rows or the Settings switch: check off without the overlay
   const askFirst = usePrefs().confirmComplete && !simpleRows;
 
-  // body only — SortableWidget draws the card + header around this
+  // body only - SortableWidget draws the card + header around this
   return (
     <div>
       {!task || task.done ? (
         <div className="flex flex-col gap-2">
           <p className="text-sm text-soft italic">
-            {task?.done ? "Focus completed — nice work!" : "Nothing pinned."}
+            {task?.done ? "Focus completed, nice work!" : "Nothing pinned."}
           </p>
           <div className="flex items-center gap-3">
             <Popover

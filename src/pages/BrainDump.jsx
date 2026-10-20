@@ -85,7 +85,7 @@ function BrainDump({ tasks, setTasks, projects, setProjects }) {
 
         {items.length === 0 ? (
           <p className="text-sm text-soft italic text-center py-6">
-            Nothing dumped yet — just start typing above.
+            Nothing dumped yet. Just start typing above.
           </p>
         ) : (
           <ul className="flex flex-col gap-1">

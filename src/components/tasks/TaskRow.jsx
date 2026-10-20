@@ -26,7 +26,7 @@ import { useCategories } from "../../providers/categories";
 import { useCalm, calmFlag } from "../../providers/calm";
 import { usePrefs } from "../../providers/prefs";
 
-// "Tomorrow" / weekday if within a week / short date — shown as a meta chip
+// "Tomorrow" / weekday if within a week / short date - shown as a meta chip
 function deferredLabel(dateKey) {
   const today = localDateKey();
   if (dateKey === today) return null;
@@ -40,7 +40,7 @@ function deferredLabel(dateKey) {
   return `→ ${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
 }
 
-// difficulty as a 1-3 dot gauge — distinct from priority's emoji+word
+// difficulty as a 1-3 dot gauge - distinct from priority's emoji+word
 const DIFF_FILL = { Easy: 1, Medium: 2, Hard: 3 };
 const DIFF_TONE = {
   Easy: "bg-green-400",
@@ -478,7 +478,7 @@ export default function TaskRow({
           {task.text}
         </button>
 
-        {/* right-side info/action cluster — compact, actions reveal on hover */}
+        {/* right-side info/action cluster, compact, actions reveal on hover */}
         <div className="flex items-center gap-2 shrink-0">
           {!simpleRows && task.subtasks.length > 0 && (
             <span className="text-xs text-soft">

@@ -32,7 +32,7 @@ export default function Popover({
     place();
     const onKeyDown = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKeyDown);
-    // the panel is fixed-positioned, so it doesn't move with page scroll —
+    // the panel is fixed-positioned, so it doesn't move with page scroll -
     // re-anchor it or it drifts away from its button
     window.addEventListener("scroll", place, true);
     window.addEventListener("resize", place);

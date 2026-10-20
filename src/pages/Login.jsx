@@ -41,7 +41,7 @@ export default function Login() {
 
         {!supabase && (
           <p className="text-sm text-soft mb-3">
-            Supabase isn't configured yet — fill in <code>.env.local</code>.
+            Supabase isn't configured yet. Fill in <code>.env.local</code>.
           </p>
         )}
 
