@@ -53,6 +53,10 @@ export default function GoalAddBar({ onAdd, pinArmed, onPinChange, inputRef, pro
     if (!name) return;
     onAdd({ text: name, category, difficulty, priority, timeEstimate, focus: pinArmed });
     setText("");
+    setCategory("");
+    setDifficulty("");
+    setPriority("");
+    setTimeEstimate("");
     onPinChange?.(false);
   };
 
