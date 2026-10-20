@@ -203,7 +203,7 @@ function CalmSection({ open, onToggle }) {
   return (
     <Section
       title="Calm mode"
-      desc="A quieter, simpler app: fewer things on screen, less motion and color."
+      desc="A quieter, simpler app: fewer things on screen, less motion."
       open={open}
       onToggle={onToggle}
     >
