@@ -1,0 +1,2114 @@
+@import "tailwindcss";
+
+/* ---- theme variables ----
+   each theme sets: --bg (mid-tone), --card-tint (frosted card base),
+   --btn-bottom (contrasting button), --title-text (white on light themes,
+   light tint on dark). bg-1/bg-3 and the button's top stop are derived so a
+   new theme only needs a handful of hexes. */
+:root,
+[data-theme="ocean"] {
+  --bg: #88b0ec;
+  --card-tint: rgb(219 234 254);
+  --card-alpha: 0.5;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.7);
+  --pill-hover: rgb(255 255 255 / 0.92);
+  --panel-bg: rgb(255 255 255 / 0.88);
+  --chip-bg: rgb(243 244 246 / 0.85);
+  --field-border: #bfdbfe;
+  --text-main: #334155;
+  --text-soft: #374151;
+  --text-faint: #64748b;
+  --overlay-bg: rgb(243 244 246 / 0.75);
+  --nav-active: #4f4496;
+  --nav-text: #29374a;
+  --btn-base: #5d52a2;
+  --font-title: "Chewy", system-ui;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --title-weight: 400;
+  --title-tracking: 0.02em;
+  --title-style: normal;
+}
+
+/* sky blue titles: the white title's edge and glow come from a deep sky
+   blue instead of the purple button color, at about half the strength — the
+   purple rim read as heavy against the blue sky. still enough outline for
+   the white title to hold up. faded is excluded: it switches to a dark
+   title with a white edge, which the shared rules already handle. */
+[data-theme="ocean"]:not([data-variant="faded"]) .page-title-text {
+  --sky-edge: #3f6fb8;
+  background-image: linear-gradient(
+    180deg,
+    var(--title-text) 30%,
+    color-mix(in oklch, var(--title-text) 80%, var(--sky-edge)) 100%
+  );
+  filter:
+    drop-shadow(0 0 1px color-mix(in oklch, color-mix(in oklch, var(--sky-edge) 70%, black) 35%, transparent))
+    drop-shadow(0 2px 0 color-mix(in oklch, color-mix(in oklch, var(--sky-edge) 70%, black) 40%, transparent))
+    drop-shadow(0 6px 14px color-mix(in oklch, var(--sky-edge) 25%, transparent));
+}
+
+/* page subtitles: body-size text straight on the sky. on light-sky themes a
+   white line washes out (down to 1.2:1), so the subtitle takes the sky's own
+   hue at a fixed deep lightness — reads as the theme's colour, clears 4.5:1
+   on every stop of the gradient. the big title keeps its own style (large
+   and outlined). dark themes keep the default light title colour. */
+:is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+  --subtitle-ink: var(--text-main);
+}
+@supports (color: oklch(from red 0.3 c h)) {
+  :is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+    --subtitle-ink: oklch(from var(--bg) 0.26 calc(c * 0.9) h);
+  }
+}
+
+/* shared derivations — every theme inherits these unless it overrides */
+[data-theme] {
+  --card-tint: rgb(255 255 255);
+  --card-alpha: 0.5;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --btn-bottom: var(--btn-base);
+  --btn-top: color-mix(in oklch, var(--btn-base) 88%, white);
+  --bg-1: color-mix(in oklch, var(--bg) 92%, white);
+  --bg-2: var(--bg);
+  --bg-3: color-mix(in oklch, var(--bg) 93%, white);
+  /* dashed/secondary borders — lifted toward the theme's main text color so
+     they stay visible on both light and dark themes */
+  --field-border-lite: color-mix(in oklch, var(--field-border) 62%, var(--text-main));
+  /* streak semantics: done tracks the button accent; paused days are a
+     muted, warm tint of it */
+  --done: var(--btn-base);
+  /* page titles: plain white on light themes — dark themes override
+     with a light tint pulled toward their accent */
+  --title-base: #ffffff;
+  --title-text: var(--title-base);
+  --paused: color-mix(in oklch, var(--btn-base) 45%, #f0a030);
+  /* button label: white fallback; the @supports block below picks dark
+     or white per theme from the button's own lightness */
+  --btn-text: #ffffff;
+  /* ambient shadows take the theme's hue instead of neutral slate —
+     colored shadows read as depth, gray ones as dirt on warm themes */
+  --shadow-tint: color-mix(in oklch, var(--bg) 40%, #0f172a);
+  /* page-title edges: glow in the accent; outline/lip in a deepened accent
+     on light-title themes. dark-title themes set --title-shadow (a light
+     edge) and it wins for both. */
+  --title-edge: var(--title-shadow, var(--btn-base));
+  --title-edge-deep: var(--title-shadow, color-mix(in oklch, var(--btn-base) 70%, black));
+}
+
+/* auto-contrast button labels: buttons lighter than L 0.6 (oklch) get a
+   deep, accent-tinted label; darker buttons keep white. evaluated against
+   the gradient's darker stop so the lighter top only adds contrast. */
+@supports (color: oklch(from red clamp(0, l, 1) min(c, 1) h)) {
+  [data-theme] {
+    --btn-text: oklch(
+      from var(--btn-bottom) clamp(0.24, (0.6 - l) * 1000, 1)
+        min(calc(c * 0.5), clamp(0, (l - 0.6) * 1000, 1)) h
+    );
+  }
+}
+
+/* bloom colors pre-computed here so the body gradient only references
+   finished vars — var() inside color-mix inside a gradient is unreliable */
+[data-theme] {
+  --bloom-1: color-mix(in srgb, var(--btn-top) 32%, transparent);
+  --bloom-2: color-mix(in srgb, var(--btn-top) 14%, transparent);
+}
+
+/* ---- themed scrollbar: slim rounded thumb on the page track; colors follow
+   --field-border so it recolors per theme. Firefox gets scrollbar-color,
+   Chromium the ::-webkit pseudo rules. ---- */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: var(--field-border) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-track-piece {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--field-border);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--btn-base);
+  background-clip: content-box;
+}
+
+/* ---- font options: title + body families ----
+   body faces are all high-legibility text fonts; titles carry the
+   personality. each option tunes title weight/tracking to suit its face,
+   and any element with data-font="…" scopes these (Settings previews). */
+
+[data-font="fun"] {
+  --font-title: "Chewy", system-ui;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --title-weight: 400;
+  --title-tracking: 0.02em;
+  --title-style: normal;
+}
+
+[data-font="playful"] {
+  --font-title: "Fredoka", system-ui;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: 0;
+  --title-style: normal;
+}
+
+[data-font="modern"] {
+  --font-title: "Bricolage Grotesque", system-ui;
+  --font-body: "Inter", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: -0.025em;
+  --title-style: normal;
+}
+
+[data-font="elegant"] {
+  --font-title: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: -0.01em;
+  --title-style: normal;
+}
+
+[data-font="rounded"] {
+  --font-title: "Quicksand", system-ui;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: -0.01em;
+  --title-style: normal;
+}
+
+/* script: flowing connected cursive for titles only — body stays a clean
+   sans so lists and task text remain easy to read. slightly larger feel
+   comes from the script's own proportions; no tracking (it breaks joins) */
+[data-font="script"] {
+  --font-title: "Dancing Script", cursive;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: 0;
+  --title-style: normal;
+}
+
+[data-font="regal"] {
+  --font-title: "Cinzel", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: 0.06em;
+  --title-style: normal;
+}
+
+[data-font="novel"] {
+  --font-title: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: 0;
+  --title-style: italic;
+}
+
+[data-font="luxe"] {
+  --font-title: "Marcellus", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --title-weight: 400;
+  --title-tracking: 0.03em;
+  --title-style: normal;
+}
+
+[data-theme="wisteria"] {
+  --bg: #a883c9;
+  --card-tint: rgb(232 222 244);
+  --card-alpha: 0.5;
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.7);
+  --pill-hover: rgb(255 255 255 / 0.92);
+  --panel-bg: rgb(255 255 255 / 0.88);
+  --chip-bg: rgb(245 240 252 / 0.9);
+  --field-border: #cdb8e8;
+  --text-main: #3e3552;
+  --text-soft: #433a5e;
+  --text-faint: #635783;
+  --overlay-bg: rgb(245 240 252 / 0.8);
+  --nav-active: #6a4bab;
+  --nav-text: #1e152f;
+  --btn-base: #6a4bab;
+}
+
+[data-theme="sakura"] {
+  --bg: #dd8fbd;
+  --card-tint: rgb(246 224 240);
+  --card-alpha: 0.5;
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.7);
+  --pill-hover: rgb(255 255 255 / 0.92);
+  --panel-bg: rgb(255 255 255 / 0.88);
+  --chip-bg: rgb(252 242 243 / 0.9);
+  --field-border: #e2a8d4;
+  --text-main: #59353b;
+  --text-soft: #603940;
+  --text-faint: #845e66;
+  --overlay-bg: rgb(252 242 243 / 0.8);
+  --nav-active: #983971;
+  --nav-text: #48262c;
+  --btn-base: #983971;
+}
+
+[data-theme="matcha"] {
+  --bg: #8fb87a;
+  --card-tint: rgb(226 238 218);
+  --card-alpha: 0.5;
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.7);
+  --pill-hover: rgb(255 255 255 / 0.92);
+  --panel-bg: rgb(255 255 255 / 0.88);
+  --chip-bg: rgb(242 248 234 / 0.9);
+  --field-border: #aecd97;
+  --text-main: #3d4a2f;
+  --text-soft: #414f32;
+  --text-faint: #66755a;
+  --overlay-bg: rgb(242 248 234 / 0.8);
+  --nav-active: #2c6a2e;
+  --nav-text: #2e3a20;
+  --btn-base: #2c6a2e;
+}
+
+
+/* lavender: lilac-field sky, heather cards, plum accent — one family from
+   bloom to stem instead of the old green accent */
+[data-theme="lavender"] {
+  --bg: #b9a6e0;
+  --bg-1: #ebe3f7;
+  --bg-3: #a894d6;
+  --card-tint: rgb(245 240 252);
+  --card-alpha: 0.55;
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.7);
+  --pill-hover: rgb(255 255 255 / 0.92);
+  --panel-bg: rgb(250 247 254 / 0.92);
+  --chip-bg: rgb(243 236 251 / 0.9);
+  --field-border: #c9b6ea;
+  --text-main: #3a2f4f;
+  --text-soft: #473a60;
+  --text-faint: #6c5f88;
+  --overlay-bg: rgb(246 242 252 / 0.8);
+  --nav-active: #7b3f8c;
+  --nav-text: #342a48;
+  --btn-base: #7b3f8c;
+  /* shadows in dusky violet */
+  --shadow-tint: #3b2656;
+}
+
+/* periwinkle: blue-violet dusk-flower sky, pale-iris cards, deep indigo
+   accent (was brick red, which clashed with the blue). light enough for
+   dark-ink titles with a white edge */
+[data-theme="periwinkle"] {
+  --bg: #aab4f2;
+  --bg-1: #e6e9fd;
+  --bg-3: #97a1ea;
+  --card-tint: rgb(243 245 255);
+  --card-alpha: 0.6;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 255 255 / 0.75);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(248 249 255 / 0.93);
+  --chip-bg: rgb(238 241 255 / 0.9);
+  --field-border: #bcc5f5;
+  --text-main: #262c52;
+  --text-soft: #333a63;
+  --text-faint: #575f8c;
+  --overlay-bg: rgb(240 243 253 / 0.8);
+  --nav-active: #3a47b0;
+  --nav-text: #262c52;
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #3f4cb5;
+  --shadow-tint: #262c60;
+}
+
+
+[data-theme="starry"] {
+  --bg: #14204a;
+  --card-tint: rgb(28 40 84);
+  --card-alpha: 0.6;
+  --card-border: rgb(160 180 230 / 0.3);
+  --pill-bg: rgb(40 56 108 / 0.65);
+  --pill-hover: rgb(56 76 132 / 0.85);
+  --panel-bg: rgb(22 32 68 / 0.95);
+  --chip-bg: rgb(40 56 108 / 0.7);
+  --field-border: #3a4d80;
+  --text-main: #d8e2f2;
+  --text-soft: #b2c0da;
+  --text-faint: #8c9bb8;
+  --overlay-bg: rgb(8 14 38 / 0.75);
+  --nav-active: #e8c46a;
+  --nav-text: #d8e2f2;
+  --title-text: color-mix(in oklch, #eef3fc 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #eef3fc 72%, var(--nav-active));
+  --btn-base: #e8c46a;
+}
+
+[data-theme="abyss"] {
+  --bg: #0a4550;
+  --card-tint: rgb(20 62 74);
+  --card-alpha: 0.6;
+  --card-border: rgb(90 200 210 / 0.3);
+  --pill-bg: rgb(30 84 98 / 0.65);
+  --pill-hover: rgb(44 106 120 / 0.85);
+  --panel-bg: rgb(14 46 56 / 0.95);
+  --chip-bg: rgb(30 84 98 / 0.7);
+  --field-border: #2d6274;
+  --text-main: #d2e8ea;
+  --text-soft: #a5c6ca;
+  --text-faint: #7fa4aa;
+  --overlay-bg: rgb(5 24 32 / 0.75);
+  --nav-active: #4de0c8;
+  --nav-text: #d2e8ea;
+  --title-text: color-mix(in oklch, #e2f6f5 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #e2f6f5 72%, var(--nav-active));
+  --btn-base: #4de0c8;
+  --bg-1: #062b33;
+  --bg-2: #0a4550;
+  --bg-3: #0e5a64;
+}
+
+/* deep blue: true navy depths — cooler than abyss's teal */
+[data-theme="deepblue"] {
+  --bg: #14486e;
+  --card-tint: rgb(26 60 92);
+  --card-alpha: 0.6;
+  --card-border: rgb(120 180 240 / 0.3);
+  --pill-bg: rgb(36 74 110 / 0.65);
+  --pill-hover: rgb(50 92 132 / 0.85);
+  --panel-bg: rgb(18 44 70 / 0.95);
+  --chip-bg: rgb(36 74 110 / 0.7);
+  --field-border: #33557e;
+  --text-main: #d8e6f6;
+  --text-soft: #aec6e2;
+  --text-faint: #84a4c4;
+  --overlay-bg: rgb(6 18 32 / 0.75);
+  --nav-active: #6cb8f0;
+  --nav-text: #d8e6f6;
+  --title-text: color-mix(in oklch, #e8f2fc 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #e8f2fc 72%, var(--nav-active));
+  --btn-base: #6cb8f0;
+  --bg-1: #081826;
+  --bg-2: #14486e;
+  --bg-3: #1a5a86;
+}
+
+[data-theme="nebula"] {
+  --bg: #3a1f4d;
+  --card-tint: rgb(48 28 66);
+  --card-alpha: 0.6;
+  --card-border: rgb(200 150 240 / 0.3);
+  --pill-bg: rgb(68 40 92 / 0.65);
+  --pill-hover: rgb(88 52 116 / 0.85);
+  --panel-bg: rgb(36 22 52 / 0.95);
+  --chip-bg: rgb(68 40 92 / 0.7);
+  --field-border: #553a70;
+  --text-main: #e4d8f2;
+  --text-soft: #c0aed4;
+  --text-faint: #9a86b2;
+  --overlay-bg: rgb(18 10 32 / 0.75);
+  --nav-active: #a97ef5;
+  --nav-text: #e4d8f2;
+  --title-text: color-mix(in oklch, #f0e6fa 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f0e6fa 72%, var(--nav-active));
+  --btn-base: #a97ef5;
+  --bg-1: #160f2e;
+  --bg-2: #3a1f4d;
+  --bg-3: #4d2a60;
+}
+
+[data-theme="moonlit"] {
+  --bg: #26365c;
+  --card-tint: rgb(36 50 84);
+  --card-alpha: 0.6;
+  --card-border: rgb(160 190 230 / 0.3);
+  --pill-bg: rgb(50 66 104 / 0.65);
+  --pill-hover: rgb(66 84 130 / 0.85);
+  --panel-bg: rgb(28 38 66 / 0.95);
+  --chip-bg: rgb(50 66 104 / 0.7);
+  --field-border: #3f5480;
+  --text-main: #dae2f0;
+  --text-soft: #b4c1d8;
+  --text-faint: #8e9cb8;
+  --overlay-bg: rgb(12 18 36 / 0.75);
+  --nav-active: #c9d8f0;
+  --nav-text: #dae2f0;
+  --title-text: color-mix(in oklch, #eef2fa 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #eef2fa 72%, var(--nav-active));
+  --btn-base: #c9d8f0;
+  --bg-1: #131a2e;
+  --bg-2: #26365c;
+  --bg-3: #34466e;
+}
+
+[data-theme="winter"] {
+  --bg: #2b3d55;
+  --card-tint: rgb(40 55 78);
+  --card-alpha: 0.6;
+  --card-border: rgb(150 200 240 / 0.3);
+  --pill-bg: rgb(54 72 100 / 0.65);
+  --pill-hover: rgb(70 90 122 / 0.85);
+  --panel-bg: rgb(32 45 66 / 0.95);
+  --chip-bg: rgb(54 72 100 / 0.7);
+  --field-border: #46608a;
+  --text-main: #dde8f2;
+  --text-soft: #b4c6da;
+  --text-faint: #8ea4bc;
+  --overlay-bg: rgb(15 22 36 / 0.75);
+  --nav-active: #9fd0f0;
+  --nav-text: #dde8f2;
+  --title-text: color-mix(in oklch, #eef4fa 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #eef4fa 72%, var(--nav-active));
+  --btn-base: #9fd0f0;
+  --bg-1: #1a2436;
+  --bg-2: #2b3d55;
+  --bg-3: #3a4e68;
+}
+
+/* blossom: cherry trees in spring — petal-white sky blushing pink toward the
+   bottom, cream-pink cards, deep cherry-rose accent (dark bark-plum ink).
+   softer and whiter than bubblegum, cooler than shortcake. ::before
+   scatters a few soft blooms in the corners. */
+[data-theme="blossom"] {
+  --bg: #f6d3e1;
+  --bg-1: #fff6f9;
+  --bg-3: #efbcd1;
+  --card-tint: rgb(255 248 251);
+  --card-alpha: 0.66;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 255 255 / 0.75);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(255 249 252 / 0.94);
+  --chip-bg: rgb(252 236 244 / 0.9);
+  --field-border: #ecb5cc;
+  --text-main: #4a2233;
+  --text-soft: #5e3043;
+  --text-faint: #835a6a;
+  --overlay-bg: rgb(255 246 250 / 0.82);
+  --nav-active: #b0346a;
+  --nav-text: #4a2233;
+  /* too pale for white titles — cherry ink with a white sticker edge */
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #b8376e;
+  --shadow-tint: #5e2640;
+  --bloom-opacity: 0.8;
+}
+
+[data-theme="blossom"][data-variant="faded"] {
+  --bloom-opacity: 0.55;
+  /* soften toward petal pink rather than gray — keeps white labels */
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f6d3e1);
+}
+
+[data-theme="blossom"][data-variant="vivid"] {
+  --bloom-opacity: 1;
+}
+
+/* five-petal cherry blossoms (inline SVG), a loose cluster down the right
+   edge below the navbar and one in the bottom-left. slightly blurred so
+   they sit behind the glass cards. static. */
+[data-theme="blossom"]::before {
+  --petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23f7b3cc'%3E%3Cellipse cx='0' cy='-24' rx='17' ry='24'/%3E%3Cellipse cx='0' cy='-24' rx='17' ry='24' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-24' rx='17' ry='24' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-24' rx='17' ry='24' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-24' rx='17' ry='24' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='11' fill='%23fff3f7'/%3E%3Ccircle r='5' fill='%23e97fa6'/%3E%3C/svg%3E");
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--petal) right 3% top 22% / 9vmin no-repeat,
+    var(--petal) right 9% top 33% / 5vmin no-repeat,
+    var(--petal) right 1.5% top 42% / 6.5vmin no-repeat,
+    var(--petal) left 2% bottom 6% / 10vmin no-repeat,
+    var(--petal) left 9% bottom 3% / 5.5vmin no-repeat;
+  filter: blur(1px);
+  opacity: var(--bloom-opacity);
+}
+
+[data-calm="true"][data-theme="blossom"]::before {
+  opacity: 0.5;
+}
+[data-theme="frost"] {
+  --bg: #afc9dd;
+  --card-tint: rgb(246 251 255);
+  --card-alpha: 0.6;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(196 220 236 / 0.75);
+  --pill-bg: rgb(246 251 255 / 0.75);
+  --pill-hover: rgb(246 251 255 / 0.95);
+  --panel-bg: rgb(242 248 252 / 0.92);
+  --chip-bg: rgb(236 246 252 / 0.85);
+  --field-border: #b8d2e4;
+  --text-main: #2f3e50;
+  --text-soft: #455a70;
+  --text-faint: #66788c;
+  --overlay-bg: rgb(242 248 252 / 0.8);
+  --nav-active: #4e8cb8;
+  --nav-text: #2f3e50;
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #6ba3cc;
+}
+
+/* frost's pale blues are too close under the generic variant mixes —
+   push faded toward white and vivid toward a clear ice blue. */
+[data-theme="frost"][data-variant="faded"] {
+  --bg: #b6cede;
+}
+
+[data-theme="frost"][data-variant="vivid"] {
+  --bg: #a8c4d8;
+  --btn-base: #6397ba;
+}
+[data-theme="meadow"] {
+  --bg: #a8cc92;
+  --card-tint: rgb(246 250 240);
+  --card-alpha: 0.6;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(170 210 140 / 0.75);
+  --pill-bg: rgb(246 250 240 / 0.75);
+  --pill-hover: rgb(246 250 240 / 0.95);
+  --panel-bg: rgb(240 248 232 / 0.92);
+  --chip-bg: rgb(234 244 224 / 0.85);
+  --field-border: #a0c284;
+  --text-main: #33432a;
+  --text-soft: #4a5c3c;
+  --text-faint: #697d59;
+  --overlay-bg: rgb(240 248 232 / 0.8);
+  --nav-active: #4c7f3e;
+  --nav-text: #33432a;
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #689d59;
+}
+
+/* strawberry shortcake: whipped-cream top fading into strawberry milk and a
+   ripe-berry base. cream cards, jam-red ink, strawberry buttons. the
+   ::before layer adds a frosting scallop along the top and strawberry
+   seeds that only show in the berry half of the page. */
+[data-theme="shortcake"] {
+  --bg: #f4b9c5;
+  --bg-1: #fff4ea;
+  --bg-2: #f6c3cd;
+  --bg-3: #ec94a8;
+  --card-tint: rgb(255 250 244);
+  --card-alpha: 0.72;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 246 240 / 0.85);
+  --pill-hover: rgb(255 250 246 / 0.98);
+  --panel-bg: rgb(255 249 243 / 0.95);
+  --chip-bg: rgb(255 232 236 / 0.9);
+  --field-border: #eba3b3;
+  --text-main: #5a1f2c;
+  --text-soft: #7a3441;
+  --text-faint: #975a66;
+  --overlay-bg: rgb(255 246 238 / 0.82);
+  --nav-active: #b3203f;
+  --nav-text: #5a1f2c;
+  /* jam ink title with a whipped-cream edge */
+  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
+  --title-shadow: rgb(255 250 244 / 0.95);
+  --btn-base: #c8284a;
+  /* shadows in warm berry instead of navy */
+  --shadow-tint: #7a2438;
+  --seed-opacity: 0.55;
+}
+
+/* shortcake variants keep the cream -> berry layering; only the berry end
+   and the seeds change */
+[data-theme="shortcake"][data-variant="faded"] {
+  --bg-1: #fff8f1;
+  --bg-2: #f9d7dd;
+  --bg-3: #f3b4c2;
+  --seed-opacity: 0.35;
+  /* soften toward strawberry milk, not gray — keeps white labels legible */
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f4b9c5);
+}
+
+[data-theme="shortcake"][data-variant="vivid"] {
+  --bg-1: #fff0e2;
+  --bg-2: #f4a9ba;
+  --bg-3: #e2708d;
+  --seed-opacity: 0.7;
+}
+
+/* ---- light themes with dark-ink titles: title-base mixes the theme's text
+   ink toward its accent, with a white sticker edge ---- */
+
+/* sea glass (id "lagoon"): frosted aqua sky, sea-glass cards, deep teal */
+[data-theme="lagoon"] {
+  --bg: #8fd3cf;
+  --bg-1: #e2f6f3;
+  --bg-3: #6cc1c3;
+  --card-tint: rgb(238 250 248);
+  --card-alpha: 0.6;
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(255 255 255 / 0.72);
+  --pill-hover: rgb(255 255 255 / 0.94);
+  --panel-bg: rgb(246 253 252 / 0.92);
+  --chip-bg: rgb(234 249 247 / 0.9);
+  --field-border: #9fd8d3;
+  --text-main: #143c40;
+  --text-soft: #1d4a4e;
+  --text-faint: #466c6f;
+  --overlay-bg: rgb(238 250 248 / 0.8);
+  --nav-active: #0c6a70;
+  --nav-text: #143c40;
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #00646a;
+  --shadow-tint: #0f3f44;
+}
+
+[data-theme="lumen"] {
+  --bg: #3d2f3f;
+  --card-tint: rgb(52 40 56);
+  --card-alpha: 0.6;
+  --card-border: rgb(240 180 140 / 0.3);
+  --pill-bg: rgb(72 56 74 / 0.65);
+  --pill-hover: rgb(94 74 96 / 0.85);
+  --panel-bg: rgb(44 34 48 / 0.95);
+  --chip-bg: rgb(72 56 74 / 0.7);
+  --field-border: #5e485e;
+  --text-main: #f0e0da;
+  --text-soft: #cfb8b4;
+  --text-faint: #ab9394;
+  --overlay-bg: rgb(26 18 28 / 0.75);
+  --nav-active: #f0a860;
+  --nav-text: #f0e0da;
+  --title-text: color-mix(in oklch, #f8ece4 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f8ece4 72%, var(--nav-active));
+  --btn-base: #f0a860;
+}
+
+[data-theme="twilight"] {
+  --bg: #4a2c6e;
+  --card-tint: rgb(52 34 80);
+  --card-alpha: 0.6;
+  --card-border: rgb(180 150 230 / 0.3);
+  --pill-bg: rgb(70 48 104 / 0.65);
+  --pill-hover: rgb(90 62 130 / 0.85);
+  --panel-bg: rgb(44 30 66 / 0.95);
+  --chip-bg: rgb(70 48 104 / 0.7);
+  --field-border: #5e4084;
+  --text-main: #e4daee;
+  --text-soft: #c4b0d8;
+  --text-faint: #9a88b4;
+  --overlay-bg: rgb(22 15 46 / 0.75);
+  --nav-active: #c09ae8;
+  --nav-text: #e4daee;
+  --title-text: color-mix(in oklch, #eee6f8 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #eee6f8 72%, var(--nav-active));
+  --btn-base: #c09ae8;
+}
+
+/* celadon: pale jade tea house — deep-jade buttons, sage accents */
+[data-theme="celadon"] {
+  --bg: #cfe0d5;
+  --bg-1: #e0ebe3;
+  --bg-3: #bdd2c5;
+  --card-tint: rgb(248 252 249);
+  --card-alpha: 0.62;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(248 252 249 / 0.78);
+  --pill-hover: rgb(248 252 249 / 0.96);
+  --panel-bg: rgb(248 252 249 / 0.92);
+  --chip-bg: rgb(248 252 249 / 0.85);
+  --field-border: color-mix(in oklch, var(--bg) 55%, var(--btn-base));
+  --text-main: #233a33;
+  --text-soft: color-mix(in oklch, #233a33 78%, white);
+  --text-faint: color-mix(in oklch, #233a33 60%, white);
+  --overlay-bg: rgb(248 252 249 / 0.8);
+  --nav-active: #688473;
+  --nav-text: #1f4a3d;
+  --title-text: #1f4a3d;
+  --title-base: #1f4a3d;
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #2b6854;
+}
+
+/* rosé: a glass of rosé wine — champagne-blush page deepening to a
+   salmon-rose base, pearly cards, rose-gold rims and a deep wine accent.
+   the grown-up pink: dustier than blossom, cooler than shortcake. */
+[data-theme="rose"] {
+  --bg: #eec9c3;
+  --bg-1: #fbefe9;
+  --bg-3: #e2aca6;
+  --card-tint: rgb(255 249 246);
+  --card-alpha: 0.64;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  /* rose-gold rim instead of plain white */
+  --rose-gold: #d8a48f;
+  --card-border: color-mix(in srgb, var(--rose-gold) 55%, white);
+  --pill-bg: rgb(255 249 246 / 0.8);
+  --pill-hover: rgb(255 250 248 / 0.97);
+  --panel-bg: rgb(255 249 246 / 0.95);
+  --chip-bg: rgb(250 234 230 / 0.9);
+  --field-border: #dcaaa0;
+  --text-main: #45202b;
+  --text-soft: #5c2f3a;
+  --text-faint: #80555e;
+  --overlay-bg: rgb(255 246 243 / 0.82);
+  --nav-active: #8e2945;
+  --nav-text: #45202b;
+  /* wine ink with a white sticker edge */
+  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #8e2945;
+  --shadow-tint: #5a2433;
+  /* soft champagne glow instead of a wine-colored bloom */
+  --bloom-1: rgb(255 220 200 / 0.35);
+  --bloom-2: rgb(240 170 170 / 0.18);
+}
+
+/* rose-gold accents: the title bar, button rims, focus glow */
+[data-theme="rose"] .title-accent {
+  background: linear-gradient(90deg, transparent, #ecc3ae 25%, var(--rose-gold) 75%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--rose-gold) 55%, transparent);
+}
+
+[data-theme="rose"] .button {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rose-gold) 70%, transparent),
+    inset 0 1px 0 rgb(255 225 215 / 0.35),
+    0 3px 8px color-mix(in srgb, var(--shadow-tint) 28%, transparent),
+    0 8px 20px color-mix(in srgb, var(--btn-bottom) 25%, transparent);
+}
+
+[data-theme="rose"] .field:focus {
+  border-color: var(--rose-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose-gold) 35%, transparent);
+}
+
+/* a few still champagne bubbles up the right side */
+[data-theme="rose"]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 38%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 40px 60px, rgb(255 255 255 / 0.75) 0 2px, rgb(255 240 230 / 0.35) 3px, transparent 5px) 0 0 / 173px 240px,
+    radial-gradient(circle at 110px 150px, rgb(255 255 255 / 0.65) 0 1.5px, rgb(255 240 230 / 0.3) 2.5px, transparent 4px) 0 0 / 211px 300px,
+    radial-gradient(circle at 70px 30px, rgb(255 250 245 / 0.55) 0 1px, transparent 3px) 0 0 / 131px 200px;
+  mask-image: linear-gradient(to left, black 20%, transparent);
+}
+
+[data-calm="true"][data-theme="rose"]::before {
+  opacity: 0.6;
+}
+
+/* pearl: faint lilac-to-mint iridescence — graphite-violet buttons */
+[data-theme="pearl"] {
+  --bg: #e7efec;
+  --bg-1: #eeecf3;
+  --bg-3: #d8e2de;
+  --card-tint: rgb(252 252 253);
+  --card-alpha: 0.62;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(252 252 253 / 0.78);
+  --pill-hover: rgb(252 252 253 / 0.96);
+  --panel-bg: rgb(252 252 253 / 0.92);
+  --chip-bg: rgb(252 252 253 / 0.85);
+  --field-border: color-mix(in oklch, var(--bg) 55%, var(--btn-base));
+  --text-main: #34374a;
+  --text-soft: color-mix(in oklch, #34374a 78%, white);
+  --text-faint: color-mix(in oklch, #34374a 59%, white);
+  --overlay-bg: rgb(252 252 253 / 0.8);
+  --nav-active: #8b7b99;
+  --nav-text: #44475e;
+  --title-text: #44475e;
+  --title-base: #44475e;
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #4a4e6a;
+}
+
+/* paper: cream writing paper — ruled lines, ink-blue title and buttons */
+[data-theme="paper"] {
+  --bg: #ece4d2;
+  --bg-1: #f5efe0;
+  --bg-3: #e2d8c2;
+  --card-tint: rgb(251 248 238);
+  --card-alpha: 0.7;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.85);
+  --pill-bg: rgb(251 248 238 / 0.8);
+  --pill-hover: rgb(251 248 238 / 0.95);
+  --panel-bg: rgb(251 248 238 / 0.92);
+  --chip-bg: rgb(251 248 238 / 0.85);
+  --field-border: color-mix(in oklch, var(--bg) 55%, var(--btn-base));
+  --text-main: #2f3a4f;
+  --text-soft: color-mix(in oklch, #2f3a4f 78%, white);
+  --text-faint: color-mix(in oklch, #2f3a4f 61%, white);
+  --overlay-bg: rgb(251 248 238 / 0.8);
+  --nav-active: #c2545a;
+  --nav-text: #2f3a4f;
+  --title-text: #3a5a9c;
+  --title-base: #3a5a9c;
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #375799;
+  /* ruled-line ink darkness — variants fade/ink it without touching the sheet */
+  --line-opacity: 0.22;
+  /* paper reads as a real sheet — the ambient button-color blooms read
+     as a weird dark cast on cream, so neutralize them */
+  --bloom-1: rgb(255 255 255 / 0);
+  --bloom-2: rgb(255 255 255 / 0);
+}
+
+/* blanket: wrapped in an off-white knit throw — oat-cream sheet, chunky
+   knit stitches, soft folds draped in from the edges, pillowy cards */
+[data-theme="blanket"] {
+  --bg: #f1ebe1;
+  --bg-1: #faf7f1;
+  --bg-3: #e9e0d2;
+  --card-tint: rgb(255 253 249);
+  --card-alpha: 0.74;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 253 249 / 0.8);
+  --pill-hover: rgb(255 253 249 / 0.97);
+  --panel-bg: rgb(255 253 249 / 0.94);
+  --chip-bg: rgb(250 246 239 / 0.9);
+  --field-border: #e2d6c4;
+  --text-main: #4a4038;
+  --text-soft: color-mix(in oklch, #4a4038 80%, white);
+  --text-faint: color-mix(in oklch, #4a4038 60%, white);
+  --overlay-bg: rgb(255 253 249 / 0.8);
+  --nav-active: #8c6c55;
+  --nav-text: #4a4038;
+  --title-text: #7a6250;
+  --title-base: #7a6250;
+  --title-shadow: rgb(255 255 255 / 0.95);
+  --btn-base: #8a7060;
+  --shadow-tint: #6b5848;
+  /* stitch + fold strength — variants change these, not the cream */
+  --knit-opacity: 0.55;
+  --fold-opacity: 0.75;
+  /* button-color blooms read as a stain on cream; keep only warm light */
+  --bloom-1: rgb(255 248 236 / 0.5);
+  --bloom-2: rgb(255 255 255 / 0);
+}
+
+
+
+[data-theme="night"] {
+  --bg: #1e293b;
+  --card-tint: rgb(51 65 85);
+  --card-alpha: 0.6;
+  --card-border: rgb(148 163 184 / 0.4);
+  --pill-bg: rgb(71 85 105 / 0.65);
+  --pill-hover: rgb(100 116 139 / 0.8);
+  --panel-bg: rgb(30 41 59 / 0.95);
+  --chip-bg: rgb(71 85 105 / 0.7);
+  --field-border: #475569;
+  --text-main: #cfd8e3;
+  --text-soft: #aebbd0;
+  --text-faint: #9aa7bc;
+  --overlay-bg: rgb(15 23 42 / 0.75);
+  --nav-active: #c4b5fd;
+  --nav-text: #cbd5e1;
+  --title-text: color-mix(in oklch, #dbe4ee 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #dbe4ee 72%, var(--nav-active));
+  --btn-base: #9185db;
+}
+
+[data-theme="forest"] {
+  --bg: #21483a;
+  --card-tint: rgb(40 78 64);
+  --card-alpha: 0.6;
+  --card-border: rgb(134 180 160 / 0.4);
+  --pill-bg: rgb(53 96 77 / 0.65);
+  --pill-hover: rgb(68 116 95 / 0.85);
+  --panel-bg: rgb(32 64 51 / 0.95);
+  --chip-bg: rgb(53 96 77 / 0.7);
+  --field-border: #41705c;
+  --text-main: #d4e5d9;
+  --text-soft: #afc9b8;
+  --text-faint: #8aa695;
+  --overlay-bg: rgb(14 28 20 / 0.75);
+  --nav-active: #5fbf8f;
+  --nav-text: #d4e5d9;
+  --title-text: color-mix(in oklch, #e6efe9 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #e6efe9 72%, var(--nav-active));
+  --btn-base: #5fbf8f;
+}
+
+[data-theme="dusk"] {
+  --bg: #1f1630;
+  --card-tint: rgb(43 32 63);
+  --card-alpha: 0.6;
+  --card-border: rgb(160 140 200 / 0.4);
+  --pill-bg: rgb(58 44 82 / 0.65);
+  --pill-hover: rgb(76 60 106 / 0.85);
+  --panel-bg: rgb(33 25 48 / 0.95);
+  --chip-bg: rgb(58 44 82 / 0.7);
+  --field-border: #4a3a66;
+  --text-main: #d3cbe0;
+  --text-soft: #b8aec9;
+  --text-faint: #9488ab;
+  --overlay-bg: rgb(20 14 32 / 0.75);
+  --nav-active: #cf94c0;
+  --nav-text: #d3cbe0;
+  --title-text: color-mix(in oklch, #e8e1f2 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #e8e1f2 72%, var(--nav-active));
+  --btn-base: #cf94c0;
+  --bg-1: #171021;
+  --bg-2: #1f1630;
+  --bg-3: #2b1f42;
+}
+
+/* drifting light ribbons painted by html::before/after
+   (see "aurora ribbons" below). cards stay dark-glass so the glow shows
+   through them. */
+[data-theme="aurora"] {
+  --bg: #0b1430;
+  --card-tint: rgb(16 26 54);
+  --card-alpha: 0.55;
+  --card-border: rgb(110 231 183 / 0.28);
+  --pill-bg: rgb(30 44 82 / 0.65);
+  --pill-hover: rgb(44 62 110 / 0.85);
+  --panel-bg: rgb(14 22 46 / 0.95);
+  --chip-bg: rgb(30 44 82 / 0.7);
+  --field-border: #2c4a6e;
+  --text-main: #d6e6ee;
+  --text-soft: #b1c6d4;
+  --text-faint: #8aa2b6;
+  --overlay-bg: rgb(6 10 26 / 0.75);
+  --nav-active: #6ee7b7;
+  --nav-text: #d6e6ee;
+  --title-text: color-mix(in oklch, #e6fff5 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #e6fff5 72%, var(--nav-active));
+  --btn-base: #9b79fe;
+  --bg-1: #070b1e;
+  --bg-2: #0b1430;
+  --bg-3: #0c2433;
+  --bloom-1: rgb(62 240 160 / 0.18);
+  --bloom-2: rgb(139 92 246 / 0.16);
+  --aurora-opacity: 0.85;
+  /* resolved on <html>, so variant overrides of --aurora-opacity carry */
+  --star-opacity: calc(var(--aurora-opacity) + 0.15);
+}
+
+/* ---- intensity variants, computed — one pair covers every theme ----
+   faded: lighter + softer (same hue, higher lightness; more translucent
+   card, toned-down button). vivid: saturated bg, crisper card, punchier
+   button. dark themes override the mix endpoints below. */
+[data-variant="faded"] {
+  --bg-1: color-mix(in oklch, var(--bg) 85%, white);
+  --bg-2: color-mix(in oklch, var(--bg) 80%, white);
+  --bg-3: color-mix(in oklch, var(--bg) 90%, white);
+  --card-bg: rgb(from var(--card-tint) r g b / 0.45);
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 78%, #cbd5e1);
+  --btn-top: color-mix(in oklch, var(--btn-base) 92%, white);
+  /* white titles wash out on the lighter bg — use the theme's own ink,
+     nudged toward its accent so each theme keeps its hue */
+  --title-text: color-mix(in oklch, var(--text-main) 75%, var(--btn-base));
+  /* dark title on a light bg — light edge instead of a dark-on-dark shadow */
+  --title-shadow: rgb(255 255 255 / 0.9);
+}
+
+/* vivid: more of the theme's own color — chroma up, a touch deeper — rather
+   than mixing toward a fixed blue (which turned warm themes purple).
+   out-of-gamut results are gamut-mapped by the browser. without relative
+   color support vivid bg renders like balanced. */
+@supports (color: oklch(from red calc(l - 0.1) calc(c * 1.2) h)) {
+  [data-variant="vivid"] {
+    --bg-1: oklch(from var(--bg) calc(l + 0.02) calc(c * 1.3) h);
+    --bg-2: oklch(from var(--bg) calc(l - 0.03) calc(c * 1.4) h);
+    --bg-3: oklch(from var(--bg) l calc(c * 1.35) h);
+    --btn-bottom: oklch(from var(--btn-base) calc(l - 0.03) calc(c * 1.2) h);
+  }
+}
+[data-variant="vivid"] {
+  --card-bg: rgb(from var(--card-tint) r g b / 0.6);
+  --btn-top: color-mix(in oklch, var(--btn-base) 82%, white);
+}
+
+/* dark themes: faded = lighter gloom, vivid = deeper gloom */
+[data-theme="night"][data-variant="faded"],
+[data-theme="forest"][data-variant="faded"],
+[data-theme="dusk"][data-variant="faded"],
+[data-theme="aurora"][data-variant="faded"],
+[data-theme="starry"][data-variant="faded"],
+[data-theme="abyss"][data-variant="faded"],
+[data-theme="deepblue"][data-variant="faded"],
+[data-theme="nebula"][data-variant="faded"],
+[data-theme="moonlit"][data-variant="faded"],
+[data-theme="winter"][data-variant="faded"],
+[data-theme="twilight"][data-variant="faded"],
+[data-theme="lumen"][data-variant="faded"] {
+  --bg-1: color-mix(in oklch, var(--bg) 82%, #64748b);
+  --bg-2: color-mix(in oklch, var(--bg) 78%, #64748b);
+  --bg-3: color-mix(in oklch, var(--bg) 88%, #64748b);
+  /* faded dark bg is still dark — keep the theme's light title and undo the
+     generic faded white edge, so the edge falls back to the deep accent */
+  --title-text: var(--title-base);
+  --title-shadow: initial;
+}
+
+[data-theme="night"][data-variant="vivid"],
+[data-theme="forest"][data-variant="vivid"],
+[data-theme="dusk"][data-variant="vivid"],
+[data-theme="aurora"][data-variant="vivid"],
+[data-theme="starry"][data-variant="vivid"],
+[data-theme="abyss"][data-variant="vivid"],
+[data-theme="deepblue"][data-variant="vivid"],
+[data-theme="nebula"][data-variant="vivid"],
+[data-theme="moonlit"][data-variant="vivid"],
+[data-theme="winter"][data-variant="vivid"],
+[data-theme="twilight"][data-variant="vivid"],
+[data-theme="lumen"][data-variant="vivid"] {
+  --bg-1: color-mix(in oklch, var(--bg) 70%, #02040a);
+  --bg-2: color-mix(in oklch, var(--bg) 62%, #02040a);
+  --bg-3: color-mix(in oklch, var(--bg) 75%, #02040a);
+}
+
+[data-theme="aurora"][data-variant="faded"] {
+  --aurora-opacity: 0.55;
+}
+
+[data-theme="aurora"][data-variant="vivid"] {
+  --aurora-opacity: 1;
+}
+
+/* coffee: espresso-dark page (deep roast at the top warming to a
+   milk-chocolate crema at the bottom) under light latte cards with
+   espresso ink. nav + titles sit on the dark page, so they're light
+   foam/caramel; card content stays dark-on-light. */
+[data-theme="coffee"] {
+  --bg: #3b2519;
+  --bg-1: #2a1a12;
+  --bg-2: #3b2519;
+  --bg-3: #5a3a28;
+  --card-tint: rgb(250 242 230);
+  /* translucent latte glass: the roast shows through, but the cream still
+     reads as cream. with the deepened espresso ink below, hint text stays
+     >= 4.5:1 on the lightest page stop */
+  --card-alpha: 0.7;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  /* light foam rim on cards, like the white rim on the light themes (warm
+     cream instead of pure white). caramel stays on buttons, the active nav
+     link, focus rings and the title bar. */
+  --caramel: #c89a6a;
+  --card-border: rgb(255 244 228 / 0.8);
+  --pill-bg: rgb(236 222 204 / 0.7);
+  --pill-hover: rgb(228 210 188 / 0.9);
+  --panel-bg: rgb(250 243 233 / 0.97);
+  --chip-bg: rgb(238 226 210 / 0.9);
+  --field-border: #c9a27c;
+  --text-main: #140b06;
+  --text-soft: #2a1911;
+  --text-faint: #4a3326;
+  --overlay-bg: rgb(30 18 12 / 0.7);
+  --nav-active: #f0c68e;
+  --nav-text: #f3e6d6;
+  --title-base: #f6ead8;
+  --page-link: var(--nav-text);
+  --btn-base: #5a3620;
+  --shadow-tint: #120a06;
+  /* title glow + accent bar in caramel rather than the dark button brown */
+  --title-edge: var(--caramel);
+  --title-edge-deep: #1a0f09;
+  /* warm crema glow low on the page instead of a button-color bloom */
+  --bloom-1: rgb(200 140 90 / 0.22);
+  --bloom-2: rgb(240 200 150 / 0.1);
+}
+
+/* faded: lighter roast — top stays dark enough for the light nav/title */
+[data-theme="coffee"][data-variant="faded"] {
+  --bg-1: #3e2a1f;
+  --bg-2: #52372a;
+  --bg-3: #74523d;
+  --title-text: var(--title-base);
+  --title-shadow: initial;
+  --btn-bottom: var(--btn-base);
+  --btn-top: color-mix(in oklch, var(--btn-base) 88%, white);
+}
+
+/* vivid: dark roast */
+[data-theme="coffee"][data-variant="vivid"] {
+  --bg-1: #1c110b;
+  --bg-2: #2c1b12;
+  --bg-3: #4a2f20;
+}
+
+/* the nav sits on the dark page, not on a card: give its pills (active
+   link, hover, calm-mode chip) a dark roast glass instead of the light
+   card pill, so caramel/foam text keeps its contrast */
+[data-theme="coffee"] nav .pill,
+[data-theme="coffee"] nav .hover\:pill:hover {
+  background-color: rgb(255 236 214 / 0.12);
+}
+
+[data-theme="coffee"] .calm-chip {
+  background-color: rgb(255 236 214 / 0.12);
+}
+
+/* pink sunset's nav sits on the violet top of its sky with light ink; a
+   light glass under the calm chip would erase it, so it gets a dusky one */
+[data-theme="pinksunset"] .calm-chip {
+  background-color: rgb(40 12 45 / 0.28);
+}
+
+/* caramel accents: a thin caramel ring on the active nav link, a caramel
+   rim + inner highlight on buttons, and a caramel title bar */
+[data-theme="coffee"] nav .pill {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--caramel) 65%, transparent);
+}
+
+[data-theme="coffee"] .button {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--caramel) 75%, transparent),
+    inset 0 1px 0 rgb(255 225 190 / 0.3),
+    0 3px 8px color-mix(in srgb, var(--shadow-tint) 35%, transparent);
+}
+
+[data-theme="coffee"] .title-accent {
+  background: linear-gradient(90deg, transparent, #e2b98a 25%, var(--caramel) 75%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--caramel) 50%, transparent);
+}
+
+[data-theme="coffee"] .field:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--caramel) 30%, transparent);
+}
+
+/* bingo squares, popovers: theme-tinted borders read as caramel here */
+[data-theme="coffee"] :is(.pill, .panel).border {
+  border-color: color-mix(in srgb, var(--caramel) 45%, transparent);
+}
+
+
+/* glossy latte glass: a soft light sheen across the top of each card, over
+   the card's own background so the cream still shows. background-image sits
+   above background-color, so the translucent fill underneath is untouched. */
+[data-theme="coffee"] .card {
+  background-image: linear-gradient(
+    170deg,
+    rgb(255 250 242 / 0.55) 0%,
+    rgb(255 250 242 / 0.12) 38%,
+    transparent 60%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 245 230 / 0.85),
+    inset 0 0 0 1px rgb(255 240 220 / 0.18),
+    0 12px 32px color-mix(in srgb, var(--shadow-tint) 35%, transparent),
+    0 2px 6px color-mix(in srgb, var(--shadow-tint) 20%, transparent);
+}
+
+[data-calm="true"][data-theme="coffee"] .card {
+  background-image: none;
+}
+
+/* pink sunset (premium): dusky-violet sky overhead melting through hot pink
+   into a golden horizon. the top of the page is dark, so nav + titles are
+   light; cards are warm cream glass with plum ink. ::before paints the sun
+   sinking behind the content. */
+[data-theme="pinksunset"] {
+  --bg: #e678a0;
+  --bg-1: #784790;
+  --bg-2: #e678a0;
+  --bg-3: #ffbd88;
+  --card-tint: rgb(255 242 245);
+  --card-alpha: 0.74;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.8);
+  --pill-bg: rgb(255 255 255 / 0.72);
+  --pill-hover: rgb(255 255 255 / 0.94);
+  --panel-bg: rgb(255 245 248 / 0.95);
+  --chip-bg: rgb(255 232 240 / 0.9);
+  --field-border: #f0a6c0;
+  --text-main: #4a1d3c;
+  --text-soft: #62304f;
+  --text-faint: #86566f;
+  --overlay-bg: rgb(255 240 245 / 0.78);
+  --nav-active: #a3264f;
+  --nav-text: #fdeaf2;
+  --title-base: #fff6f0;
+  /* the subtitle sits over the pink-to-gold middle of the sky: deep plum ink
+     reads there, where light text fails (2.3–3.2:1) */
+  --subtitle-ink: #26091f;
+  --btn-base: #c2305f;
+  --shadow-tint: #5a1f45;
+  /* golden glow at the horizon, pink haze overhead */
+  --bloom-1: rgb(255 176 96 / 0.4);
+  --bloom-2: rgb(255 120 170 / 0.22);
+  --sun-opacity: 0.8;
+}
+
+/* faded: pastel evening — top stays deep enough for the light nav/title */
+[data-theme="pinksunset"][data-variant="faded"] {
+  --bg-1: #85559a;
+  --bg-2: #ea8fb0;
+  --bg-3: #ffcaa0;
+  --title-text: var(--title-base);
+  --title-shadow: initial;
+  --sun-opacity: 0.65;
+  /* soften toward the pink sky rather than gray — keeps white labels */
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #e0628e);
+}
+
+/* vivid: the full blaze — rich violet, hot pink, deep gold. pins card and
+   button values to the base ones so the generic vivid tweaks (thinner
+   cards, brighter button top) don't stack on top */
+[data-theme="pinksunset"][data-variant="vivid"] {
+  --bg-1: #6a3a86;
+  --bg-2: #e0628e;
+  --bg-3: #ffb070;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --btn-bottom: var(--btn-base);
+  --btn-top: color-mix(in oklch, var(--btn-base) 88%, white);
+  --sun-opacity: 0.9;
+}
+body {
+  /* flat gradient + two ambient blooms: light sheen top-left, accent glow
+     bottom-right — color-mixed from the theme's button color */
+  background-image:
+    radial-gradient(
+      65vw 65vw at 18% -5%,
+      rgb(255 255 255 / 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      55vw 55vw at 88% 108%,
+      var(--bloom-1),
+      transparent 60%
+    ),
+    radial-gradient(
+      40vw 40vw at 75% 15%,
+      var(--bloom-2),
+      transparent 65%
+    ),
+    linear-gradient(
+      160deg,
+      var(--bg-1) 0%,
+      var(--bg-2) 45%,
+      var(--bg-3) 100%
+    );
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-main);
+  transition: background 0.25s ease;
+}
+
+/* calm mode wants quieter color — strip the decorative blooms */
+[data-calm="true"] body {
+  background-image: linear-gradient(
+    160deg,
+    var(--bg-1) 0%,
+    var(--bg-2) 45%,
+    var(--bg-3) 100%
+  );
+}
+
+/* ---- aurora ribbons ----
+   html::before paints soft blurred color bands (green → teal → violet,
+   pink fringe) fixed behind body content (negative z in the root
+   stacking context); only transform animates so drifting stays on the
+   compositor. */
+[data-theme="aurora"]::before {
+  content: "";
+  position: fixed;
+  inset: -15% -25% 25% -25%;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background:
+    radial-gradient(60% 16% at 22% 46%, rgb(62 240 160 / 0.9), transparent 72%),
+    radial-gradient(50% 14% at 48% 36%, rgb(52 230 190 / 0.8), transparent 72%),
+    radial-gradient(46% 13% at 72% 26%, rgb(120 220 255 / 0.55), transparent 72%),
+    radial-gradient(44% 18% at 80% 18%, rgb(150 100 250 / 0.75), transparent 72%),
+    radial-gradient(38% 10% at 40% 28%, rgb(236 110 180 / 0.45), transparent 72%),
+    radial-gradient(34% 14% at 92% 44%, rgb(62 240 160 / 0.5), transparent 72%),
+    radial-gradient(40% 20% at 10% 60%, rgb(40 180 150 / 0.4), transparent 72%);
+  filter: blur(28px);
+  opacity: var(--aurora-opacity);
+  transform: skewY(-9deg);
+  animation: aurora-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: skewY(-9deg) translateX(-4%) scaleY(1);
+  }
+  to {
+    transform: skewY(-5deg) translateX(4%) scaleY(1.12);
+  }
+}
+/* twilight's mist layer — same fixed full-viewport shell as the starfield. */
+[data-theme="twilight"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+
+/* twilight: evening mist rising + first stars fading in near the top */
+[data-theme="twilight"]::after {
+  background:
+    radial-gradient(120% 40% at 50% 110%, rgb(160 120 200 / 0.35), transparent 65%),
+    radial-gradient(70% 25% at 30% 100%, rgb(140 100 190 / 0.3), transparent 70%),
+    radial-gradient(circle at 80px 60px, #fff 0 1.3px, transparent 6px) 0 0 / 379px 311px,
+    radial-gradient(circle at 260px 140px, rgb(230 220 255) 0 1.1px, transparent 5.5px) 0 0 / 457px 401px,
+    radial-gradient(circle at 500px 90px, rgb(240 230 255) 0 1.4px, transparent 6.5px) 0 0 / 601px 487px;
+}
+
+/* pink sunset: the sun sinking at the bottom edge (bright core, gold halo,
+   rose haze). it breathes slowly; calm/reduced motion stop it. */
+[data-theme="pinksunset"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 112%, rgb(255 244 200) 0 11vmin, rgb(255 206 120 / 0.85) 13vmin, rgb(255 150 110 / 0.45) 26vmin, rgb(240 100 150 / 0.18) 42vmin, transparent 60vmin);
+  opacity: var(--sun-opacity);
+  animation: pinksunset-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes pinksunset-breathe {
+  to {
+    transform: scale(1.06);
+    transform-origin: 50% 100%;
+  }
+}
+
+[data-calm="true"][data-theme="pinksunset"]::before {
+  animation: none;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="pinksunset"]::before {
+    animation: none;
+  }
+}
+
+
+
+/* lumen: warm emberlight ribbons rising like a slow dawn — inverted
+   cousin of aurora's arcs, drifting gently upward. */
+[data-theme="lumen"]::before {
+  content: "";
+  position: fixed;
+  inset: 15% -25% -15% -25%;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background:
+    radial-gradient(56% 15% at 20% 78%, rgb(255 150 80 / 0.8), transparent 72%),
+    radial-gradient(48% 13% at 46% 68%, rgb(255 190 100 / 0.7), transparent 72%),
+    radial-gradient(44% 12% at 70% 78%, rgb(255 120 90 / 0.6), transparent 72%),
+    radial-gradient(40% 16% at 82% 88%, rgb(230 160 120 / 0.55), transparent 72%),
+    radial-gradient(36% 10% at 36% 86%, rgb(255 210 150 / 0.5), transparent 72%),
+    radial-gradient(30% 12% at 88% 62%, rgb(200 130 160 / 0.45), transparent 72%),
+    radial-gradient(38% 14% at 8% 60%, rgb(255 170 110 / 0.4), transparent 72%);
+  filter: blur(30px);
+  opacity: var(--lumen-opacity, 0.85);
+  transform: skewY(7deg);
+  animation: lumen-drift 42s ease-in-out infinite alternate;
+}
+
+@keyframes lumen-drift {
+  from {
+    transform: skewY(7deg) translateX(4%) scaleY(1);
+  }
+  to {
+    transform: skewY(10deg) translateX(-4%) scaleY(1.1);
+  }
+}
+
+/* shortcake: a frosting band behind the navbar with scallops dripping off
+   its bottom edge, drawn on the nav itself so it always matches the nav's
+   height (60px, taller when the links wrap on narrow screens) and scrolls
+   with it. strawberry seeds — tiny golden teardrops at coprime tiles —
+   are masked so they only appear in the berry half of the page. */
+[data-theme="shortcake"] nav {
+  position: relative;
+  /* opaque, and the same color as the scallops: two 95% layers let a
+     hairline of pink through where they meet at fractional pixels */
+  background: #fffcf7;
+}
+
+[data-theme="shortcake"] nav::after {
+  content: "";
+  position: absolute;
+  /* starts 1px inside the nav so there's no subpixel gap at the join */
+  inset: calc(100% - 1px) 0 auto;
+  height: 17px;
+  pointer-events: none;
+  /* wide, shallow scallops: 56px ellipses dipping 16px; the 1px solid
+     strip on top blends into the nav */
+  background:
+    linear-gradient(#fffcf7, #fffcf7) 0 0 / 100% 1px no-repeat,
+    radial-gradient(28px 16px at 50% 1px, #fffcf7 0 97%, rgb(255 252 247 / 0) 100%) 0 0 / 56px 17px repeat-x;
+  /* shadow cast downward only, so it never darkens the join */
+  filter: drop-shadow(0 4px 3px rgb(200 90 110 / 0.16));
+}
+
+[data-theme="shortcake"]::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-theme="shortcake"]::after {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1.6px 2.6px at 31px 47px, rgb(255 224 140) 0 60%, transparent 100%) 0 0 / 97px 83px,
+    radial-gradient(ellipse 1.4px 2.3px at 12px 21px, rgb(255 236 170) 0 60%, transparent 100%) 0 0 / 131px 113px,
+    radial-gradient(ellipse 1.5px 2.5px at 70px 90px, rgb(250 214 120) 0 60%, transparent 100%) 0 0 / 157px 139px;
+  opacity: var(--seed-opacity);
+  mask-image: linear-gradient(to bottom, transparent 35%, black 85%);
+}
+/* paper: ruled lines + a soft red margin, like a real sheet. static,
+   sits on the fixed ::before layer behind everything. */
+[data-theme="paper"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /* margin line */
+    linear-gradient(90deg, transparent calc(12% - 1px), rgb(194 84 90 / var(--line-opacity)) calc(12% - 1px), rgb(194 84 90 / var(--line-opacity)) calc(12% + 1px), transparent calc(12% + 1px)),
+    /* ruled lines every 31px */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 30px,
+      rgb(90 110 160 / var(--line-opacity)) 30px,
+      rgb(90 110 160 / var(--line-opacity)) 31px
+    );
+}
+
+/* intensity = ink darkness, not paper color — re-pin the sheet's bg vars
+   here (after the generic variant mixes) so only the lines change */
+[data-theme="paper"][data-variant="faded"] {
+  --bg-1: #f5efe0;
+  --bg-2: #ece4d2;
+  --bg-3: #e2d8c2;
+  --line-opacity: 0.09;
+}
+
+[data-theme="paper"][data-variant="vivid"] {
+  --bg-1: #f5efe0;
+  --bg-2: #ece4d2;
+  --bg-3: #e2d8c2;
+  --line-opacity: 0.38;
+}
+
+/* blanket knit: stockinette — rows of V stitches (two leaning yarn loops,
+   lit on top, oat-shaded below) that nest into the row beneath, scaled up
+   like a chunky throw. static. */
+[data-theme="blanket"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--knit-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'%3E%3Cdefs%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fffefb'/%3E%3Cstop offset='1' stop-color='%23efe6d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23y)' stroke='%23a8927a' stroke-opacity='0.4' stroke-width='0.9'%3E%3Cellipse cx='6.5' cy='-10' rx='5.6' ry='11.5' transform='rotate(-24 6.5 -10)'/%3E%3Cellipse cx='17.5' cy='-10' rx='5.6' ry='11.5' transform='rotate(24 17.5 -10)'/%3E%3Cellipse cx='6.5' cy='10' rx='5.6' ry='11.5' transform='rotate(-24 6.5 10)'/%3E%3Cellipse cx='17.5' cy='10' rx='5.6' ry='11.5' transform='rotate(24 17.5 10)'/%3E%3Cellipse cx='6.5' cy='30' rx='5.6' ry='11.5' transform='rotate(-24 6.5 30)'/%3E%3Cellipse cx='17.5' cy='30' rx='5.6' ry='11.5' transform='rotate(24 17.5 30)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 36px 30px;
+}
+
+/* blanket folds: the throw tucked around you — deep soft creases down both
+   sides, a rolled edge along the top, a highlight on each fold's crest */
+[data-theme="blanket"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--fold-opacity);
+  background:
+    /* left wrap: shadow at the edge, lit crest, shadowed crease inside */
+    linear-gradient(90deg,
+      rgb(140 115 90 / 0.22) 0,
+      rgb(255 252 245 / 0.55) 3.5%,
+      rgb(160 135 108 / 0.14) 7%,
+      rgb(255 252 245 / 0.35) 9.5%,
+      transparent 14%),
+    /* right wrap, mirrored */
+    linear-gradient(270deg,
+      rgb(140 115 90 / 0.22) 0,
+      rgb(255 252 245 / 0.55) 3.5%,
+      rgb(160 135 108 / 0.14) 7%,
+      rgb(255 252 245 / 0.35) 9.5%,
+      transparent 14%),
+    /* rolled top edge, like the blanket pulled up to your chin */
+    linear-gradient(180deg,
+      rgb(140 115 90 / 0.12) 0,
+      rgb(255 252 245 / 0.5) 18px,
+      transparent 60px),
+    /* soft warmth pooling at the bottom where it's bunched up */
+    radial-gradient(120% 30% at 50% 108%, rgb(170 145 115 / 0.16), transparent 70%);
+}
+
+/* intensity = how chunky/deep the knit reads; the cream stays put */
+[data-theme="blanket"][data-variant="faded"] {
+  --bg-1: #fbf9f4;
+  --bg-2: #f3eee6;
+  --bg-3: #ece5d9;
+  --knit-opacity: 0.3;
+  --fold-opacity: 0.45;
+  /* soften toward the cream rather than the generic cool gray */
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 88%, #f1ebe1);
+}
+
+[data-theme="blanket"][data-variant="vivid"] {
+  --bg-1: #f8f3ea;
+  --bg-2: #eee6d8;
+  --bg-3: #e4d8c5;
+  --knit-opacity: 0.85;
+  --fold-opacity: 1;
+}
+
+[data-calm="true"][data-theme="blanket"]::before {
+  opacity: calc(var(--knit-opacity) * 0.5);
+}
+
+
+
+
+
+
+[data-theme="lumen"][data-variant="faded"] {
+  --lumen-opacity: 0.45;
+}
+
+[data-theme="lumen"][data-variant="vivid"] {
+  --lumen-opacity: 1;
+}
+
+/* ---- starry sky (night, dusk, aurora) ----
+   three fixed layers behind page content (z -2; aurora's ribbons sit above
+   at z -1): html::after = dense dim field, body::before/::after = sparse
+   bright stars twinkling out of phase. Each layer tiles radial-gradient dots
+   at coprime sizes so the pattern doesn't visibly repeat; a mask fades them
+   toward the bottom "horizon". Twinkle animates opacity only
+   (compositor-friendly). --star-opacity scales the dim field per theme. */
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"])::after,
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 95%);
+}
+
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"])::after {
+  background:
+    radial-gradient(circle at 23px 41px, rgb(255 255 255 / 0.75) 0 0.8px, transparent 1.4px) 0 0 / 173px 151px,
+    radial-gradient(circle at 97px 12px, rgb(200 230 255 / 0.65) 0 0.7px, transparent 1.3px) 0 0 / 241px 197px,
+    radial-gradient(circle at 150px 120px, rgb(255 255 255 / 0.6) 0 0.8px, transparent 1.4px) 0 0 / 211px 263px,
+    radial-gradient(circle at 60px 180px, rgb(220 255 240 / 0.55) 0 0.6px, transparent 1.2px) 0 0 / 307px 229px,
+    radial-gradient(circle at 200px 70px, rgb(255 255 255 / 0.55) 0 0.7px, transparent 1.3px) 0 0 / 283px 331px,
+    radial-gradient(circle at 130px 280px, rgb(235 220 255 / 0.5) 0 0.6px, transparent 1.2px) 0 0 / 353px 311px;
+  opacity: var(--star-opacity, 1);
+}
+
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before {
+  background:
+    radial-gradient(circle at 40px 60px, #fff 0 1.1px, rgb(255 255 255 / 0.35) 1.6px, transparent 3px) 0 0 / 379px 311px,
+    radial-gradient(circle at 250px 190px, rgb(210 240 255) 0 1px, rgb(210 240 255 / 0.3) 1.5px, transparent 2.8px) 0 0 / 457px 401px,
+    radial-gradient(circle at 330px 40px, rgb(220 255 240) 0 0.9px, rgb(220 255 240 / 0.3) 1.4px, transparent 2.6px) 0 0 / 601px 487px;
+  animation: star-twinkle 5.5s ease-in-out infinite;
+}
+
+:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+  background:
+    radial-gradient(circle at 170px 110px, #fff 0 1.1px, rgb(255 255 255 / 0.35) 1.6px, transparent 3px) 0 0 / 419px 353px,
+    radial-gradient(circle at 60px 300px, rgb(235 220 255) 0 1px, rgb(235 220 255 / 0.3) 1.5px, transparent 2.8px) 0 0 / 523px 467px,
+    radial-gradient(circle at 400px 220px, #fff 0 0.9px, rgb(255 255 255 / 0.3) 1.4px, transparent 2.6px) 0 0 / 659px 541px;
+  animation: star-twinkle 7.5s ease-in-out -3s infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes deco-fall {
+  to {
+    transform: translate(600px, 1200px);
+  }
+}
+
+/* calm + reduced motion: keep the sky, stop the drift/twinkle and dim it */
+[data-calm="true"]:is([data-theme="aurora"], [data-theme="lumen"])::before {
+  animation: none;
+  opacity: 0.5;
+}
+
+[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
+[data-calm="true"]:is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+  animation: none;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="aurora"]::before,
+  [data-theme="lumen"]::before,
+  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::before,
+  :is([data-theme="dusk"], [data-theme="aurora"], [data-theme="starry"], [data-theme="nebula"], [data-theme="moonlit"], [data-theme="winter"], [data-theme="twilight"]) body::after {
+    animation: none;
+  }
+}
+
+
+@keyframes firefly-glow {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes firefly-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(28px, -36px);
+  }
+}
+
+
+::selection {
+  background: color-mix(in srgb, var(--btn-top) 35%, transparent);
+}
+
+.title-font {
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  font-style: var(--title-style);
+  letter-spacing: var(--title-tracking);
+}
+
+@layer components {
+  /* shared card surface (no backdrop-blur: it would create a stacking
+     context that traps popovers inside cards) */
+  .card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    /* inner top highlight + ambient depth — gives the glass a lit edge */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      0 12px 32px color-mix(in srgb, var(--shadow-tint) 22%, transparent),
+      0 2px 6px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+    color: var(--text-main);
+    transition: background-color 0.25s ease;
+  }
+
+  /* embossed cards: pressed-into-paper feel on the pale pastel trio.
+     shadow-lip below + pale highlight above, soft ambient lift */
+  :is([data-theme="rose"], [data-theme="pearl"], [data-theme="celadon"]) .card {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 color-mix(in oklch, var(--text-main) 14%, transparent),
+      inset 1px 0 0 rgb(255 255 255 / 0.4),
+      inset -1px 0 0 color-mix(in oklch, var(--text-main) 8%, transparent),
+      0 6px 18px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+  }
+
+  /* blanket: puffy quilted cards — rounder, lit top, soft shaded underside */
+  [data-theme="blanket"] .card {
+    border-radius: 1.4rem;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.95),
+      inset 0 -8px 16px rgb(150 125 100 / 0.07),
+      0 14px 34px color-mix(in srgb, var(--shadow-tint) 14%, transparent),
+      0 3px 8px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  }
+
+
+  /* opaque variant for floating menus (nav dropdown, popovers) — same
+     theme hue as .card but alpha forced to 1 so content below can't bleed */
+  .card-solid {
+    background-color: rgb(from var(--card-bg) r g b / 1);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    box-shadow:
+      0 8px 24px color-mix(in srgb, var(--shadow-tint) 20%, transparent),
+      0 2px 6px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+    color: var(--text-main);
+    transition: background-color 0.25s ease;
+  }
+
+  /* small inner surface (task rows, chips, option tiles) */
+  .pill {
+    background-color: var(--pill-bg);
+  }
+
+  /* lighter variant for big list containers — more see-through */
+  .pill-soft {
+    background-color: color-mix(in srgb, var(--pill-bg) 45%, transparent);
+  }
+
+  .pill-hover:hover {
+    background-color: var(--pill-hover);
+  }
+
+  /* opaque inner panel (popovers, dialogs, sub-list groups) */
+  .panel {
+    background-color: var(--panel-bg);
+  }
+
+  .chip {
+    background-color: var(--chip-bg);
+  }
+
+  /* navbar calm-mode chip: same glass as the active nav pill, label in the
+     nav ink, so it reads on every theme (a fixed white wash failed on the
+     pale ones and was invisible on dark ones) */
+  .calm-chip {
+    background-color: var(--pill-bg);
+    color: var(--nav-text);
+  }
+
+  .overlay {
+    background-color: var(--overlay-bg);
+  }
+
+  /* wheel result popup entrance */
+  @keyframes wheel-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .wheel-pop {
+    animation: wheel-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  /* completion confirm: the surface it covers is its size container, so on
+     a single task row (short) the repeated task name drops and the panel
+     stays one line tall */
+  .confirm-complete {
+    container-type: size;
+  }
+
+  @container (max-height: 64px) {
+    .confirm-complete-name {
+      display: none;
+    }
+  }
+
+  /* nav "More" dropdown: stays mounted and eases open/closed from the
+     button's corner. visibility is delayed on close so the fade-out plays
+     before the panel stops taking clicks. items drift in with a short
+     stagger (--i set per item). */
+  .menu-panel {
+    transform-origin: top left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.96);
+    transition:
+      opacity 0.16s ease,
+      transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s linear 0.2s;
+  }
+
+  .menu-panel[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.18s ease,
+      transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s;
+  }
+
+  .menu-panel > * {
+    opacity: 0;
+    transform: translateY(-3px);
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+
+  .menu-panel[data-open="true"] > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease calc(0.04s + var(--i, 0) * 0.03s),
+      transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.04s + var(--i, 0) * 0.03s),
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .menu-caret {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  [aria-expanded="true"] > .menu-caret {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .menu-panel[data-open="true"],
+    .menu-panel > *,
+    .menu-panel[data-open="true"] > * {
+      transform: none;
+      transition-duration: 0.01ms;
+      transition-delay: 0s;
+    }
+  }
+
+  /* ---- calm mode: flatter, quieter surfaces; no decorative motion ---- */
+  [data-calm="true"] .card {
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--card-bg) 80%, transparent);
+    border-color: transparent;
+  }
+
+  [data-calm="true"] .pill {
+    background-color: color-mix(in srgb, var(--pill-bg) 55%, transparent);
+  }
+
+  /* kill hover lifts/scales and transitions on interactive surfaces */
+  [data-calm="true"] * {
+    transition-duration: 0.01ms !important;
+  }
+  [data-calm="true"] .hover\:-translate-y-1:hover,
+  [data-calm="true"] .hover\:scale-\[1\.02\]:hover,
+  [data-calm="true"] .hover\:shadow-lg:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* guided breathing circle: 4s in, 4s hold, 4s out, 4s hold */
+  .breath-circle {
+    animation: breath 16s ease-in-out infinite;
+  }
+  @keyframes breath {
+    0%    { transform: scale(0.55); opacity: 0.6; }
+    25%   { transform: scale(1); opacity: 1; }
+    50%   { transform: scale(1); opacity: 1; }
+    75%   { transform: scale(0.55); opacity: 0.6; }
+    100%  { transform: scale(0.55); opacity: 0.6; }
+  }
+  /* calm/reduce-motion: gentle opacity pulse instead of motion */
+  [data-calm="true"] .breath-circle {
+    animation: breath-calm 4s ease-in-out infinite;
+  }
+  @keyframes breath-calm {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+  }
+  .button {
+    /* glassy pill: light bar on top edge, gradient body, ambient drop +
+       theme-tinted underglow */
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.22) 0%,
+      transparent 45%,
+      rgb(0 0 0 / 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--btn-top) 0%,
+      var(--btn-bottom) 100%
+    );
+    color: var(--btn-text);
+    border-radius: 0.6rem;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 3px 8px color-mix(in srgb, var(--shadow-tint) 30%, transparent),
+      0 8px 24px color-mix(in srgb, var(--btn-bottom) 35%, transparent);
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      filter 0.12s ease;
+  }
+
+  .button:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      0 4px 12px color-mix(in srgb, var(--shadow-tint) 36%, transparent),
+      0 10px 32px color-mix(in srgb, var(--btn-bottom) 45%, transparent);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1px 3px color-mix(in srgb, var(--shadow-tint) 34%, transparent);
+  }
+
+  /* shared input/select surface */
+  .field {
+    background-color: var(--pill-hover);
+    color: var(--text-main);
+    border: 1px solid var(--field-border);
+    border-radius: 0.6rem;
+    padding: 0.4rem 0.7rem;
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease,
+      background-color 0.12s ease;
+  }
+
+  .field::placeholder {
+    color: var(--text-faint);
+  }
+
+  .field:focus {
+    border-color: var(--btn-bottom);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-bottom) 22%, transparent);
+  }
+
+  /* themed text colors */
+  .text-main {
+    color: var(--text-main);
+  }
+
+  .text-soft {
+    color: var(--text-soft);
+  }
+
+  .text-faint {
+    color: var(--text-faint);
+  }
+
+  /* links that sit on the page itself (not in a card), e.g. "← Back".
+     same ink as the page subtitle so they read on every sky; themes with
+     light cards on a dark page (coffee, pinksunset) can override with
+     --page-link. padded to a comfortable tap size without shifting layout */
+  .page-link {
+    display: inline-block;
+    padding: 0.35rem 0.5rem;
+    margin: -0.35rem -0.5rem;
+    border-radius: 0.5rem;
+    color: var(--page-link, var(--subtitle-ink, var(--text-soft)));
+    opacity: 0.9;
+    transition: opacity 0.15s ease;
+  }
+
+  .page-link:hover {
+    opacity: 1;
+  }
+
+  /* page titles: the h1 (.page-title) animates in; the inner span
+     (.page-title-text) carries a gradient fill from the title color into a
+     tint of the theme accent, a crisp sticker edge + soft glow (drop-shadow,
+     since text-shadow bleeds through transparent glyphs). emoji sit outside
+     the span so they keep their color. dark-title themes override
+     --title-shadow */
+  .page-title {
+    color: var(--title-text);
+    /* lowercase to match the "unstuckme" wordmark. css-only, so the source
+       text (and what screen readers get) keeps its normal casing */
+    text-transform: lowercase;
+    animation: title-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* subtitle under a page title: the title colour by default; light-sky
+     themes set --subtitle-ink to a deep sky-tinted ink instead (see top of
+     file). full opacity — it's small text and needs every bit of contrast */
+  .page-subtitle {
+    color: var(--subtitle-ink, var(--title-text));
+  }
+
+  .page-title-text {
+    display: inline-block;
+    background-image: linear-gradient(
+      180deg,
+      var(--title-text) 30%,
+      color-mix(in oklch, var(--title-text) 70%, var(--btn-base)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* tight outline + offset lip in a deepened accent, then a soft glow:
+       the outline is what keeps white titles legible on mid-tone skies */
+    filter:
+      drop-shadow(0 0 1px color-mix(in oklch, var(--title-edge-deep) 55%, transparent))
+      drop-shadow(0 2px 0 color-mix(in oklch, var(--title-edge-deep) 70%, transparent))
+      drop-shadow(0 6px 14px color-mix(in oklch, var(--title-edge) 35%, transparent));
+    /* room for italic overhang and descenders inside the clip box */
+    padding: 0 0.12em 0.08em;
+  }
+
+  .title-accent {
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin: 0.6rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--btn-top) 25%, var(--btn-base) 75%, transparent);
+    box-shadow: 0 0 12px color-mix(in oklch, var(--btn-base) 45%, transparent);
+    animation: title-accent-in 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes title-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes title-accent-in {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  [data-calm="true"] .page-title-text {
+    filter: drop-shadow(0 1px 0 color-mix(in oklch, var(--title-edge) 40%, transparent));
+  }
+  [data-calm="true"] :is(.page-title, .title-accent) {
+    animation: none;
+  }
+  [data-calm="true"] .title-accent {
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.page-title, .title-accent) {
+      animation: none;
+    }
+  }
+}
