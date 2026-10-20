@@ -80,8 +80,8 @@ export function applyFont(id) {
 }
 
 export function applyTheme(theme, variant) {
-  // deleted/renamed themes fall back to ocean instead of rendering unstyled
-  const valid = THEMES.some((t) => t.id === theme) ? theme : "ocean";
+  // deleted/renamed themes fall back to frost instead of rendering unstyled
+  const valid = THEMES.some((t) => t.id === theme) ? theme : "frost";
   document.documentElement.dataset.theme = valid;
   document.documentElement.dataset.variant = variant;
   try {
@@ -116,14 +116,14 @@ const THEME_ALIASES = {
 
 export function currentSettings() {
   try {
-    const saved = localStorage.getItem(THEME_KEY) || "ocean";
+    const saved = localStorage.getItem(THEME_KEY) || "frost";
     return {
       theme: THEME_ALIASES[saved] ?? saved,
       variant: localStorage.getItem(VARIANT_KEY) || "balanced",
       font: localStorage.getItem(FONT_KEY) || "fun",
     };
   } catch {
-    return { theme: "ocean", variant: "balanced", font: "fun" };
+    return { theme: "frost", variant: "balanced", font: "fun" };
   }
 }
 

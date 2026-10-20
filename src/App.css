@@ -6,6 +6,33 @@
    light tint on dark). bg-1/bg-3 and the button's top stop are derived so a
    new theme only needs a handful of hexes. */
 :root,
+[data-theme="frost"] {
+  --bg: #afc9dd;
+  --card-tint: rgb(246 251 255);
+  --card-alpha: 0.6;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(196 220 236 / 0.75);
+  --pill-bg: rgb(246 251 255 / 0.75);
+  --pill-hover: rgb(246 251 255 / 0.95);
+  --panel-bg: rgb(242 248 252 / 0.92);
+  --chip-bg: rgb(236 246 252 / 0.85);
+  --field-border: #b8d2e4;
+  --text-main: #2f3e50;
+  --text-soft: #455a70;
+  --text-faint: #66788c;
+  --overlay-bg: rgb(242 248 252 / 0.8);
+  --nav-active: #4e8cb8;
+  --nav-text: #2f3e50;
+  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #6ba3cc;
+  --font-title: "Chewy", system-ui;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --title-weight: 400;
+  --title-tracking: 0.02em;
+  --title-style: normal;
+}
+
 [data-theme="ocean"] {
   --bg: #88b0ec;
   --card-tint: rgb(219 234 254);
@@ -24,11 +51,6 @@
   --nav-active: #4f4496;
   --nav-text: #29374a;
   --btn-base: #5d52a2;
-  --font-title: "Chewy", system-ui;
-  --font-body: "Nunito", system-ui, sans-serif;
-  --title-weight: 400;
-  --title-tracking: 0.02em;
-  --title-style: normal;
 }
 
 /* sky blue titles: the white title's edge and glow come from a deep sky
@@ -54,11 +76,11 @@
    hue at a fixed deep lightness — reads as the theme's colour, clears 4.5:1
    on every stop of the gradient. the big title keeps its own style (large
    and outlined). dark themes keep the default light title colour. */
-:is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+:is(:root, [data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
   --subtitle-ink: var(--text-main);
 }
 @supports (color: oklch(from red 0.3 c h)) {
-  :is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+  :is(:root, [data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
     --subtitle-ink: oklch(from var(--bg) 0.26 calc(c * 0.9) h);
   }
 }
@@ -542,27 +564,6 @@
 
 [data-calm="true"][data-theme="blossom"]::before {
   opacity: 0.5;
-}
-[data-theme="frost"] {
-  --bg: #afc9dd;
-  --card-tint: rgb(246 251 255);
-  --card-alpha: 0.6;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(196 220 236 / 0.75);
-  --pill-bg: rgb(246 251 255 / 0.75);
-  --pill-hover: rgb(246 251 255 / 0.95);
-  --panel-bg: rgb(242 248 252 / 0.92);
-  --chip-bg: rgb(236 246 252 / 0.85);
-  --field-border: #b8d2e4;
-  --text-main: #2f3e50;
-  --text-soft: #455a70;
-  --text-faint: #66788c;
-  --overlay-bg: rgb(242 248 252 / 0.8);
-  --nav-active: #4e8cb8;
-  --nav-text: #2f3e50;
-  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #6ba3cc;
 }
 
 /* frost's pale blues are too close under the generic variant mixes —

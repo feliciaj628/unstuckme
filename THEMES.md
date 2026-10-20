@@ -65,7 +65,7 @@ Two ways, pick per change:
 
 2. **Semantic change.** If you mean "always 10% lighter" rather than "always this hex", adjust each theme's value proportionally instead of copying one hex. Copying a hex across themes bakes one theme's hue into all of them.
 
-`:root` doubles as the `ocean` theme (`:root, [data-theme="ocean"]`), so ocean's tokens, including `--nav-active`/`--nav-text`, live in that first block.
+`:root` doubles as the `frost` theme (`:root, [data-theme="frost"]`), so frost's tokens, including `--nav-active`/`--nav-text`, live in that first block.
 
 ## Variants
 
