@@ -104,11 +104,16 @@ export default function TodayGoalsList({
   addInputRef,
   onUncomplete,
   projects,
+  profile,
 }) {
   const { categories } = useCategories();
-  const [collapsedCategories, setCollapsedCategories] = useState({
-    "section-completed": true,
-  });
+  // Calm Mode opens with Goals and Completed folded, so adding a goal doesn't
+  // mean facing the whole list. Hub remounts this per layout profile
+  const [collapsedCategories, setCollapsedCategories] = useState(() =>
+    profile === "calm"
+      ? { "section-goals": true, "section-completed": true }
+      : { "section-completed": true },
+  );
 
   const updateTask = (taskId, changes) => {
     setTasks(tasks.map((t) => (t.id === taskId ? { ...t, ...changes } : t)));

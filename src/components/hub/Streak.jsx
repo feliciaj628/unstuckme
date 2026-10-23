@@ -13,7 +13,7 @@
 //     onClick={() => setOpen(open === "streak" ? null : "streak")} />
 //   // with the other expanded panels:
 //   {open === "streak" && <StreakDetail streak={streak} doneToday={doneToday} />}
-// and add "streak" back to the Calm "hideStats" description in lib/themes.js.
+// and mention the streak in the "Daily stats bar" Customize option on My Hub.
 //
 // Its data is still recorded: App.jsx keeps writing the per-date
 // "dayCompletions" history to localStorage, so a re-added streak picks up

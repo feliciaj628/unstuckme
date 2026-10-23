@@ -30,7 +30,7 @@ const Navbar = () => {
       {/* phone: links scroll sideways on their own row under the calm switch
           and login, instead of wrapping into two-line labels. More sits
           outside the scroller so it never ends up off-screen */}
-      <div className="mx-auto max-w-6xl px-3 sm:px-6 py-3 flex items-center justify-between flex-wrap gap-x-2 gap-y-2">
+      <div className="mx-auto max-w-6xl px-3 sm:px-6 pt-1.5 pb-2 sm:py-3 flex items-center justify-between flex-wrap gap-x-2 gap-y-1 sm:gap-y-2">
         <div className="order-2 sm:order-none w-full sm:w-auto flex items-center gap-1 sm:gap-2">
         <div className="flex-1 min-w-0 flex items-center gap-1 sm:gap-2 overflow-x-auto sm:overflow-visible -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <NavLink to="/" end className={linkClass}>

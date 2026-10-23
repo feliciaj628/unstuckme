@@ -31,6 +31,8 @@ import { addCompletion, removeCompletion } from "../utils/progress";
 import { loadFocus, saveFocus } from "../utils/focus";
 import { useCategories } from "../providers/categories";
 import { useCalm, calmFlag } from "../providers/calm";
+import { profileKey, useProfileState } from "../utils/profileState";
+import { currentCalm } from "../lib/themes";
 
 // doing column vs glance column. long-term goals lead the doing column as a
 // constant reminder, and are the one widget that can be dragged across to
@@ -119,41 +121,54 @@ const ORDER_KEY = "hubWidgetOrder";
 const COLLAPSED_KEY = "hubCollapsed";
 const STRIP_KEY = "hubStatsBar";
 
-function loadCollapsed() {
+// stats bar: part of each layout. calm hides it by default; anyone who had
+// switched calm's old "Hide the stats bar" setting off keeps seeing it
+function loadStrip(profile) {
+  const saved = localStorage.getItem(profileKey(STRIP_KEY, profile));
+  if (saved === "true" || saved === "false") return saved === "true";
+  return profile === "calm" ? currentCalm().options.hideStats === false : true;
+}
+
+// Calm Mode has its own saved Hub layout (see utils/profileState). until the
+// user customizes it: just the pinned goal and today's list, in one compact
+// column (the list's Goals/Completed sections start collapsed too, see
+// TodayGoalsList)
+const CALM_DEFAULT_WIDGETS = ["focus", "tasks"];
+
+function readJson(key) {
   try {
-    const saved = JSON.parse(localStorage.getItem(COLLAPSED_KEY));
-    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
-      return Object.fromEntries(
-        Object.entries(saved).filter(([k]) => ALL_KEYS.includes(k)),
-      );
-    }
+    return JSON.parse(localStorage.getItem(key));
   } catch {
-    /* fall through */
+    return null;
+  }
+}
+
+function loadCollapsed(profile) {
+  const saved = readJson(profileKey(COLLAPSED_KEY, profile));
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    return Object.fromEntries(
+      Object.entries(saved).filter(([k]) => ALL_KEYS.includes(k)),
+    );
   }
   return {};
 }
 
-function loadWidgets() {
-  const defaults = Object.fromEntries(ALL_KEYS.map((k) => [k, true]));
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return { ...defaults, ...(saved || {}) };
-  } catch {
-    return defaults;
-  }
+function loadWidgets(profile) {
+  const defaults = Object.fromEntries(
+    ALL_KEYS.map((k) => [
+      k,
+      profile === "calm" ? CALM_DEFAULT_WIDGETS.includes(k) : true,
+    ]),
+  );
+  return { ...defaults, ...(readJson(profileKey(STORAGE_KEY, profile)) || {}) };
 }
 
 // saved as { main: [...], side: [...] } so a movable widget remembers its
 // column. older saves were one flat array, column implied by the defaults.
 // widgets added since the order was saved slot in at their default position
 // (not the end), so a new widget shows up where it's meant to live
-function loadOrder() {
-  let saved = null;
-  try {
-    saved = JSON.parse(localStorage.getItem(ORDER_KEY));
-  } catch {
-    /* fall through */
-  }
+function loadOrder(profile) {
+  const saved = readJson(profileKey(ORDER_KEY, profile));
   const placed = (key, col) =>
     Array.isArray(saved?.[col]) && saved[col].includes(key);
   const build = (col, defaults) => {
@@ -195,9 +210,10 @@ const WIDTH_OPTIONS = [
 ];
 const WIDTH_KEY = "hubWidth";
 
-function loadWidth() {
-  const saved = localStorage.getItem(WIDTH_KEY);
-  return WIDTH_OPTIONS.some((o) => o.id === saved) ? saved : "standard";
+function loadWidth(profile) {
+  const saved = localStorage.getItem(profileKey(WIDTH_KEY, profile));
+  if (WIDTH_OPTIONS.some((o) => o.id === saved)) return saved;
+  return profile === "calm" ? "compact" : "standard";
 }
 
 const LAYOUT_OPTIONS = [
@@ -206,18 +222,23 @@ const LAYOUT_OPTIONS = [
 ];
 const LAYOUT_KEY = "hubLayout";
 
+function loadLayout(profile) {
+  const saved = localStorage.getItem(profileKey(LAYOUT_KEY, profile));
+  if (saved === "single" || saved === "two") return saved;
+  return profile === "calm" ? "single" : "two";
+}
+
 function Hub({ tasks, setTasks, projects, progress, setProgress }) {
-  const [widgets, setWidgets] = useState(loadWidgets);
-  const [order, setOrder] = useState(loadOrder);
-  const [width, setWidth] = useState(loadWidth);
-  const [layout, setLayout] = useState(() =>
-    localStorage.getItem(LAYOUT_KEY) === "single" ? "single" : "two",
-  );
-  const [collapsed, setCollapsed] = useState(loadCollapsed);
+  const calm = useCalm();
+  // which saved layout is live; Customize edits this one
+  const profile = calm.on ? "calm" : "regular";
+  const [widgets, setWidgets] = useProfileState(profile, STORAGE_KEY, loadWidgets);
+  const [order, setOrder] = useProfileState(profile, ORDER_KEY, loadOrder);
+  const [width, setWidth] = useProfileState(profile, WIDTH_KEY, loadWidth, String);
+  const [layout, setLayout] = useProfileState(profile, LAYOUT_KEY, loadLayout, String);
+  const [collapsed, setCollapsed] = useProfileState(profile, COLLAPSED_KEY, loadCollapsed);
   const [editMode, setEditMode] = useState(false);
-  const [stripChoice, setStripChoice] = useState(() =>
-    localStorage.getItem(STRIP_KEY),
-  );
+  const [stripVisible, setStripVisible] = useProfileState(profile, STRIP_KEY, loadStrip, String);
   const toggleCollapsed = (key) =>
     setCollapsed((c) => ({ ...c, [key]: !c[key] }));
   const [focusId, setFocusId] = useState(loadFocus);
@@ -231,7 +252,6 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
     () => localStorage.getItem("listLayout") || "stacked",
   );
   const { categories } = useCategories();
-  const calm = useCalm();
   const widthCls = WIDTH_OPTIONS.find((o) => o.id === width).cls;
   // { id, source }: source is the widget that asked, so a goal shown in both
   // Current focus and Goals only gets one confirm overlay
@@ -242,34 +262,6 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(widgets));
-  }, [widgets]);
-
-  useEffect(() => {
-    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
-  }, [order]);
-
-  useEffect(() => {
-    localStorage.setItem(WIDTH_KEY, width);
-  }, [width]);
-
-  useEffect(() => {
-    localStorage.setItem(LAYOUT_KEY, layout);
-  }, [layout]);
-
-  useEffect(() => {
-    localStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsed));
-  }, [collapsed]);
-
-  useEffect(() => {
-    if (stripChoice == null) {
-      localStorage.removeItem(STRIP_KEY);
-    } else {
-      localStorage.setItem(STRIP_KEY, stripChoice);
-    }
-  }, [stripChoice]);
 
   useEffect(() => {
     saveFocus(focusId);
@@ -435,6 +427,7 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
     ),
     tasks: (
       <TodayGoalsList
+        key={profile}
         tasks={tasks}
         setTasks={setTasks}
         setProgress={setProgress}
@@ -448,6 +441,7 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
         onPinChange={setPinArmed}
         addInputRef={addInputRef}
         onUncomplete={uncomplete}
+        profile={profile}
         {...completionPropsFor("list")}
       />
     ),
@@ -487,10 +481,6 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
   const mainVisible = order.main.filter((key) => widgets[key]);
   const sideVisible = order.side.filter((key) => widgets[key]);
   const singleVisible = order.single.filter((key) => widgets[key]);
-
-  const stripVisible = calm.on
-    ? !calmFlag(calm, "hideStats")
-    : stripChoice !== "false";
 
   return (
     <div className="py-8 px-4">
@@ -560,21 +550,11 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
                       <label
                         key={key}
                         className="flex items-center gap-2 text-sm cursor-pointer rounded px-1 py-1 hover:chip"
-                        title={
-                          calm.on
-                            ? "Calm Mode controls this. See Calm settings"
-                            : undefined
-                        }
                       >
                         <input
                           type="checkbox"
                           checked={stripVisible}
-                          disabled={calm.on}
-                          onChange={() =>
-                            setStripChoice(
-                              stripChoice === "false" ? "true" : "false",
-                            )
-                          }
+                          onChange={() => setStripVisible((v) => !v)}
                         />
                         Daily stats bar
                       </label>
@@ -643,6 +623,9 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
               </div>
             </div>
             <p className="text-xs text-faint">
+              {calm.on
+                ? "Editing your Calm Mode layout; your regular one is kept. "
+                : ""}
               Drag a card's ⋮⋮ handle to move it.
             </p>
           </div>

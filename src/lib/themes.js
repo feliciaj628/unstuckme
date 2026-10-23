@@ -142,7 +142,6 @@ export const CALM_OPTIONS = [
   { id: "simpleRows", label: "Simpler rows", desc: "No chips or subtask counts; check off instantly" },
   { id: "quietMeta", label: "Quiet meta", desc: "Hide difficulty, priority, time bits under tasks" },
   { id: "focusMode", label: "Focus mode", desc: "Only the pinned goal shows until it's done" },
-  { id: "hideStats", label: "Hide the stats bar", desc: "No today / this week counts bar on My Hub" },
 ];
 
 export function applyCalm(calm) {

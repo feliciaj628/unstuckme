@@ -212,6 +212,8 @@ function CalmSection({ open, onToggle }) {
           <p className="font-bold text-sm text-main">Calm mode</p>
           <p className="text-xs text-soft">
             Everything below turns on at once. Toggle options to fine-tune.
+            My Hub keeps a separate layout for Calm Mode: turn it on, then use
+            Customize on My Hub.
           </p>
         </div>
         <Toggle
