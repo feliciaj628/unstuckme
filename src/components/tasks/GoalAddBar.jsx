@@ -91,7 +91,7 @@ export default function GoalAddBar({ onAdd, pinArmed, onPinChange, inputRef, pro
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && submit()}
         placeholder="Add a goal…"
-        className="field px-3 py-1.5 text-sm flex-1"
+        className="field px-3 py-1.5 text-sm flex-1 min-w-0"
       />
       {projects && <ProjectPicker projects={projects} onAdd={onAdd} />}
       <Popover
@@ -150,7 +150,7 @@ export default function GoalAddBar({ onAdd, pinArmed, onPinChange, inputRef, pro
               onChange={(e) => setNewPreset(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && savePreset()}
               placeholder="New preset"
-              className="field px-2 py-1 text-sm flex-1"
+              className="field px-2 py-1 text-sm flex-1 min-w-0"
             />
             <button
               type="button"

@@ -116,7 +116,7 @@ export default function LongGoals({ editMode = false }) {
                 Since {formatStart(goal.startedOn)}
               </span>
             </span>
-            <span className="flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+            <span className="flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
               <button
                 type="button"
                 onClick={() => setEditingId(goal.id)}

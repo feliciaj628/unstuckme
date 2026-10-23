@@ -40,7 +40,7 @@ export default function FavoriteQuotes({ editMode = false }) {
             type="button"
             onClick={() => remove(q.id)}
             title="Remove"
-            className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+            className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
           >
             ×
           </button>

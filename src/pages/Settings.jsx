@@ -98,7 +98,7 @@ function CategoryManager({ open, onToggle }) {
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && add()}
           placeholder="New category name"
-          className="field px-3 py-1.5 text-sm flex-1"
+          className="field px-3 py-1.5 text-sm flex-1 min-w-0"
         />
         <button
           onClick={add}
@@ -125,7 +125,7 @@ function CategoryManager({ open, onToggle }) {
                   onChange={(e) => setDraftName(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && saveEdit()}
                   autoFocus
-                  className="field px-3 py-1.5 text-sm flex-1"
+                  className="field px-3 py-1.5 text-sm flex-1 min-w-0"
                 />
                 <button
                   className="text-sm font-bold text-main underline"

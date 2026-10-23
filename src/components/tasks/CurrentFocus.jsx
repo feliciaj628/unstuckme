@@ -64,14 +64,14 @@ export default function CurrentFocus({
           <p className="text-sm text-soft italic">
             {task?.done ? "Focus completed, nice work!" : "Nothing pinned."}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <Popover
               panelClassName="w-64"
               button={({ toggle }) => (
                 <button
                   type="button"
                   onClick={toggle}
-                  className="pill pill-hover text-soft px-3 py-1.5 rounded-full text-xs cursor-pointer"
+                  className="pill pill-hover text-soft px-3 py-1.5 rounded-full text-xs cursor-pointer whitespace-nowrap"
                 >
                   Pick a goal ▾
                 </button>
@@ -105,7 +105,7 @@ export default function CurrentFocus({
                 type="button"
                 onClick={chooseForMe}
                 title="Pin a random goal from today's list"
-                className="pill pill-hover text-soft px-3 py-1.5 rounded-full text-xs cursor-pointer"
+                className="pill pill-hover text-soft px-3 py-1.5 rounded-full text-xs cursor-pointer whitespace-nowrap"
               >
                 🎲 Choose for me
               </button>
@@ -113,7 +113,7 @@ export default function CurrentFocus({
             <button
               type="button"
               onClick={onRequestAdd}
-              className="text-xs text-soft hover:text-main cursor-pointer py-1.5 -my-1.5"
+              className="text-xs text-soft hover:text-main cursor-pointer py-1.5 -my-1.5 whitespace-nowrap"
             >
               or add a new one
             </button>

@@ -133,7 +133,7 @@ export default function PinnedStrategies({ editMode = false }) {
           customs.remove(s.id);
         }}
         title="Remove"
-        className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+        className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
       >
         ×
       </button>
@@ -190,7 +190,7 @@ export default function PinnedStrategies({ editMode = false }) {
                   toggleFavorite(n.id);
                 }}
                 title="Unpin"
-                className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
               >
                 ★
               </button>

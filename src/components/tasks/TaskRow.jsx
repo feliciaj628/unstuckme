@@ -119,7 +119,7 @@ function RowMenu({
             type="button"
             onClick={toggle}
             className={`cursor-pointer text-soft hover:text-(--text-main) transition-opacity text-sm px-1 ${
-              open ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              open ? "opacity-100" : "opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100"
             }`}
             title="Task actions"
           >
@@ -199,7 +199,7 @@ function RowMenu({
                 type="date"
                 min={offset(1)}
                 onChange={(e) => e.target.value && deferTo(e.target.value, close)}
-                className="field px-2 py-1 text-sm flex-1 cursor-pointer"
+                className="field px-2 py-1 text-sm flex-1 min-w-0 cursor-pointer"
               />
             </label>
             <button
@@ -320,7 +320,7 @@ function SortableSubtask({ sub, onToggle, updateSubtask, removeSubtask, onPromot
         type="button"
         title="Drag to reorder"
         aria-label="Drag to reorder subtask"
-        className="absolute -left-5 cursor-grab active:cursor-grabbing text-faint hover:text-soft touch-none opacity-0 group-hover/sub:opacity-100 focus:opacity-100 transition-opacity"
+        className="absolute -left-5 cursor-grab active:cursor-grabbing text-faint hover:text-soft touch-none opacity-0 group-hover/sub:opacity-100 focus:opacity-100 pointer-coarse:opacity-100 transition-opacity"
       >
         <GripIcon />
       </button>
@@ -495,7 +495,7 @@ export default function TaskRow({
               className={`cursor-pointer text-sm transition-opacity ${
                 focusId === task.id
                   ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-100 focus:opacity-100 text-soft"
+                  : "opacity-0 group-hover:opacity-100 focus:opacity-100 pointer-coarse:opacity-100 text-soft"
               }`}
             >
               📌

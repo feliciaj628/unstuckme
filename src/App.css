@@ -2178,3 +2178,14 @@ body {
     }
   }
 }
+
+/* iOS Safari zooms the page when a focused field's text is under 16px.
+   unlayered so it beats Tailwind's text-sm utilities; touch screens only.
+   bingo squares opt out: their tiny cells can't fit 16px text */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea:not(.bingo-cell-text) {
+    font-size: 16px;
+  }
+}

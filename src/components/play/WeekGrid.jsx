@@ -13,23 +13,24 @@ export default function WeekGrid({ progress }) {
   const today = todayLabel();
 
   return (
-    <div className="grid grid-cols-7 gap-2">
+    <div className="grid grid-cols-7 gap-1 sm:gap-2">
       {WEEK_ORDER.map((i) => DAY_LABELS[i]).map((day) => (
         <div
           key={day}
-          className={`border rounded p-1 text-center text-sm ${
+          className={`border rounded p-0.5 sm:p-1 text-center text-xs sm:text-sm min-w-0 ${
             day === today
               ? "border-(--btn-base) panel shadow-xl"
               : "border-(--field-border-lite) pill shadow-sm"
           }`}
         >
           <div className="text-soft mb-1">{day}</div>
-          <div className="min-h-[3.5rem] flex flex-wrap justify-center content-start gap-x-1 gap-y-1 pb-2 px-1">
+          <div className="min-h-[3.5rem] flex flex-wrap justify-center content-start gap-x-1 gap-y-1 pb-2 sm:px-1">
             {Object.entries(progress.days[day] || {}).map(
               ([category, count]) => (
                 <span
                   key={category}
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${CATEGORY_COLORS[category] || "chip text-soft"}`}
+                  // phones: emoji over count so a chip fits a ~40px day column
+                  className={`inline-flex flex-col sm:flex-row items-center gap-0 sm:gap-1 rounded-xl sm:rounded-full px-1 sm:px-2 py-0.5 text-xs font-medium leading-tight ${CATEGORY_COLORS[category] || "chip text-soft"}`}
                   title={`${category}: ${count}`}
                 >
                   {emojiFor(category)}

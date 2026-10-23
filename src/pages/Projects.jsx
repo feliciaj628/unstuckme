@@ -42,7 +42,7 @@ function ProjectRow({ project, selected, onSelect, onRename, onDelete, onPin, on
             }
           }}
           onBlur={commitRename}
-          className="field px-2 py-0.5 flex-1 text-sm font-bold"
+          className="field px-2 py-0.5 flex-1 min-w-0 text-sm font-bold"
         />
         <button
           type="button"
@@ -111,7 +111,7 @@ function ProjectRow({ project, selected, onSelect, onRename, onDelete, onPin, on
                   title="Project actions"
                   aria-label="Project actions"
                   className={`text-soft hover:text-main cursor-pointer text-sm px-1 shrink-0 transition-opacity ${
-                    open ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    open ? "opacity-100" : "opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100"
                   }`}
                 >
                   ⋯
@@ -254,7 +254,7 @@ export default function Projects({ projects, setProjects, tasks, setTasks, setPr
                 onChange={(e) => setNewProjectName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addProject()}
                 placeholder="New project name"
-                className="field px-2 py-1 flex-1 text-sm"
+                className="field px-2 py-1 flex-1 min-w-0 text-sm"
               />
               <button
                 onClick={addProject}

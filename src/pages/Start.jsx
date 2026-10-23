@@ -197,7 +197,7 @@ function TaskPicker({ tasks, onPick, onCreate }) {
           placeholder={
             active.length > 0 ? "Or type a different task" : "Type the task"
           }
-          className="field px-3 py-1.5 text-sm flex-1"
+          className="field px-3 py-1.5 text-sm flex-1 min-w-0"
         />
         <button
           type="button"

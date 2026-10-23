@@ -44,7 +44,7 @@ export default function PinnedLinks({ editMode = false }) {
               remove(link.id);
             }}
             title="Remove"
-            className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+            className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
           >
             ×
           </button>

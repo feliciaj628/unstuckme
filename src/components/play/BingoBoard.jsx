@@ -295,7 +295,7 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
               value={cell.text}
               onChange={(e) => updateText(index, e.target.value)}
               placeholder="Task"
-              className={`relative w-full h-full resize-none overflow-hidden text-center text-[10px] sm:text-xs bg-transparent focus:outline-none placeholder:text-faint px-1 sm:px-3 pt-3 ${
+              className={`bingo-cell-text relative w-full h-full resize-none overflow-hidden text-center text-[10px] sm:text-xs bg-transparent focus:outline-none placeholder:text-faint px-1 sm:px-3 pt-3 ${
                 cell.done ? "text-soft" : ""
               }`}
             />
@@ -326,7 +326,7 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
                 className={`absolute top-1 right-1 w-5 h-5 rounded-full border flex items-center justify-center text-xs transition-opacity ${
                   cell.done
                     ? "pill border-gray-300 text-soft"
-                    : "pill border-gray-300 text-transparent hover:border-green-400 opacity-0 group-hover:opacity-100 focus:opacity-100"
+                    : "pill border-gray-300 text-transparent hover:border-green-400 opacity-0 group-hover:opacity-100 focus:opacity-100 pointer-coarse:opacity-100"
                 }`}
               >
                 {cell.done ? "↺" : "✓"}
@@ -350,7 +350,7 @@ function SquareMenu({ inToday, pinned, onToday, onPin }) {
             type="button"
             onClick={toggle}
             title="Add to today or pin"
-            className="w-5 h-5 rounded-full border pill border-gray-300 text-soft flex items-center justify-center text-xs cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+            className="w-5 h-5 rounded-full border pill border-gray-300 text-soft flex items-center justify-center text-xs cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 pointer-coarse:opacity-100 transition-opacity"
           >
             +
           </button>

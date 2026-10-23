@@ -507,8 +507,8 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
       </div>
 
       {/* stats bar with Customize at its right end; when the bar is hidden
-          the button keeps its spot on the right. on phones the bar takes the
-          full row and the button wraps under it, right-aligned.
+          the button keeps its spot on the right. on phones the button sits
+          first, right under the title, and the bar takes the full row below.
           min width: "Done" is shorter, and the bar shouldn't jump on toggle */}
       <div
         className={`mx-auto ${widthCls} px-4 flex flex-wrap items-center gap-3`}
@@ -522,7 +522,7 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
           type="button"
           onClick={() => setEditMode((e) => !e)}
           aria-expanded={editMode}
-          className="button px-3 py-1 rounded text-sm cursor-pointer ml-auto shrink-0 min-w-24"
+          className="button px-3 py-1 rounded text-sm cursor-pointer ml-auto shrink-0 min-w-24 order-first sm:order-none"
         >
           {editMode ? "Done" : "Customize"}
         </button>

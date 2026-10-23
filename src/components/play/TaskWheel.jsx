@@ -344,7 +344,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
           onChange={(e) => setNewEntryText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && addEntry()}
           placeholder="Add a task to the wheel"
-          className="field px-2 py-1 text-sm flex-1"
+          className="field px-2 py-1 text-sm flex-1 min-w-0"
         />
         <button
           type="button"
