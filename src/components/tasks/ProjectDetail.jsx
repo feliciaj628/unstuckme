@@ -1,6 +1,7 @@
 import { useState } from "react";
 import TaskRow from "./TaskRow";
 import AddTaskMenu from "./AddTaskMenu";
+import ProjectGoalBar from "./ProjectGoalBar";
 import { useCategories } from "../../providers/categories";
 import { addCompletion, removeCompletion } from "../../utils/progress";
 import { toTodayGoal } from "../../utils/projectToToday";
@@ -124,6 +125,14 @@ export default function ProjectDetail({
 
   return (
     <div>
+      <ProjectGoalBar
+        project={project}
+        onChange={(changes) =>
+          setProjects(
+            allProjects.map((p) => (p.id === project.id ? { ...p, ...changes } : p)),
+          )
+        }
+      />
       <div className="mb-3">
        <AddTaskMenu onAdd={addTask} />
       </div>

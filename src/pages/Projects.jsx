@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ProjectDetail from "../components/tasks/ProjectDetail";
 import Chevron from "../components/ui/Chevron";
 import Popover from "../components/ui/Popover";
 import PageTitle from "../components/ui/PageTitle";
+import { formatDue } from "../utils/goalDates";
 
 
 // project accent colors - quiet dot beside the name
@@ -95,8 +97,14 @@ function ProjectRow({ project, selected, onSelect, onRename, onDelete, onPin, on
                 )}
                 {project.name}
               </span>
-              <span className="flex items-center gap-1.5 text-sm text-soft font-normal">
+              <span className="flex items-center gap-1.5 text-sm text-soft font-normal whitespace-nowrap shrink-0">
                 {project.pinned && <span className="text-xs">📌</span>}
+                {project.dueDate && (
+                  <span className="text-xs" title="Due date">
+                    {project.isGoal ? "🎯 " : ""}
+                    {formatDue(project.dueDate)} ·
+                  </span>
+                )}
                 {project.tasks.length} tasks
                 {selected && <Chevron open={false} />}
               </span>
@@ -198,7 +206,12 @@ function ProjectRow({ project, selected, onSelect, onRename, onDelete, onPin, on
 }
 export default function Projects({ projects, setProjects, tasks, setTasks, setProgress }) {
   const [newProjectName, setNewProjectName] = useState("");
-  const [selectedId, setSelectedId] = useState(null);
+  // ?id= (from the Hub's long-term goals) opens that project; it may not
+  // have loaded yet, and shows as soon as it does
+  const [params] = useSearchParams();
+  const [selectedId, setSelectedId] = useState(
+    () => Number(params.get("id")) || null,
+  );
 
   const addProject = () => {
     if (!newProjectName.trim()) return;

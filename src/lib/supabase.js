@@ -73,17 +73,25 @@ export function saveTasks(userId, tasks) {
 
 
 // ---- projects sync ---------------------------------------------------------
+// due_date / remind_days / is_goal: a project can be a long-term goal with a
+// deadline; the goal-reminders edge function reads these to send emails
 const projectToRow = (userId, p) => ({
   id: p.id,
   user_id: userId,
   name: p.name,
   tasks: p.tasks || [],
+  due_date: p.dueDate || null,
+  remind_days: p.remindDays ?? null,
+  is_goal: !!p.isGoal,
 });
 
 const projectFromRow = (r) => ({
   id: r.id,
   name: r.name,
   tasks: r.tasks || [],
+  dueDate: r.due_date || null,
+  remindDays: r.remind_days ?? null,
+  isGoal: !!r.is_goal,
 });
 
 export async function fetchProjects(userId) {

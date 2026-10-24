@@ -1967,12 +1967,55 @@ body {
   [aria-expanded="true"] > .menu-caret {
     transform: rotate(180deg);
   }
+  /* phone nav page (☰): the theme's opaque panel over a blur of the page,
+     fading in; links drift in with the same stagger as .menu-panel. hidden
+     state delays visibility so the fade-out plays before it stops taking taps */
+  .nav-sheet {
+    background-color: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.18s ease,
+      visibility 0s linear 0.18s;
+  }
+
+  .nav-sheet[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s;
+  }
+
+  .nav-sheet a {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+
+  .nav-sheet[data-open="true"] a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease calc(0.04s + var(--i, 0) * 0.03s),
+      transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.04s + var(--i, 0) * 0.03s),
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .menu-panel,
     .menu-panel[data-open="true"],
     .menu-panel > *,
-    .menu-panel[data-open="true"] > * {
+    .menu-panel[data-open="true"] > *,
+    .nav-sheet,
+    .nav-sheet[data-open="true"],
+    .nav-sheet a,
+    .nav-sheet[data-open="true"] a {
       transform: none;
       transition-duration: 0.01ms;
       transition-delay: 0s;

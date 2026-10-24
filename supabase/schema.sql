@@ -50,6 +50,12 @@ create policy "projects: own rows" on public.projects
 
 grant select, insert, update, delete on public.projects to authenticated;
 
+-- long-term goals with a deadline are projects with a due date. remind_days:
+-- how many days before due_date reminder emails start (null = none)
+alter table public.projects add column if not exists due_date date;
+alter table public.projects add column if not exists remind_days int;
+alter table public.projects add column if not exists is_goal boolean not null default false;
+
 -- ---- settings -------------------------------------------------------------
 -- one row per user: a snapshot of the app's browser-saved settings (Hub
 -- layout, favorites, progress, theme…), so they follow the account
@@ -68,3 +74,17 @@ create policy "user_settings: own row" on public.user_settings
   with check (auth.uid() = user_id);
 
 grant select, insert, update, delete on public.user_settings to authenticated;
+
+-- ---- goal reminder emails ---------------------------------------------------
+-- one row per (project, day) an email went out, so the daily job never sends
+-- the same reminder twice. written only by the goal-reminders edge function
+-- (service role); users can't read or write it
+
+create table if not exists public.goal_reminder_log (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  project_id bigint not null,
+  sent_on date not null,
+  primary key (user_id, project_id, sent_on)
+);
+
+alter table public.goal_reminder_log enable row level security;

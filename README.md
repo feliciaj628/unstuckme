@@ -1,3 +1,22 @@
+# unstuckme
+
+## Goal reminder emails
+
+Long-term goals with a due date are projects with `due_date` / `remind_days`.
+A daily Supabase Edge Function (`supabase/functions/goal-reminders`) emails each
+user through Resend on the day their reminder window opens, then 7, 3 and 1
+days before the due date. One email per user per day; `goal_reminder_log`
+prevents repeats.
+
+Set it up (database columns, Resend key, deploy, daily schedule) with:
+
+```sh
+bash scripts/setup-goal-reminders.sh
+```
+
+Run its first stage (the SQL migration) before deploying app code that saves
+project due dates, or project saving fails.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

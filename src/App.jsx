@@ -154,6 +154,7 @@ function AppInner() {
               tasks={tasks}
               setTasks={setTasks}
               projects={projects}
+              setProjects={setProjects}
               progress={progress}
               setProgress={setProgress}
             />

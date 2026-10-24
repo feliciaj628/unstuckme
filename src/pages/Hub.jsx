@@ -17,14 +17,14 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import TodayGoalsList, { ListViewActions } from "../components/tasks/TodayGoalsList";
-import TodayCompletions from "../components/tasks/TodayCompletions";
-import WeekGrid from "../components/play/WeekGrid";
 import TodayStrip from "../components/hub/TodayStrip";
 import CurrentFocus from "../components/tasks/CurrentFocus";
 import PinnedStrategies from "../components/tasks/PinnedStrategies";
 import PinnedLinks from "../components/tasks/PinnedLinks";
 import FavoriteQuotes from "../components/tasks/FavoriteQuotes";
 import LongGoals from "../components/hub/LongGoals";
+import GoalNudge from "../components/hub/GoalNudge";
+import { useLocalList } from "../utils/localList";
 import SortableWidget from "../components/ui/SortableWidget";
 import PageTitle from "../components/ui/PageTitle";
 import { addCompletion, removeCompletion } from "../utils/progress";
@@ -38,14 +38,14 @@ import { currentCalm } from "../lib/themes";
 // constant reminder, and are the one widget that can be dragged across to
 // the other column; the rest reorder within their own
 const MAIN = ["goals", "focus", "tasks"];
-const SIDE = ["weekGlance", "completions", "strategies", "links", "quotes"];
+const SIDE = ["strategies", "links", "quotes"];
 const ALL_KEYS = [...MAIN, ...SIDE];
-// Customize panel checkboxes, grouped by purpose. "strip" is the stats bar,
-// which isn't a card. every key in ALL_KEYS must appear exactly once
+// Customize panel checkboxes, grouped by purpose. "strip" (stats bar) and
+// "nudge" (daily goal line) aren't cards. every key in ALL_KEYS must appear
+// exactly once
 const SECTION_GROUPS = [
-  { label: "Top of page", keys: ["strip"] },
+  { label: "Top of page", keys: ["strip", "nudge"] },
   { label: "Your goals", keys: ["goals", "focus", "tasks"] },
-  { label: "Progress", keys: ["weekGlance", "completions"] },
   { label: "Saved for you", keys: ["strategies", "links", "quotes"] },
 ];
 const MOVABLE = ["goals"];
@@ -109,8 +109,6 @@ const LABELS = {
   goals: "Long-term goals",
   focus: "Current focus",
   tasks: "Today's goals",
-  weekGlance: "Week at a glance",
-  completions: "Today's completions",
   strategies: "Favorite strategies",
   links: "Pinned links",
   quotes: "Favorite quotes",
@@ -127,6 +125,12 @@ function loadStrip(profile) {
   const saved = localStorage.getItem(profileKey(STRIP_KEY, profile));
   if (saved === "true" || saved === "false") return saved === "true";
   return profile === "calm" ? currentCalm().options.hideStats === false : true;
+}
+
+// daily line naming one ongoing long-term goal; on by default in both layouts
+const NUDGE_KEY = "hubGoalNudge";
+function loadNudge(profile) {
+  return localStorage.getItem(profileKey(NUDGE_KEY, profile)) !== "false";
 }
 
 // Calm Mode has its own saved Hub layout (see utils/profileState). until the
@@ -160,7 +164,10 @@ function loadWidgets(profile) {
       profile === "calm" ? CALM_DEFAULT_WIDGETS.includes(k) : true,
     ]),
   );
-  return { ...defaults, ...(readJson(profileKey(STORAGE_KEY, profile)) || {}) };
+  // saves can name widgets that have since been removed; drop those
+  const saved = readJson(profileKey(STORAGE_KEY, profile)) || {};
+  for (const k of ALL_KEYS) if (typeof saved[k] === "boolean") defaults[k] = saved[k];
+  return defaults;
 }
 
 // saved as { main: [...], side: [...] } so a movable widget remembers its
@@ -228,7 +235,7 @@ function loadLayout(profile) {
   return profile === "calm" ? "single" : "two";
 }
 
-function Hub({ tasks, setTasks, projects, progress, setProgress }) {
+function Hub({ tasks, setTasks, projects, setProjects, progress, setProgress }) {
   const calm = useCalm();
   // which saved layout is live; Customize edits this one
   const profile = calm.on ? "calm" : "regular";
@@ -239,6 +246,8 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
   const [collapsed, setCollapsed] = useProfileState(profile, COLLAPSED_KEY, loadCollapsed);
   const [editMode, setEditMode] = useState(false);
   const [stripVisible, setStripVisible] = useProfileState(profile, STRIP_KEY, loadStrip, String);
+  const [nudgeVisible, setNudgeVisible] = useProfileState(profile, NUDGE_KEY, loadNudge, String);
+  const ongoingGoals = useLocalList("longGoals");
   const toggleCollapsed = (key) =>
     setCollapsed((c) => ({ ...c, [key]: !c[key] }));
   const [focusId, setFocusId] = useState(loadFocus);
@@ -415,7 +424,16 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
   });
 
   const bodies = {
-    goals: <LongGoals editMode={editMode} />,
+    goals: (
+      <LongGoals
+        editMode={editMode}
+        ongoing={ongoingGoals}
+        projects={projects}
+        setProjects={setProjects}
+        tasks={tasks}
+        setTasks={setTasks}
+      />
+    ),
     focus: (
       <CurrentFocus
         tasks={tasks}
@@ -445,8 +463,6 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
         {...completionPropsFor("list")}
       />
     ),
-    weekGlance: <WeekGrid progress={progress} />,
-    completions: <TodayCompletions progress={progress} variant="plain" />,
     strategies: <PinnedStrategies editMode={editMode} />,
     links: <PinnedLinks editMode={editMode} />,
     quotes: <FavoriteQuotes editMode={editMode} />,
@@ -518,6 +534,14 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
         </button>
       </div>
 
+      {nudgeVisible && ongoingGoals.items.length > 0 && (
+        <div className={`mx-auto ${widthCls} px-4 mt-3`}>
+          <div className="px-5">
+            <GoalNudge goals={ongoingGoals.items} />
+          </div>
+        </div>
+      )}
+
       {/* edit mode: visibility + width live here while Customize is on;
           drag handles appear on the cards. grid-rows morph animates the
           open/close instead of a pop-in. the clip needs overflow-hidden, so
@@ -538,7 +562,7 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
           >
           {/* grouped by what the card is for, not by column: long-term goals
               can sit in either column, so a column grouping would go stale */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4">
             {SECTION_GROUPS.map((group) => (
               <fieldset key={group.label} className="min-w-0">
                 <legend className="text-xs font-semibold text-soft mb-1">
@@ -546,17 +570,21 @@ function Hub({ tasks, setTasks, projects, progress, setProgress }) {
                 </legend>
                 <div className="flex flex-col">
                   {group.keys.map((key) =>
-                    key === "strip" ? (
+                    key === "strip" || key === "nudge" ? (
                       <label
                         key={key}
                         className="flex items-center gap-2 text-sm cursor-pointer rounded px-1 py-1 hover:chip"
                       >
                         <input
                           type="checkbox"
-                          checked={stripVisible}
-                          onChange={() => setStripVisible((v) => !v)}
+                          checked={key === "strip" ? stripVisible : nudgeVisible}
+                          onChange={() =>
+                            key === "strip"
+                              ? setStripVisible((v) => !v)
+                              : setNudgeVisible((v) => !v)
+                          }
                         />
-                        Daily stats bar
+                        {key === "strip" ? "Daily stats bar" : "Daily goal reminder"}
                       </label>
                     ) : (
                       <label

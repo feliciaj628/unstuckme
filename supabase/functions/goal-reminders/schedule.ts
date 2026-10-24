@@ -1,0 +1,87 @@
+// pure scheduling + email text for goal reminders; no Deno APIs, so it can be
+// tested with any TS runtime. rules mirror src/utils/goalDates.js
+
+export type GoalProject = {
+  id: number;
+  user_id: string;
+  name: string;
+  tasks: { text: string; done?: boolean }[] | null;
+  due_date: string | null; // YYYY-MM-DD
+  remind_days: number | null;
+};
+
+const toUtc = (key: string) => {
+  const [y, m, d] = key.split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+};
+
+export function daysBetween(fromKey: string, toKey: string): number {
+  return Math.round((toUtc(toKey) - toUtc(fromKey)) / 86400000);
+}
+
+// a calm cadence inside the reminder window: the day it opens, then one week,
+// three days and one day out. e.g. "2 weeks before" = 4 emails in total
+const CHECKPOINTS = [7, 3, 1];
+
+export function reminderDue(p: GoalProject, todayKey: string): boolean {
+  if (!p.due_date || p.remind_days == null) return false;
+  const left = daysBetween(todayKey, p.due_date);
+  if (left < 0 || left > p.remind_days) return false;
+  return left === p.remind_days || CHECKPOINTS.includes(left);
+}
+
+export function nextStepText(p: GoalProject): string | null {
+  return (p.tasks || []).find((t) => !t.done)?.text ?? null;
+}
+
+const leftLabel = (left: number) =>
+  left === 1 ? "due tomorrow" : left === 0 ? "due today" : `${left} days left`;
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  );
+
+// one email per person, covering every goal that's due a reminder today
+export function buildEmail(
+  goals: { name: string; left: number; next: string | null }[],
+  appUrl: string,
+) {
+  const hubUrl = `${appUrl.replace(/\/$/, "")}/hub`;
+  const subject =
+    goals.length === 1
+      ? `${goals[0].name}: ${leftLabel(goals[0].left)}`
+      : `${goals.length} goals coming up`;
+
+  const lines = goals.map(
+    (g) =>
+      `• ${g.name} (${leftLabel(g.left)})` +
+      (g.next ? `\n  Next small step: ${g.next}` : "\n  Next small step: break it into steps"),
+  );
+  const text = [
+    "A gentle nudge from unstuckme.",
+    "",
+    ...lines,
+    "",
+    "One small step today is plenty.",
+    hubUrl,
+  ].join("\n");
+
+  const items = goals
+    .map(
+      (g) =>
+        `<li style="margin:0 0 12px"><strong>${escapeHtml(g.name)}</strong> ` +
+        `<span style="color:#667">(${leftLabel(g.left)})</span><br>` +
+        `<span style="color:#445">Next small step: ${
+          g.next ? escapeHtml(g.next) : "break it into steps"
+        }</span></li>`,
+    )
+    .join("");
+  const html =
+    `<div style="font-family:system-ui,sans-serif;font-size:15px;color:#223;line-height:1.5">` +
+    `<p>A gentle nudge from unstuckme.</p><ul style="padding-left:18px">${items}</ul>` +
+    `<p>One small step today is plenty.</p>` +
+    `<p><a href="${hubUrl}" style="color:#4e8cb8">Open my hub</a></p></div>`;
+
+  return { subject, text, html };
+}
