@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
-import confetti from "canvas-confetti";
 import Popover from "../ui/Popover";
 import { useCategories } from "../../providers/categories";
-import { useCalm, calmFlag } from "../../providers/calm";
+import { useCalm, prefersReducedMotion } from "../../providers/calm";
+import { usePrefs } from "../../providers/prefs";
+import { celebrate } from "../../utils/celebrate";
+import { newId } from "../../utils/ids";
 
 // base pastels get tinted toward the theme accent so the wheel
 // harmonizes with whichever palette is active
@@ -24,7 +26,6 @@ const SEGMENT_COLORS = BASE_SEGMENTS.map(
 
 // kept outside render scope: event handlers use randomness freely
 const rand = () => Math.random();
-const newId = () => Date.now() + rand();
 
 const SPIN_SECONDS = 4;
 const MIN_TURNS = 5;
@@ -47,6 +48,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
   const [spinning, setSpinning] = useState(false);
   const [winner, setWinner] = useState(null);
   const calm = useCalm();
+  const prefs = usePrefs();
   const { emojiFor } = useCategories();
   const spinTimer = useRef(null);
 
@@ -102,19 +104,14 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
     }
 
     const pickedText = picked.entry.text;
-    const celebrate = () => {
-      if (!calmFlag(calm, "reduceMotion")) {
-        confetti({
-          particleCount: 90,
-          spread: 100,
-          startVelocity: 35,
-          origin: { y: 0.45 },
-        });
-      }
-    };
+    const cheer = () =>
+      celebrate(
+        { calm, prefs },
+        { particleCount: 90, spread: 100, startVelocity: 35, origin: { y: 0.45 } },
+      );
 
-    // calm: skip the spin entirely, show the result right away
-    if (calmFlag(calm, "reduceMotion")) {
+    // reduce motion: skip the spin entirely, show the result right away
+    if (prefersReducedMotion(calm)) {
       setWinner(pickedText);
       return;
     }
@@ -134,7 +131,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
     spinTimer.current = setTimeout(() => {
       setSpinning(false);
       setWinner(pickedText);
-      celebrate();
+      cheer();
     }, SPIN_SECONDS * 1000);
   };
   const activeTasks = tasks.filter((t) => !t.done);
@@ -204,7 +201,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
       {/* Wheel */}
       <div className="relative mx-auto w-72 h-72 mb-4">
         {/* pointer */}
-        <div className="absolute left-1/2 -translate-x-1/2 -top-1 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[16px] border-l-transparent border-r-transparent border-t-gray-700" />
+        <div className="absolute left-1/2 -translate-x-1/2 -top-1 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[16px] border-l-transparent border-r-transparent border-t-(--text-main)" />
         <svg viewBox="0 0 200 200" className="w-full h-full">
           <g
             style={{
@@ -220,8 +217,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
                 cx="100"
                 cy="100"
                 r="98"
-                className="fill-white/60"
-                stroke="#93c5fd"
+                style={{ fill: "var(--pill-bg)", stroke: "var(--btn-bottom)" }}
                 strokeDasharray="4 4"
               />
             )}
@@ -257,7 +253,7 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
                   <path
                     d={segmentPath(100, 100, 98, seg.start, seg.end)}
                     fill={seg.color}
-                    stroke="white"
+                    style={{ stroke: "var(--card-tint)" }}
                     strokeWidth="1"
                   />
                   <text
@@ -275,7 +271,12 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
               );
             })}
           </g>
-          <circle cx="100" cy="100" r="10" fill="white" stroke="#93c5fd" />
+          <circle
+            cx="100"
+            cy="100"
+            r="10"
+            style={{ fill: "var(--card-tint)", stroke: "var(--btn-bottom)" }}
+          />
         </svg>
         {/* result popup over the wheel */}
         {winner && (
@@ -386,6 +387,8 @@ export default function TaskWheel({ tasks = [], projects = [] }) {
               <button
                 type="button"
                 onClick={() => removeEntry(entry.id)}
+                aria-label={`Remove ${entry.text}`}
+                title="Remove"
                 className="cursor-pointer text-soft hover:text-(--text-main)"
               >
                 ✕

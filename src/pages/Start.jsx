@@ -15,6 +15,7 @@ import {
 import { START_NEEDS, startNeedLink } from "../utils/StartNeeds";
 import { useFavoriteStrategies } from "../utils/favoriteStrategies";
 import PageTitle from "../components/ui/PageTitle";
+import { newId } from "../utils/ids";
 
 function StrategyView({ strategy, ...props }) {
   if (strategy === "timer") return <TwoMinuteStart {...props} />;
@@ -234,7 +235,7 @@ function Start({ tasks, setTasks }) {
     );
 
   const createTask = (text) => {
-    const id = Date.now();
+    const id = newId();
     setTasks((prev) => [
       ...prev,
       { id, text, done: false, description: "", subtasks: [] },
@@ -244,7 +245,7 @@ function Start({ tasks, setTasks }) {
 
   return (
     <div className="py-8 px-4">
-      <PageTitle subtitle="" className="mb-8">
+      <PageTitle subtitle="Tell us why you're stuck and get one small way in." className="mb-8">
         Get Started
       </PageTitle>
 

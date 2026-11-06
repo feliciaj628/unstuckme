@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { localDateKey } from "../../utils/dates";
-import { toTodayGoal } from "../../utils/projectToToday";
+import { newId } from "../../utils/ids";
 import {
   DEFAULT_REMIND_DAYS,
   REMIND_OPTIONS,
@@ -13,7 +13,7 @@ import {
 } from "../../utils/goalDates";
 
 // two kinds of long-running goal, always on the hub as a quiet reminder:
-// - ongoing ("drink more water"): just the goal, why it matters, and when it
+// - ongoing ("drink more water"): just the goal and when it
 //   started. no deadlines, progress bars or day counts. a localStorage list
 //   ("longGoals") owned by the Hub, which also feeds its daily nudge line
 // - with a due date ("grad school applications"): a project flagged isGoal,
@@ -21,21 +21,11 @@ import {
 //   step, and the reminder window decides when the countdown appears
 // body only - SortableWidget draws the card + header around this
 
-function formatStart(dateKey) {
-  const d = new Date(`${dateKey}T12:00:00`);
-  const sameYear = d.getFullYear() === new Date().getFullYear();
-  return d.toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    ...(sameYear ? {} : { year: "numeric" }),
-  });
-}
-
 function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
   const [kind, setKind] = useState("ongoing");
   const [text, setText] = useState(goal.text || "");
-  const [why, setWhy] = useState(goal.why || "");
-  const [startedOn, setStartedOn] = useState(goal.startedOn || localDateKey());
+  // kept on the goal (not shown); new goals stamp today
+  const [startedOn] = useState(goal.startedOn || localDateKey());
   const [dueDate, setDueDate] = useState("");
   const [remindDays, setRemindDays] = useState(DEFAULT_REMIND_DAYS);
 
@@ -45,7 +35,7 @@ function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
       if (!dueDate) return;
       onSubmit({ kind, name: text.trim(), dueDate, remindDays });
     } else {
-      onSubmit({ kind, text: text.trim(), why: why.trim(), startedOn });
+      onSubmit({ kind, text: text.trim(), startedOn });
     }
   };
   const keys = (e) => {
@@ -67,7 +57,9 @@ function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
               onClick={() => setKind(k.id)}
               aria-pressed={kind === k.id}
               className={`flex-1 text-xs px-2 py-1.5 rounded-lg cursor-pointer transition-colors ${
-                kind === k.id ? "pill font-semibold text-main" : "text-soft pill-hover"
+                kind === k.id
+                  ? "pill font-semibold text-main"
+                  : "text-soft pill-hover"
               }`}
             >
               {k.label}
@@ -106,7 +98,9 @@ function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
               className="field px-2 py-1 text-sm cursor-pointer"
               value={remindDays ?? ""}
               onChange={(e) =>
-                setRemindDays(e.target.value === "" ? null : Number(e.target.value))
+                setRemindDays(
+                  e.target.value === "" ? null : Number(e.target.value),
+                )
               }
             >
               {REMIND_OPTIONS.map((o) => (
@@ -120,27 +114,7 @@ function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
             It becomes a project, so you can break it into steps there.
           </p>
         </>
-      ) : (
-        <>
-          <input
-            className="field text-sm"
-            placeholder="Why it matters to you (optional)"
-            aria-label="Why it matters"
-            value={why}
-            onChange={(e) => setWhy(e.target.value)}
-            onKeyDown={keys}
-          />
-          <label className="text-xs text-soft flex items-center gap-2">
-            Started
-            <input
-              type="date"
-              className="field px-2 py-1 text-sm cursor-pointer"
-              value={startedOn}
-              onChange={(e) => e.target.value && setStartedOn(e.target.value)}
-            />
-          </label>
-        </>
-      )}
+      ) : null}
       <div className="flex gap-2 self-end">
         <button
           type="button"
@@ -164,43 +138,36 @@ function GoalForm({ goal = {}, submitLabel, onSubmit, onCancel, allowKind }) {
 
 // a project goal: due date, calm countdown once its reminder window opens,
 // and only the next step (with a one-tap send to today)
-function DatedGoal({ project, tasks, setTasks, onUnlink }) {
+function DatedGoal({ project, addToToday, inTodayOf, onUnlink }) {
   const step = nextStep(project);
   const left = daysUntil(project.dueDate);
   const reminding = isReminding(project);
-  const inToday =
-    step && tasks.some((t) => !t.done && t.text === step.text);
+  const inToday = step && inTodayOf?.(step);
   const allDone = !step && project.tasks.length > 0;
 
   return (
-    <div className="group pill rounded-md px-4 py-3 flex items-start gap-3">
-      <span className="text-lg leading-none mt-0.5" aria-hidden="true">
-        🎯
-      </span>
+    <div className="group pill rounded-md px-3 py-2 flex items-start gap-2">
       <span className="flex-1 min-w-0">
-        <span className="block font-semibold text-main">{project.name}</span>
+        <span className="block text-sm text-main">{project.name}</span>
         <span className="block text-xs text-faint mt-0.5">
           Due {formatDue(project.dueDate)}
           {(reminding || left < 0) && ` · ${daysLeftLabel(left)}`}
         </span>
         {allDone ? (
-          <span className="block text-sm text-soft mt-1">All steps done 🎉</span>
+          <span className="block text-sm text-soft mt-1">
+            All steps done 🎉
+          </span>
         ) : step ? (
           <span className="flex items-center gap-2 mt-1.5 text-sm">
             <span className="text-soft shrink-0">Next:</span>
             <span className="text-main truncate">{step.text}</span>
-            {setTasks &&
+            {addToToday &&
               (inToday ? (
                 <span className="text-xs text-faint shrink-0">In today ✓</span>
               ) : (
                 <button
                   type="button"
-                  onClick={() =>
-                    setTasks([
-                      ...tasks,
-                      { id: Date.now(), done: false, ...toTodayGoal(step) },
-                    ])
-                  }
+                  onClick={() => addToToday(project, step)}
                   className="text-xs pill-hover rounded-full px-2 py-0.5 text-soft hover:text-main cursor-pointer shrink-0"
                 >
                   + Today
@@ -210,7 +177,10 @@ function DatedGoal({ project, tasks, setTasks, onUnlink }) {
         ) : (
           <span className="block text-sm text-soft mt-1">
             No steps yet.{" "}
-            <Link to={`/projects?id=${project.id}`} className="underline hover:text-main">
+            <Link
+              to={`/projects?id=${project.id}`}
+              className="underline hover:text-main"
+            >
               Break it down
             </Link>
           </span>
@@ -240,14 +210,16 @@ function DatedGoal({ project, tasks, setTasks, onUnlink }) {
 }
 
 // the add box only shows while Customize is on, like quotes and links.
-// ongoing: the useLocalList("longGoals") API, shared with the Hub's nudge
+// ongoing: the useLocalList("longGoals") API, shared with the Hub's nudge.
+// addToToday(project, step) adds a linked copy of a goal's next step;
+// inTodayOf(step) says whether it's already there
 export default function LongGoals({
   editMode = false,
   ongoing,
   projects = [],
   setProjects,
-  tasks = [],
-  setTasks,
+  addToToday,
+  inTodayOf,
 }) {
   const { items, add, remove, update } = ongoing;
   const [adding, setAdding] = useState(false);
@@ -266,7 +238,7 @@ export default function LongGoals({
     if (kind === "dated") {
       setProjects?.([
         ...projects,
-        { id: Date.now(), tasks: [], isGoal: true, ...goal },
+        { id: newId(), tasks: [], isGoal: true, ...goal },
       ]);
     } else {
       add(goal);
@@ -275,7 +247,9 @@ export default function LongGoals({
   };
 
   const unlink = (id) =>
-    setProjects?.(projects.map((p) => (p.id === id ? { ...p, isGoal: false } : p)));
+    setProjects?.(
+      projects.map((p) => (p.id === id ? { ...p, isGoal: false } : p)),
+    );
 
   return (
     <div className="flex flex-col gap-2">
@@ -283,8 +257,8 @@ export default function LongGoals({
         <DatedGoal
           key={p.id}
           project={p}
-          tasks={tasks}
-          setTasks={setTasks}
+          addToToday={addToToday}
+          inTodayOf={inTodayOf}
           onUnlink={() => unlink(p.id)}
         />
       ))}
@@ -294,8 +268,8 @@ export default function LongGoals({
             key={goal.id}
             goal={goal}
             submitLabel="Save"
-            onSubmit={({ text, why, startedOn }) => {
-              update(goal.id, { text, why, startedOn });
+            onSubmit={({ text, startedOn }) => {
+              update(goal.id, { text, startedOn });
               setEditingId(null);
             }}
             onCancel={() => setEditingId(null)}
@@ -303,19 +277,10 @@ export default function LongGoals({
         ) : (
           <div
             key={goal.id}
-            className="group pill rounded-md px-4 py-3 flex items-start gap-3"
+            className="group pill rounded-md px-3 py-2 flex items-start gap-2"
           >
-            <span className="text-lg leading-none mt-0.5" aria-hidden="true">
-              🌱
-            </span>
-            <span className="flex-1 min-w-0">
-              <span className="block font-semibold text-main">{goal.text}</span>
-              {goal.why && (
-                <span className="block text-sm text-soft mt-0.5">{goal.why}</span>
-              )}
-              <span className="block text-xs text-faint mt-1">
-                Since {formatStart(goal.startedOn)}
-              </span>
+            <span className="flex-1 min-w-0 text-sm leading-snug text-main">
+              {goal.text}
             </span>
             <span className="flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
               <button

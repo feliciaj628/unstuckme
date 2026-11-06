@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DIFFICULTIES, PRIORITIES } from "../../utils/TaskConstants";
 import { useCategories } from "../../providers/categories";
 import { useCalm } from "../../providers/calm";
+import { toWorkMinutes } from "../../utils/taskTimer";
 
 const labelCls = "text-xs text-soft";
 const fieldCls = "mt-0.5 field px-2 py-1 text-sm w-full";
@@ -17,6 +18,7 @@ export default function TaskForm({
   const [category, setCategory] = useState(task.category || "");
   const [difficulty, setDifficulty] = useState(task.difficulty || "");
   const [timeEstimate, setTimeEstimate] = useState(task.timeEstimate || "");
+  const [workMinutes, setWorkMinutes] = useState(task.workMinutes || "");
   const [description, setDescription] = useState(task.description || "");
   const [priority, setPriority] = useState(task.priority || "");
   const [showDetails, setShowDetails] = useState(false);
@@ -33,6 +35,7 @@ export default function TaskForm({
       difficulty,
       priority,
       timeEstimate,
+      workMinutes: toWorkMinutes(workMinutes),
       description,
     });
   };
@@ -42,6 +45,7 @@ export default function TaskForm({
       <label className={labelCls}>
         Name
         <input
+          maxLength={2000}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submit()}
@@ -110,19 +114,36 @@ export default function TaskForm({
             </label>
           </div>
 
-          <label className={labelCls}>
-            Time estimate
-            <input
-              type="text"
-              value={timeEstimate}
-              onChange={(e) => setTimeEstimate(e.target.value)}
-              placeholder="e.g. 30 min"
-              className={fieldCls}
-            />
-          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <label className={labelCls}>
+              Estimate
+              <input
+                maxLength={100}
+                type="text"
+                value={timeEstimate}
+                onChange={(e) => setTimeEstimate(e.target.value)}
+                placeholder="how long to finish, e.g. 30 min"
+                className={fieldCls}
+              />
+            </label>
+            <label className={labelCls}>
+              Work for (minutes)
+              <input
+                type="number"
+                min="1"
+                max="720"
+                inputMode="numeric"
+                value={workMinutes}
+                onChange={(e) => setWorkMinutes(e.target.value)}
+                placeholder="adds a timer, e.g. 15"
+                className={fieldCls}
+              />
+            </label>
+          </div>
           <label className={labelCls}>
             Description
             <textarea
+              maxLength={20000}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Optional details..."

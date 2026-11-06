@@ -42,10 +42,12 @@ const escapeHtml = (s: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
   );
 
-// one email per person, covering every goal that's due a reminder today
+// one email per person, covering every goal that's due a reminder today.
+// unsubscribeUrl: signed link that turns these emails off
 export function buildEmail(
   goals: { name: string; left: number; next: string | null }[],
   appUrl: string,
+  unsubscribeUrl: string,
 ) {
   const hubUrl = `${appUrl.replace(/\/$/, "")}/hub`;
   const subject =
@@ -65,6 +67,8 @@ export function buildEmail(
     "",
     "One small step today is plenty.",
     hubUrl,
+    "",
+    `Turn off these reminder emails: ${unsubscribeUrl}`,
   ].join("\n");
 
   const items = goals
@@ -81,7 +85,9 @@ export function buildEmail(
     `<div style="font-family:system-ui,sans-serif;font-size:15px;color:#223;line-height:1.5">` +
     `<p>A gentle nudge from unstuckme.</p><ul style="padding-left:18px">${items}</ul>` +
     `<p>One small step today is plenty.</p>` +
-    `<p><a href="${hubUrl}" style="color:#4e8cb8">Open my hub</a></p></div>`;
+    `<p><a href="${hubUrl}" style="color:#4e8cb8">Open my hub</a></p>` +
+    `<p style="font-size:12px;color:#667">Don't want these? ` +
+    `<a href="${escapeHtml(unsubscribeUrl)}" style="color:#667">Turn off reminder emails</a></p></div>`;
 
   return { subject, text, html };
 }

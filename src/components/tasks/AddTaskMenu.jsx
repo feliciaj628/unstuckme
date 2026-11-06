@@ -5,9 +5,11 @@ export default function AddTaskMenu({
   onAdd,
   label = "+ New Task",
   icon = false,
+  align,
 }) {
   return (
     <Popover
+      align={align}
       button={({ toggle }) =>
         icon ? (
           <button

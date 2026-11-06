@@ -6,6 +6,7 @@ import CategorySection from "./CategorySection";
 import Chevron from "../ui/Chevron";
 import { localDateKey } from "../../utils/dates";
 import { removeCompletion } from "../../utils/progress";
+import { roundsOf } from "../../utils/taskLog";
 import Popover from "../ui/Popover";
 import { useCategories } from "../../providers/categories";
 import { useToday } from "../../utils/useToday";
@@ -71,9 +72,7 @@ export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
                   localStorage.setItem("listLayout", v.id);
                 }}
                 className={`flex-1 px-3 py-0.5 rounded-full text-xs cursor-pointer transition-colors ${
-                  layout === v.id
-                    ? "button"
-                    : "text-soft hover:text-main"
+                  layout === v.id ? "button" : "text-soft hover:text-main"
                 }`}
               >
                 {v.label}
@@ -104,6 +103,9 @@ export default function TodayGoalsList({
   addInputRef,
   onUncomplete,
   projects,
+  // 📁 picker: add a linked copy of a project item / is it in Today already
+  addFromProject,
+  inTodayOf,
   profile,
 }) {
   const { categories } = useCategories();
@@ -125,12 +127,20 @@ export default function TodayGoalsList({
     );
   };
 
+  // deleting a finished task takes back every round it logged
   const removeTask = (id) => {
     const task = tasks.find((t) => t.id === id);
-    if (task.done && task.completedAt) {
-      removeSticker(task.category, task.completedAt);
-    }
+    roundsOf(task).forEach((e) => removeSticker(task.category, e.at));
     setTasks(tasks.filter((t) => t.id !== id));
+  };
+
+  // a drag reorders one list (a group, or the shown slice); those goals swap
+  // among the array slots they already hold, so hidden, done and deferred
+  // goals keep their places. array order is the saved order
+  const reorderGoals = (reordered) => {
+    const ids = new Set(reordered.map((t) => t.id));
+    let i = 0;
+    setTasks(tasks.map((t) => (ids.has(t.id) ? reordered[i++] : t)));
   };
 
   const toggleCategory = (key) => {
@@ -174,11 +184,14 @@ export default function TodayGoalsList({
         onPinChange={onPinChange}
         inputRef={addInputRef}
         projects={projects}
+        onAddFromProject={addFromProject}
+        inTodayOf={inTodayOf}
       />
       <TodayGoals
         tasks={todayTasks}
         layout={layout}
         groupBy={groupBy}
+        onReorder={reorderGoals}
         {...sharedProps}
       />
       <CompletedGoals tasks={tasks} {...sharedProps} />

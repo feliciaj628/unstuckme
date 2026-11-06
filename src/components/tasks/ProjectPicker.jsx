@@ -1,13 +1,13 @@
 import { useState } from "react";
 import Popover from "../ui/Popover";
-import { toTodayGoal } from "../../utils/projectToToday";
 
 // 📁 beside the goal input: browse projects and add an unfinished task or
-// subtask to today in one click. Stays open so several can be picked in a row.
-export default function ProjectPicker({ projects, onAdd }) {
+// subtask to today in one click. Stays open so several can be picked in a
+// row. onAdd(project, item, parent) adds a linked copy (utils/projectLinks);
+// inTodayOf(item) marks items already in Today with ✓ (they can't be added
+// twice)
+export default function ProjectPicker({ projects, onAdd, inTodayOf }) {
   const [query, setQuery] = useState("");
-  // keys added while this popover session is open - feedback only
-  const [added, setAdded] = useState(() => new Set());
 
   const q = query.trim().toLowerCase();
   const matches = (text) => !q || text.toLowerCase().includes(q);
@@ -19,20 +19,25 @@ export default function ProjectPicker({ projects, onAdd }) {
         .filter((t) => !t.done)
         .map((t) => ({
           task: t,
-          subtasks: (t.subtasks || []).filter((s) => !s.done && matches(s.text)),
+          subtasks: (t.subtasks || []).filter(
+            (s) => !s.done && matches(s.text),
+          ),
         }))
-        .filter(({ task, subtasks }) => matches(task.text) || subtasks.length > 0),
+        .filter(
+          ({ task, subtasks }) => matches(task.text) || subtasks.length > 0,
+        ),
     }))
     .filter((g) => g.tasks.length > 0 || (q && matches(g.project.name)));
 
-  const add = (key, item, parent) => {
-    onAdd(toTodayGoal(item, parent));
-    setAdded((prev) => new Set(prev).add(key));
+  const add = (project, item, parent) => {
+    if (!inTodayOf?.(item)) onAdd(project, item, parent);
   };
 
-  const itemCls = (key) =>
-    `flex-1 text-left truncate cursor-pointer rounded px-2 py-1 hover:pill ${
-      added.has(key) ? "text-soft" : ""
+  const itemCls = (item) =>
+    `flex-1 text-left truncate rounded px-2 py-1 ${
+      inTodayOf?.(item)
+        ? "text-soft cursor-default"
+        : "cursor-pointer hover:pill"
     }`;
 
   return (
@@ -40,11 +45,8 @@ export default function ProjectPicker({ projects, onAdd }) {
       align="right"
       panelClassName="w-72"
       button={({ toggle, open }) => {
-        // a fresh session each time it opens (same pattern as RowMenu)
-        if (!open && (added.size || query)) {
-          setAdded(new Set());
-          setQuery("");
-        }
+        // a fresh search each time it opens (same pattern as RowMenu)
+        if (!open && query) setQuery("");
         return (
           <button
             type="button"
@@ -90,37 +92,39 @@ export default function ProjectPicker({ projects, onAdd }) {
                           No open tasks.
                         </p>
                       )}
-                      {tasks.map(({ task, subtasks }) => {
-                        const taskKey = `${project.id}:${task.id}`;
-                        return (
-                          <div key={task.id} className="flex flex-col">
+                      {tasks.map(({ task, subtasks }) => (
+                        <div key={task.id} className="flex flex-col">
+                          <button
+                            type="button"
+                            className={itemCls(task)}
+                            title={
+                              inTodayOf?.(task)
+                                ? "Already in Today"
+                                : "Add to today"
+                            }
+                            onClick={() => add(project, task)}
+                          >
+                            {inTodayOf?.(task) ? "✓ " : "+ "}
+                            {task.text}
+                          </button>
+                          {subtasks.map((sub) => (
                             <button
+                              key={sub.id}
                               type="button"
-                              className={itemCls(taskKey)}
-                              title="Add to today"
-                              onClick={() => add(taskKey, task)}
+                              className={`${itemCls(sub)} pl-6 text-sm`}
+                              title={
+                                inTodayOf?.(sub)
+                                  ? "Already in Today"
+                                  : `Add to today (subtask of ${task.text})`
+                              }
+                              onClick={() => add(project, sub, task)}
                             >
-                              {added.has(taskKey) ? "✓ " : "+ "}
-                              {task.text}
+                              {inTodayOf?.(sub) ? "✓ " : "↳ "}
+                              {sub.text}
                             </button>
-                            {subtasks.map((sub) => {
-                              const subKey = `${taskKey}:${sub.id}`;
-                              return (
-                                <button
-                                  key={sub.id}
-                                  type="button"
-                                  className={`${itemCls(subKey)} pl-6 text-sm`}
-                                  title={`Add to today (subtask of ${task.text})`}
-                                  onClick={() => add(subKey, sub, task)}
-                                >
-                                  {added.has(subKey) ? "✓ " : "↳ "}
-                                  {sub.text}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        );
-                      })}
+                          ))}
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>

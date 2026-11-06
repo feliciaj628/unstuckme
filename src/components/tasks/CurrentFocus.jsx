@@ -5,6 +5,7 @@ import ConfirmComplete from "./ConfirmComplete";
 import { PRIORITY_EMOJIS } from "../../utils/TaskConstants";
 import { useCalm, calmFlag } from "../../providers/calm";
 import { usePrefs } from "../../providers/prefs";
+import TaskTimerControl from "./TaskTimerControl";
 
 // same 1-3 dot gauge the task list uses, so difficulty reads the same everywhere
 const DIFF_FILL = { Easy: 1, Medium: 2, Hard: 3 };
@@ -152,6 +153,11 @@ export default function CurrentFocus({
               </p>
             )}
           </div>
+          <TaskTimerControl
+            task={task}
+            onLogRound={(minutes) => confirmComplete(task.id, minutes)}
+            ringSize={30}
+          />
           {canReroll && (
             <button
               type="button"

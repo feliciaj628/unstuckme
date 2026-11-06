@@ -54,7 +54,7 @@ export default function Popover({
           <>
             <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
             <div
-              className={`fixed z-20 max-h-[75vh] overflow-y-auto panel border border-blue-100 rounded-xl shadow-xl p-3 ${panelClassName}`}
+              className={`fixed z-20 max-h-[75vh] overflow-y-auto panel border border-(--card-border) rounded-xl shadow-xl p-3 ${panelClassName}`}
               style={pos}
             >
               {typeof children === "function"

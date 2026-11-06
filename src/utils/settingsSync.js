@@ -1,5 +1,12 @@
 import { useEffect } from "react";
 import { fetchSettings, saveSettings } from "../lib/supabase";
+import { TIMER_KEY } from "./taskTimer";
+import {
+  GUEST_TASKS_KEY,
+  GUEST_PROJECTS_KEY,
+  GUEST_CLAIM_KEY,
+  GUEST_NOTE_KEY,
+} from "./guestData";
 
 // everything the app keeps in localStorage (Hub layout, favorites, progress,
 // theme, bingo…) is mirrored to the account as one snapshot, so it survives
@@ -7,8 +14,31 @@ import { fetchSettings, saveSettings } from "../lib/supabase";
 // Supabase's own auth keys ("sb-…") and the sync bookkeeping below stay
 // per-browser.
 const META_KEY = "settingsSyncMeta"; // { userId, saved }: last JSON synced here
-const isSynced = (key) => !key.startsWith("sb-") && key !== META_KEY;
+// a running task timer is per-browser too: syncing it would make other
+// devices reload every time it's started, paused or stopped. guest lists are
+// uploaded to tasks/projects on sign-in instead
+const LOCAL_ONLY = new Set([
+  META_KEY,
+  TIMER_KEY,
+  GUEST_TASKS_KEY,
+  GUEST_PROJECTS_KEY,
+  GUEST_CLAIM_KEY,
+  GUEST_NOTE_KEY,
+]);
+const isSynced = (key) => !key.startsWith("sb-") && !LOCAL_ONLY.has(key);
 const UPLOAD_EVERY_MS = 3000;
+
+// fired on window when another device's settings landed in localStorage
+// after the page loaded; components/ui/SyncStatus.jsx offers a refresh
+export const SETTINGS_PULLED_EVENT = "settings-pulled";
+
+// the dev server (npm run dev) keeps its own settings: it shares the
+// account with the live site, which runs older code that resets settings it
+// doesn't know yet (e.g. a new layout) and uploads them, overwriting the
+// ones here. tasks and projects still come from the account. set
+// VITE_SYNC_SETTINGS=1 in .env.local to sync settings in dev anyway
+const SYNC_ENABLED =
+  !import.meta.env.DEV || import.meta.env.VITE_SYNC_SETTINGS === "1";
 
 function snapshotLocal() {
   const out = {};
@@ -33,6 +63,16 @@ function readMeta() {
 
 function writeMeta(userId, saved) {
   localStorage.setItem(META_KEY, JSON.stringify({ userId, saved }));
+}
+
+// sign-out: drops every synced key and the sync bookkeeping, so the next
+// account on this browser starts clean (and a later sign-in back into this
+// one takes the account's copy instead of seeing everything as deleted)
+export function clearSyncedLocal() {
+  // dev's own settings aren't the account's copy: keep them on sign-out
+  if (!SYNC_ENABLED) return;
+  for (const key of Object.keys(snapshotLocal())) localStorage.removeItem(key);
+  localStorage.removeItem(META_KEY);
 }
 
 // makes this browser match `data` exactly: keys it doesn't have are dropped,
@@ -78,11 +118,12 @@ export function flushSettings() {
 // syncs on sign-in, every few seconds while this browser has unsaved changes,
 // when the tab is hidden, and when it comes back into view (the moment a
 // user switches over from another device). widgets read localStorage once
-// when they mount, so when the account brings changes this tab hadn't seen,
-// the page reloads to show them
+// when they mount, so when the sign-in sync brings changes the page reloads
+// right away (nothing is in progress yet); later ones fire
+// SETTINGS_PULLED_EVENT so the user can refresh when it suits them
 export function useSettingsSync(userId) {
   useEffect(() => {
-    if (!userId) {
+    if (!userId || !SYNC_ENABLED) {
       flush = null;
       return;
     }
@@ -97,16 +138,19 @@ export function useSettingsSync(userId) {
     const sync = () =>
       (inFlight ??= (async () => {
         const meta = readMeta();
-        const base =
-          meta.userId === userId && meta.saved ? JSON.parse(meta.saved) : null;
-        const local = snapshotLocal();
+        const ours = meta.userId === userId;
+        const base = ours && meta.saved ? JSON.parse(meta.saved) : null;
+        const current = snapshotLocal();
+        // another account's leftovers (e.g. its session expired here) must
+        // never move into this one: merge as if this browser were empty
+        const local = ours || !meta.userId ? current : {};
         const remote = (await fetchSettings(userId)) || {};
         const merged = mergeSnapshots(base, local, remote);
         const mergedJson = canonical(merged);
         if (mergedJson !== canonical(remote) && !(await saveSettings(userId, merged))) {
           throw new Error("settings save failed");
         }
-        const pulled = mergedJson !== canonical(local);
+        const pulled = mergedJson !== canonical(current);
         if (pulled) restoreLocal(merged);
         writeMeta(userId, mergedJson);
         return pulled;
@@ -114,9 +158,13 @@ export function useSettingsSync(userId) {
         inFlight = null;
       }));
 
-    const syncAndShow = () =>
+    const syncAndShow = (first) =>
       sync()
-        .then((pulled) => pulled && !cancelled && window.location.reload())
+        .then((pulled) => {
+          if (!pulled || cancelled) return;
+          if (first) window.location.reload();
+          else window.dispatchEvent(new Event(SETTINGS_PULLED_EVENT));
+        })
         // e.g. user_settings table not created yet, or offline: stay local
         .catch((e) => console.error("settings sync:", e));
     const hasLocalChanges = () => canonical(snapshotLocal()) !== readMeta().saved;
@@ -124,7 +172,7 @@ export function useSettingsSync(userId) {
     const onVisibility = () =>
       document.visibilityState === "visible" ? syncAndShow() : tick();
 
-    syncAndShow().then(() => {
+    syncAndShow(true).then(() => {
       if (cancelled) return;
       timer = setInterval(tick, UPLOAD_EVERY_MS);
       document.addEventListener("visibilitychange", onVisibility);

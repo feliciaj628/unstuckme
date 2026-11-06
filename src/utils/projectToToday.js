@@ -8,6 +8,7 @@ export function toTodayGoal(item, parent) {
     difficulty: item.difficulty || "",
     priority: item.priority || parent?.priority || "",
     timeEstimate: item.timeEstimate || "",
+    workMinutes: item.workMinutes || null,
     description: item.description || "",
     subtasks: (item.subtasks || []).map((s) => ({ ...s, done: false })),
   };

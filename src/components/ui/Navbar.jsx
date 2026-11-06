@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { useCalm } from "../../providers/calm";
 import { useAuth } from "../../providers/auth";
-import { supabase } from "../../lib/supabase";
-import { flushSettings } from "../../utils/settingsSync";
+import { signOut } from "../../lib/session";
 import Toggle from "../ui/Toggle";
 import Popover from "../ui/Popover";
 
@@ -46,7 +45,8 @@ const SM_QUERY = "(min-width: 640px)"; // Tailwind's sm breakpoint
 
 const Navbar = () => {
   const calm = useCalm();
-  const { user } = useAuth();
+  const { user, ready } = useAuth();
+  const location = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -169,7 +169,15 @@ const Navbar = () => {
               aria-label="Calm mode"
             />
           </label>
-          {user ? (
+          {!ready ? (
+            // session still loading: hold the space so "Log in" doesn't flash
+            <span
+              aria-hidden="true"
+              className="button px-4 py-1.5 text-sm invisible"
+            >
+              Log in
+            </span>
+          ) : user ? (
             <Popover
               align="right"
               panelClassName="w-52"
@@ -187,11 +195,11 @@ const Navbar = () => {
             >
               {({ close }) => (
                 <div className="flex flex-col">
-                  <p className="text-xs text-soft px-2 pb-1.5 truncate border-b border-blue-100 mb-1">
+                  <p className="text-xs text-soft px-2 pb-1.5 truncate border-b border-soft mb-1">
                     {user.email}
                   </p>
                   <Link
-                    to="/settings"
+                    to="/settings#account"
                     onClick={close}
                     className="text-left px-2 py-1.5 text-sm rounded hover:pill text-main"
                   >
@@ -200,11 +208,9 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={async () => {
-                      // upload pending settings while the session is still
-                      // valid; signOut after the flush resolves or gives up
-                      await flushSettings();
-                      supabase?.auth.signOut();
+                      // flushes pending saves, signs out, clears local data
                       close();
+                      await signOut();
                     }}
                     className="text-left px-2 py-1.5 text-sm rounded hover:pill cursor-pointer text-soft"
                   >
@@ -216,6 +222,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/login"
+              state={{ from: location }}
               className="button px-4 py-1.5 text-sm cursor-pointer"
             >
               Log in

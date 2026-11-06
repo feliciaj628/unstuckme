@@ -1,33 +1,65 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/ui/Navbar";
-import Projects from "./pages/Projects";
-import Home from "./pages/Home";
-import Progress from "./pages/Progress";
-import Bingo from "./pages/Bingo";
-import Wheel from "./pages/Wheel";
-import Hub from "./pages/Hub";
-import BrainDump from "./pages/BrainDump";
-import Settings from "./pages/Settings";
-import Play from "./pages/Play";
-import Challenges from "./pages/Challenges";
-import Start from "./pages/Start";
-import { applyTheme, applyFont, applyCalm, currentSettings, currentCalm } from "./lib/themes";
+import SyncStatus, { LoadGate, GuestNote } from "./components/ui/SyncStatus";
+import {
+  applyTheme,
+  applyFont,
+  applyTextSize,
+  applyCalm,
+  currentSettings,
+  currentCalm,
+} from "./lib/themes";
 import CategoriesProvider from "./providers/CategoriesProvider";
 import CalmProvider from "./providers/CalmProvider";
 import PrefsProvider from "./providers/PrefsProvider";
 import AuthProvider from "./providers/AuthProvider";
-import Login from "./pages/Login";
 import { useAuth } from "./providers/auth";
-import { supabase, fetchTasks, saveTasks, fetchProjects, saveProjects } from "./lib/supabase";
+import {
+  supabase,
+  tasksSync,
+  projectsSync,
+  flushSaves,
+  resetSaves,
+} from "./lib/supabase";
 import { getWeekKey, localDateKey } from "./utils/dates";
+import { newId } from "./utils/ids";
+import {
+  GUEST_TASKS_KEY,
+  GUEST_PROJECTS_KEY,
+  GUEST_CLAIM_KEY,
+  readGuestList,
+  writeGuestList,
+  clearGuestLists,
+} from "./utils/guestData";
+import { syncLinkedDone } from "./utils/projectLinks";
 import { useSettingsSync } from "./utils/settingsSync";
+import { useTaskTimer, stopTaskTimer } from "./utils/taskTimer";
+import { clock, useTitleTimer } from "./utils/useTitleTimer";
 import "./App.css";
 
-// apply saved theme+font+calm before first paint; keeps React render pure
+// pages load on first visit, so the first paint doesn't wait for every
+// page's code (dnd-kit, confetti…)
+const Home = lazy(() => import("./pages/Home"));
+const Hub = lazy(() => import("./pages/Hub"));
+const Projects = lazy(() => import("./pages/Projects"));
+const BrainDump = lazy(() => import("./pages/BrainDump"));
+const Start = lazy(() => import("./pages/Start"));
+const Bingo = lazy(() => import("./pages/Bingo"));
+const Wheel = lazy(() => import("./pages/Wheel"));
+const Play = lazy(() => import("./pages/Play"));
+const Challenges = lazy(() => import("./pages/Challenges"));
+const Progress = lazy(() => import("./pages/Progress"));
+const Login = lazy(() => import("./pages/Login"));
+const Settings = lazy(() => import("./pages/Settings"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// apply saved theme+font+text size+calm before first paint; keeps React
+// render pure
 const saved = currentSettings();
 applyTheme(saved.theme, saved.variant);
 applyFont(saved.font);
+applyTextSize(saved.textSize);
 applyCalm(currentCalm());
 
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -40,50 +72,185 @@ export default function App() {
   );
 }
 
+// a running task timer shows in the tab title on every page, and is
+// cleared once its task is deleted (checked only after this user's tasks
+// have loaded, so an empty list mid-load doesn't stop it). finished tasks
+// keep theirs: a task done today can run another session
+function TaskTimerTitle({ tasks, projects, ready }) {
+  const timer = useTaskTimer();
+  const taskId = timer?.taskId;
+  useEffect(() => {
+    if (!ready || taskId == null) return;
+    const all = [...tasks, ...projects.flatMap((p) => p.tasks || [])];
+    if (!all.some((t) => t.id === taskId)) stopTaskTimer();
+  }, [ready, taskId, tasks, projects]);
+  useTitleTimer(
+    !timer
+      ? null
+      : timer.status === "finished"
+        ? "Time's up!"
+        : timer.status === "paused"
+          ? `Paused ${clock(timer.left)}`
+          : `${clock(timer.left)} left`,
+  );
+  return null;
+}
+
+function readJson(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
+
+// ids already used in the account (or not whole numbers, which the bigint
+// id columns reject) get fresh ones
+function withFreeIds(items, taken) {
+  const used = new Set(taken.map((x) => x.id));
+  return items.map((x) => {
+    const id = Number.isInteger(x.id) && !used.has(x.id) ? x.id : newId();
+    used.add(id);
+    return id === x.id ? x : { ...x, id };
+  });
+}
+
+// fetches the user's tasks+projects; goals made as a guest in this browser
+// are appended to the account (and saved) first, then the guest copy is
+// cleared. returns null when the load was abandoned (user changed)
+async function loadAccount(userId, isCancelled) {
+  const [tasks, projects] = await Promise.all([
+    tasksSync.load(userId),
+    projectsSync.load(userId),
+  ]);
+  if (isCancelled()) return null;
+  let guestTasks = readGuestList(GUEST_TASKS_KEY);
+  let guestProjects = readGuestList(GUEST_PROJECTS_KEY);
+  if (!guestTasks.length && !guestProjects.length) return { tasks, projects };
+  // ids are made safe once per account and written back, so an upload cut
+  // short resumes with the same ids instead of adding copies
+  if (localStorage.getItem(GUEST_CLAIM_KEY) !== userId) {
+    guestTasks = withFreeIds(guestTasks, tasks);
+    guestProjects = withFreeIds(guestProjects, projects);
+    writeGuestList(GUEST_TASKS_KEY, guestTasks);
+    writeGuestList(GUEST_PROJECTS_KEY, guestProjects);
+    localStorage.setItem(GUEST_CLAIM_KEY, userId);
+  }
+  const join = (account, guest) => {
+    const ids = new Set(guest.map((x) => x.id));
+    return [...account.filter((x) => !ids.has(x.id)), ...guest];
+  };
+  const all = { tasks: join(tasks, guestTasks), projects: join(projects, guestProjects) };
+  tasksSync.save(userId, all.tasks);
+  projectsSync.save(userId, all.projects);
+  if (!(await flushSaves())) throw new Error("couldn't move guest goals into the account");
+  clearGuestLists();
+  return isCancelled() ? null : all;
+}
+
 function AppInner() {
-  const { user } = useAuth();
+  const { user, ready: authReady } = useAuth();
+  const userId = (supabase && user?.id) || null;
   // Hub layout, favorites, progress, theme… follow the account
-  useSettingsSync(supabase ? user?.id : null);
+  useSettingsSync(userId);
   const [tasks, setTasks] = useState([]);
   const [projects, setProjects] = useState([]);
-  // true only after this user's remote tasks have been fetched
-  const [hydratedUser, setHydratedUser] = useState(null);
-  const hydrated = user && hydratedUser === user.id;
+  // a project task sent to Today stays linked to its copy (utils/
+  // projectLinks): when either side is checked off or reopened, the other
+  // follows. done during render (React's "adjust state when inputs change"
+  // pattern): the last synced lists are kept in state, and a change to
+  // either list mirrors any flipped link before the next paint
+  const [linked, setLinked] = useState({ tasks, projects });
+  if (linked.tasks !== tasks || linked.projects !== projects) {
+    const next = syncLinkedDone(linked, { tasks, projects });
+    setLinked(next);
+    if (next.tasks !== tasks) setTasks(next.tasks);
+    if (next.projects !== projects) setProjects(next.projects);
+  }
+  // whose lists are in state ("guest" or a user id) and how loading went;
+  // anything else reads as loading. signed in, nothing saves until "ready",
+  // so a failed or unfinished load can never overwrite the account
+  const owner = userId ?? "guest";
+  const [loaded, setLoaded] = useState({ owner: null, status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const status = authReady && loaded.owner === owner ? loaded.status : "loading";
+  const retryLoad = () => {
+    setLoaded({ owner, status: "loading" });
+    setAttempt((n) => n + 1);
+  };
 
-  // load this user's tasks+projects on login; reset on logout.
-  // hydration flag flips only when BOTH fetches resolve
+  // depends on the user's id, not the user object: token refreshes hand out
+  // a new object and mustn't reload (and overwrite) the lists
   useEffect(() => {
-    if (!user || !supabase) {
-      queueMicrotask(() => {
-        setTasks([]);
-        setProjects([]);
-        setHydratedUser(null);
-      });
-      return;
-    }
+    if (!authReady) return;
     let cancelled = false;
-    Promise.all([fetchTasks(user.id), fetchProjects(user.id)])
-      .then(([taskRows, projectRows]) => {
-        if (!cancelled) {
-          setTasks(taskRows);
-          setProjects(projectRows);
-          setHydratedUser(user.id);
-        }
-      })
-      .catch((e) => console.error("hydration:", e));
+    resetSaves();
+    if (!userId) {
+      // logged out: lists live in this browser
+      queueMicrotask(() => {
+        if (cancelled) return;
+        setTasks(readGuestList(GUEST_TASKS_KEY));
+        setProjects(readGuestList(GUEST_PROJECTS_KEY));
+        setLoaded({ owner: "guest", status: "ready" });
+      });
+    } else {
+      loadAccount(userId, () => cancelled).then(
+        (lists) => {
+          if (!lists || cancelled) return;
+          setTasks(lists.tasks);
+          setProjects(lists.projects);
+          setLoaded({ owner: userId, status: "ready" });
+        },
+        (e) => {
+          console.error("load:", e);
+          if (!cancelled) setLoaded({ owner: userId, status: "error" });
+        },
+      );
+    }
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [authReady, userId, attempt]);
 
-  // sync writes - gated on hydration so the empty initial state never
-  // wipes remote data before the first fetch resolves
+  // saves: changed rows to the account (debounced), or the whole lists to
+  // this browser for a guest
   useEffect(() => {
-    if (hydrated) {
-      saveTasks(user.id, tasks);
-      saveProjects(user.id, projects);
+    if (status !== "ready") return;
+    if (userId) {
+      tasksSync.save(userId, tasks);
+      projectsSync.save(userId, projects);
+    } else {
+      writeGuestList(GUEST_TASKS_KEY, tasks);
+      writeGuestList(GUEST_PROJECTS_KEY, projects);
     }
-  }, [tasks, projects, hydrated, user]);
+  }, [status, userId, tasks, projects]);
+
+  // other tabs/devices: leaving the tab saves now; coming back saves anything
+  // pending, then merges in the server's lists (edits made here meanwhile
+  // win). each list applies on its own, so one failing can't strand the other
+  useEffect(() => {
+    if (!userId || status !== "ready") return;
+    let cancelled = false;
+    const pull = (sync, setList) =>
+      sync
+        .pull(userId)
+        .then((merge) => merge && !cancelled && setList(merge))
+        .catch((e) => console.error("refresh:", e));
+    const onVisibility = () => {
+      if (document.visibilityState !== "visible") {
+        flushSaves();
+        return;
+      }
+      pull(tasksSync, setTasks);
+      pull(projectsSync, setProjects);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [userId, status]);
+
   // retag tasks (top-level + inside projects) when a category is renamed
   const renameCategory = (oldName, newName) => {
     const retag = (t) =>
@@ -94,14 +261,12 @@ function AppInner() {
     );
   };
 
-
   const [progress, setProgress] = useState(() => {
-    const saved = localStorage.getItem("weekProgress");
     const weekKey = getWeekKey();
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed.weekKey === weekKey) return parsed;
-    }
+    // a corrupt value (settings sync copies it everywhere) must not crash
+    // the app before it renders
+    const saved = readJson("weekProgress");
+    if (saved?.weekKey === weekKey && saved.days) return saved;
     return {
       weekKey,
       days: Object.fromEntries(DAY_LABELS.map((d) => [d, {}])),
@@ -129,27 +294,47 @@ function AppInner() {
     }
   }, [progress]);
 
+  // pages that show or edit tasks/projects wait for the lists
+  const gate = (page) => (
+    <LoadGate status={status} onRetry={retryLoad}>
+      {page}
+    </LoadGate>
+  );
+
   return (
     <BrowserRouter>
       <CategoriesProvider onRename={renameCategory}>
       <CalmProvider>
       <PrefsProvider>
       <Navbar />
+      <GuestNote />
+      <TaskTimerTitle
+        tasks={tasks}
+        projects={projects}
+        ready={status === "ready"}
+      />
+      <Suspense
+        fallback={
+          <p role="status" className="py-16 text-center text-soft">
+            Loading…
+          </p>
+        }
+      >
       <Routes>
         <Route
           path="/"
-          element={
+          element={gate(
             <Home
               tasks={tasks}
               setTasks={setTasks}
               progress={progress}
               setProgress={setProgress}
-            />
-          }
+            />,
+          )}
         />
         <Route
           path="/hub"
-          element={
+          element={gate(
             <Hub
               tasks={tasks}
               setTasks={setTasks}
@@ -157,48 +342,57 @@ function AppInner() {
               setProjects={setProjects}
               progress={progress}
               setProgress={setProgress}
-            />
-          }
+            />,
+          )}
         />
         <Route
           path="/projects"
-          element={<Projects projects={projects} setProjects={setProjects} tasks={tasks} setTasks={setTasks} setProgress={setProgress} />}
+          element={gate(<Projects projects={projects} setProjects={setProjects} tasks={tasks} setTasks={setTasks} setProgress={setProgress} />)}
         />
         <Route
           path="/braindump"
-          element={
+          element={gate(
             <BrainDump
               tasks={tasks}
               setTasks={setTasks}
               projects={projects}
               setProjects={setProjects}
-            />
-          }
+            />,
+          )}
         />
         <Route
           path="/start"
-          element={<Start tasks={tasks} setTasks={setTasks} />}
+          element={gate(<Start tasks={tasks} setTasks={setTasks} />)}
         />
         <Route
           path="/bingo"
-          element={<Bingo tasks={tasks} setTasks={setTasks} projects={projects} />}
+          element={gate(<Bingo tasks={tasks} setTasks={setTasks} projects={projects} />)}
         />
         <Route
           path="/wheel"
-          element={<Wheel tasks={tasks} projects={projects} />}
+          element={gate(<Wheel tasks={tasks} projects={projects} />)}
         />
         <Route
           path="/play"
-          element={<Play tasks={tasks} projects={projects} />}
+          element={gate(<Play tasks={tasks} projects={projects} />)}
         />
         <Route
           path="/challenges"
-          element={<Challenges tasks={tasks} projects={projects} />}
+          element={gate(
+            <Challenges
+              tasks={tasks}
+              setTasks={setTasks}
+              setProgress={setProgress}
+            />,
+          )}
         />
         <Route path="/progress" element={<Progress progress={progress} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
+      <SyncStatus />
       </PrefsProvider>
       </CalmProvider>
       </CategoriesProvider>

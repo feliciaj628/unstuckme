@@ -2,15 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Popover from "../ui/Popover";
 import { START_NEEDS, startNeedLink } from "../../utils/StartNeeds";
-import { useFavoriteStrategies } from "../../utils/favoriteStrategies";
-import { useLocalList } from "../../utils/localList";
 
 // pinned go-to strategies; each tile links to its /start flow or page.
 // custom strategies (name + optional description/link) live in localStorage
-// next to the pinned ones. body only - SortableWidget draws the card + header
-export default function PinnedStrategies({ editMode = false }) {
-  const { favorites, pinned, toggleFavorite } = useFavoriteStrategies();
-  const customs = useLocalList("customStrategies");
+// next to the pinned ones. favorites (useFavoriteStrategies) and customs
+// (useLocalList("customStrategies")) are owned by the Hub so it can tell
+// when the widget is empty. body only - SortableWidget draws the card + header
+export default function PinnedStrategies({
+  editMode = false,
+  favoriteStrategies,
+  customs,
+}) {
+  const { favorites, pinned, toggleFavorite } = favoriteStrategies;
   const [cTitle, setCTitle] = useState("");
   const [cDesc, setCDesc] = useState("");
   const [cUrl, setCUrl] = useState("");
@@ -49,7 +52,7 @@ export default function PinnedStrategies({ editMode = false }) {
             onClick={() => toggleFavorite(n.id)}
             className="text-left px-2 py-1.5 rounded text-sm pill-hover cursor-pointer"
           >
-            <span className="font-semibold text-main">
+            <span className="text-main">
               {n.emoji} {n.title}
             </span>
           </button>
@@ -122,7 +125,7 @@ export default function PinnedStrategies({ editMode = false }) {
     "group pill pill-hover rounded-md px-3 py-2.5 flex items-center gap-2 transition-colors";
   const customTileBody = (s) => (
     <>
-      <span className="flex-1 min-w-0 text-sm font-semibold text-main truncate">
+      <span className="flex-1 min-w-0 text-sm text-main truncate">
         💡 {s.title}
       </span>
       <button
@@ -133,7 +136,8 @@ export default function PinnedStrategies({ editMode = false }) {
           customs.remove(s.id);
         }}
         title="Remove"
-        className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
+        aria-label={`Remove ${s.title}`}
+        className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
       >
         ×
       </button>
@@ -179,7 +183,7 @@ export default function PinnedStrategies({ editMode = false }) {
               title={n.desc}
               className={tileCls}
             >
-              <span className="flex-1 min-w-0 text-sm font-semibold text-main truncate">
+              <span className="flex-1 min-w-0 text-sm text-main truncate">
                 {n.emoji} {n.title}
               </span>
               <button
@@ -190,7 +194,8 @@ export default function PinnedStrategies({ editMode = false }) {
                   toggleFavorite(n.id);
                 }}
                 title="Unpin"
-                className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
+                aria-label={`Unpin ${n.title}`}
+                className="text-(--btn-bottom) opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity cursor-pointer"
               >
                 ★
               </button>

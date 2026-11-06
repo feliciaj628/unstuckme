@@ -33,12 +33,12 @@ export default function TodayGoals({
       <button
         onClick={() => toggleCategory("section-goals")}
         type="button"
-        className="flex items-center gap-2 font-bold text-md text-main mb-3 mt-4 cursor-pointer"
+        className="flex items-center gap-2 font-semibold text-xs text-soft uppercase tracking-wide mb-3 mt-4 cursor-pointer"
       >
         <Chevron open={!isCollapsed} />
         Goals
         {!hideNumbers && (
-          <span className="text-sm text-soft font-normal">
+          <span className="text-faint font-normal normal-case tracking-normal">
             ({activeTasks.length})
           </span>
         )}

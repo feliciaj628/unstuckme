@@ -216,7 +216,9 @@ say "exist, saving projects fails, so do this before deploying the new app code.
 open_url "$SQL_EDITOR"
 step "Open supabase/migrations/2026-10-23-goal-reminders.sql in your editor."
 step "Paste all of it into the SQL editor and click Run."
-step "Expect: \"Success. No rows returned\"."
+step "Then do the same with supabase/migrations/2026-11-04-hardening.sql"
+step "(adds the reminder opt-out table the unsubscribe link uses)."
+step "Expect: \"Success. No rows returned\" each time."
 pause "Press Enter once it ran successfully."
 
 stage "Resend: API key"
@@ -244,22 +246,33 @@ step "Linking asks for your database password"
 note "(Dashboard → Project Settings → Database → Reset password if you don't have it)."
 npx --yes supabase link --project-ref "$PROJECT_REF"
 
-stage "Deploy the reminder function"
+stage "Deploy the functions"
 if [[ -z "$(_existing CRON_SECRET || true)" ]]; then
   write_env CRON_SECRET "$(openssl rand -hex 24)"
 else
   CRON_SECRET="$(_existing CRON_SECRET)"
   note "keeping the CRON_SECRET from a previous run"
 fi
-say "Storing secrets in Supabase and deploying supabase/functions/goal-reminders."
-npx --yes supabase secrets set \
-  "RESEND_API_KEY=$RESEND_API_KEY" "CRON_SECRET=$CRON_SECRET" "APP_URL=${APP_URL%/}"
+# signs the "turn off reminder emails" links; changing it breaks old links
+if [[ -z "$(_existing UNSUBSCRIBE_SECRET || true)" ]]; then
+  write_env UNSUBSCRIBE_SECRET "$(openssl rand -hex 32)"
+else
+  note "keeping the UNSUBSCRIBE_SECRET from a previous run"
+fi
+say "Storing secrets in Supabase (read from $ENV_FILE, so they never show up"
+say "in the process list) and deploying supabase/functions/*."
+npx --yes supabase secrets set --env-file "$ENV_FILE"
+# cron and email links carry no supabase session; both check their own secret
 npx --yes supabase functions deploy goal-reminders --no-verify-jwt
+npx --yes supabase functions deploy reminders-unsubscribe --no-verify-jwt
+# called by signed-in users from Settings; keeps JWT verification on
+npx --yes supabase functions deploy delete-account
 
 stage "Schedule it daily"
 CRON_SQL="supabase/goal-reminders-cron.sql.local"
-sed "s|<CRON_SECRET>|$CRON_SECRET|" supabase/goal-reminders-cron.sql > "$CRON_SQL"
+sed "s|<CRON_SECRET>|$CRON_SECRET|g" supabase/goal-reminders-cron.sql > "$CRON_SQL"
 printf '  %s✓ wrote%s %s (contains your cron secret; gitignored)\n' "$GREEN" "$RESET" "$CRON_SQL"
+note "Running it stores the secret in Supabase Vault; the schedule reads it from there."
 if command -v clip.exe >/dev/null 2>&1; then
   clip.exe < "$CRON_SQL" && note "…and copied it to your clipboard."
 fi

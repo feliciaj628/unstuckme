@@ -3,13 +3,26 @@ import Popover from "../ui/Popover";
 import { useCategories } from "../../providers/categories";
 import { BINGO_LEVELS, BINGO_PRESETS } from "../../utils/BingoPresets";
 import { loadFocus, saveFocus } from "../../utils/focus";
+import { newId } from "../../utils/ids";
 
-const SIZE = 5;
-// board (cells + level) survives leaving the page; this device only
+const BOARD_SIZES = [3, 4, 5];
+const DEFAULT_SIZE = 5;
+// board (cells, size, and level) survive leaving the page; this device only
 const STORAGE_KEY = "bingoBoard";
+const CUSTOM_PRESETS_KEY = "bingoCustomPresets";
 
-const emptyBoard = () =>
-  Array.from({ length: SIZE * SIZE }, () => ({ text: "", done: false }));
+const emptyBoard = (size) =>
+  Array.from({ length: size * size }, () => ({ text: "", done: false }));
+
+// unbiased fisher-yates shuffle; returns a new array
+function shuffle(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 
 // module scope: localStorage reads aren't pure, keep out of render
 function loadSaved() {
@@ -18,11 +31,13 @@ function loadSaved() {
     const cells = saved?.cells;
     if (
       Array.isArray(cells) &&
-      cells.length === SIZE * SIZE &&
+      [9, 16, 25].includes(cells.length) &&
       cells.every((c) => typeof c?.text === "string")
     ) {
+      const size = Math.sqrt(cells.length);
       return {
         cells: cells.map((c) => ({ text: c.text, done: !!c.done })),
+        size,
         level: saved.level,
       };
     }
@@ -32,26 +47,67 @@ function loadSaved() {
   return null;
 }
 
-// kept outside render scope: only event handlers call it
-const newId = () => Date.now() + Math.random();
-
 export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
   const [saved] = useState(loadSaved);
-  const [cells, setCells] = useState(() => saved?.cells ?? emptyBoard());
+  const [size, setSize] = useState(() => saved?.size ?? DEFAULT_SIZE);
+  const [cells, setCells] = useState(() => saved?.cells ?? emptyBoard(DEFAULT_SIZE));
   const { emojiFor } = useCategories();
   const [focusId, setFocusId] = useState(loadFocus);
   const [level, setLevel] = useState(() =>
     BINGO_LEVELS.some((l) => l.id === saved?.level) ? saved.level : "medium",
   );
+  const [customPresets, setCustomPresets] = useState(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY));
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  });
+  const [taskDraft, setTaskDraft] = useState("");
+  const [customMode, setCustomMode] = useState(false);
+  const [taskEntryOpen, setTaskEntryOpen] = useState(false);
+
+  const saveCustomPreset = () => {
+    const items = cells.map((cell) => cell.text.trim());
+    if (items.length !== size * size || items.some((item) => !item)) {
+      window.alert(`Fill all ${size * size} squares before saving a preset.`);
+      return;
+    }
+    const name = window.prompt("Name this bingo preset")?.trim();
+    if (!name) return;
+    const preset = {
+      id: `custom-${newId()}`,
+      name,
+      desc: `${size}×${size} custom preset`,
+      items: Object.fromEntries(BINGO_LEVELS.map((item) => [item.id, items])),
+    };
+    setCustomPresets((previous) => {
+      const next = [...previous, preset];
+      try {
+        localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(next));
+      } catch {
+        /* private mode etc. */
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cells, level }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cells, level, size }));
     } catch {
       /* private mode etc. */
     }
-  }, [cells, level]);
-
+  }, [cells, level, size]);
+  const changeSize = (nextSize) => {
+    setCells((previous) =>
+      Array.from({ length: nextSize * nextSize }, (_, index) =>
+        previous[index] ?? { text: "", done: false },
+      ),
+    );
+    setSize(nextSize);
+  };
   const updateText = (index, text) => {
     setCells((prev) =>
       prev.map((cell, i) => (i === index ? { ...cell, text } : cell)),
@@ -76,40 +132,50 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
       );
     });
   };
+  const enteredTasks = [
+    ...new Map(
+      taskDraft
+        .split(/\n/)
+        .map((text) => text.trim())
+        .filter(Boolean)
+        .map((text) => [text.toLocaleLowerCase(), text]),
+    ).values(),
+  ];
+  const shuffleEnteredTasks = () => {
+    const shuffled = shuffle(enteredTasks);
+    setCells(
+      Array.from({ length: size * size }, (_, index) => ({
+        text: shuffled[index] ?? "",
+        done: false,
+      })),
+    );
+  };
 
   const checkBingo = () => {
-    const isDone = (r, c) => cells[r * SIZE + c].done;
-
-    // rows
-    for (let r = 0; r < SIZE; r++) {
-      if ([...Array(SIZE)].every((_, c) => isDone(r, c))) return true;
+    const isDone = (r, c) => cells[r * size + c].done;
+    for (let r = 0; r < size; r++) {
+      if ([...Array(size)].every((_, c) => isDone(r, c))) return true;
     }
-    // columns
-    for (let c = 0; c < SIZE; c++) {
-      if ([...Array(SIZE)].every((_, r) => isDone(r, c))) return true;
+    for (let c = 0; c < size; c++) {
+      if ([...Array(size)].every((_, r) => isDone(r, c))) return true;
     }
-    // diagonals
-    if ([...Array(SIZE)].every((_, i) => isDone(i, i))) return true;
-    if ([...Array(SIZE)].every((_, i) => isDone(i, SIZE - 1 - i))) return true;
-
+    if ([...Array(size)].every((_, i) => isDone(i, i))) return true;
+    if ([...Array(size)].every((_, i) => isDone(i, size - 1 - i))) return true;
     return false;
   };
 
   const hasBingo = checkBingo();
 
   const resetBoard = () => {
-    setCells(emptyBoard());
+    setCells(emptyBoard(size));
   };
 
-  // deal a random 25 cells from a preset's pool at the chosen level
-  // (mixed merges that level from every other preset)
+  // deal a random board-sized subset from a preset's pool at the chosen level
   const loadPreset = (preset) => {
     const pool = preset.items
       ? preset.items[level]
       : BINGO_PRESETS.filter((p) => p.items).flatMap((p) => p.items[level]);
-    const dealt = [...new Set(pool)]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, SIZE * SIZE);
+    const dealt = shuffle([...new Set(pool)]).slice(0, size * size);
     setCells(dealt.map((text) => ({ text, done: false })));
   };
 
@@ -156,9 +222,23 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
   ];
 
   return (
-    <div className="mx-auto max-w-2xl card p-6">
+    <div className={`mx-auto card p-6 ${size === 3 ? "max-w-md" : size === 4 ? "max-w-xl" : "max-w-2xl"}`}>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-bold text-lg text-main">Task Bingo</h2>
+        <label className="flex items-center gap-1 text-xs text-soft">
+          Board size
+          <select
+            aria-label="Bingo board size"
+            value={size}
+            onChange={(event) => changeSize(Number(event.target.value))}
+            className="pill rounded px-1 py-1 text-xs"
+          >
+            {BOARD_SIZES.map((boardSize) => (
+              <option key={boardSize} value={boardSize}>
+                {boardSize}×{boardSize}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="flex items-center gap-3">
           <Popover
             align="right"
@@ -209,6 +289,35 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
                     <div className="text-xs text-soft">{preset.desc}</div>
                   </button>
                 ))}
+                {customPresets.map((preset) => (
+                  <div key={preset.id} className="flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        loadPreset(preset);
+                        close();
+                      }}
+                      className="flex-1 text-left px-2 py-1.5 text-sm rounded pill-hover cursor-pointer"
+                    >
+                      <div className="font-semibold text-main">{preset.name}</div>
+                      <div className="text-xs text-soft">{preset.desc}</div>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${preset.name} preset`}
+                      onClick={() =>
+                        setCustomPresets((previous) => {
+                          const next = previous.filter((item) => item.id !== preset.id);
+                          localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(next));
+                          return next;
+                        })
+                      }
+                      className="px-2 py-1 text-soft hover-danger"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
               </div>
             )}
           </Popover>
@@ -219,7 +328,7 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
               <button
                 type="button"
                 onClick={toggle}
-                className="button px-3 py-1 rounded text-sm cursor-pointer"
+                className="pill pill-hover text-soft px-3 py-1 rounded-full text-xs cursor-pointer"
               >
                 Import
               </button>
@@ -264,27 +373,87 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
           <button
             onClick={resetBoard}
             type="button"
-            className="text-xs text-soft hover:text-red-500 cursor-pointer px-2 py-1.5 -my-1.5 rounded-md"
+            className="text-xs text-soft hover-danger cursor-pointer px-2 py-1.5 -my-1.5 rounded-md"
           >
             Reset
           </button>
         </div>
       </div>
+      <div className="flex gap-2 mb-4">
+        <button
+          type="button"
+          onClick={() => setCustomMode(false)}
+          aria-pressed={!customMode}
+          className={`pill rounded px-3 py-1.5 text-sm ${!customMode ? "font-semibold text-main" : "text-soft"}`}
+        >
+          Preset boards
+        </button>
+        <button
+          type="button"
+          onClick={() => setCustomMode(true)}
+          aria-pressed={customMode}
+          className={`pill rounded px-3 py-1.5 text-sm ${customMode ? "font-semibold text-main" : "text-soft"}`}
+        >
+          Custom board
+        </button>
+      </div>
 
       {hasBingo && (
-        <div className="mb-4 text-center bg-yellow-100 border border-yellow-300 rounded py-2 font-bold text-yellow-700">
+        <div className="mb-4 text-center notice-warn border rounded py-2 font-bold">
           🎉 BINGO! 🎉
         </div>
       )}
+      {customMode && (
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={() => setTaskEntryOpen((open) => !open)}
+            aria-expanded={taskEntryOpen}
+            className="text-sm font-semibold text-main rounded px-2 py-1 pill-hover"
+          >
+            {taskEntryOpen ? "Hide task entry" : "Add tasks"}{" "}
+            <span className="text-soft">({enteredTasks.length}/{size * size})</span>
+            {enteredTasks.length > size * size && (
+              <span className="text-danger ml-2">too many tasks</span>
+            )}
+          </button>
+          {taskEntryOpen && (
+            <div className="mt-2">
+              <label htmlFor="bingo-task-list" className="block text-xs text-soft mb-2">
+                Enter one task per line, then shuffle them onto this board.
+              </label>
+              <textarea
+                id="bingo-task-list"
+                value={taskDraft}
+                onChange={(event) => setTaskDraft(event.target.value)}
+                placeholder={"Drink a glass of water\nTake a short walk\nClear one surface"}
+                rows={4}
+                className="w-full rounded-lg border border-soft bg-transparent p-3 text-sm text-main"
+              />
+              <p className={`text-sm font-semibold ${enteredTasks.length > size * size ? "text-danger" : "text-soft"}`}>
+                {enteredTasks.length}/{size * size} tasks
+              </p>
+              <button
+                type="button"
+                onClick={shuffleEnteredTasks}
+                disabled={!enteredTasks.length || enteredTasks.length > size * size}
+                className="button mt-2 px-3 py-1.5 rounded text-sm cursor-pointer disabled:opacity-50"
+              >
+                Shuffle onto board
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
         {cells.map((cell, index) => (
           <div
             key={index}
             className={`group relative aspect-square border rounded-lg p-1 transition-colors ${
               cell.done
-                ? "pill border-blue-200"
-                : "pill border-blue-200 pill-hover"
+                ? "pill border-soft"
+                : "pill border-soft pill-hover"
             }`}
           >
             {/* faint wash over completed squares */}
@@ -295,7 +464,7 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
               value={cell.text}
               onChange={(e) => updateText(index, e.target.value)}
               placeholder="Task"
-              className={`bingo-cell-text relative w-full h-full resize-none overflow-hidden text-center text-[10px] sm:text-xs bg-transparent focus:outline-none placeholder:text-faint px-1 sm:px-3 pt-3 ${
+              className={`bingo-cell-text relative w-full h-full resize-none overflow-hidden text-center text-[10px] sm:text-xs bg-transparent rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-(--btn-bottom) placeholder:text-faint px-1 sm:px-3 pt-3 ${
                 cell.done ? "text-soft" : ""
               }`}
             />
@@ -312,6 +481,7 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
             )}
             {cell.text.trim() && setTasks && (
               <SquareMenu
+                text={cell.text.trim()}
                 inToday={!!findGoal(cell.text)}
                 pinned={findGoal(cell.text)?.id === focusId}
                 onToday={() => sendToToday(cell.text)}
@@ -323,10 +493,12 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
                 type="button"
                 onClick={() => toggleDone(index)}
                 title={cell.done ? "Mark not done" : "Mark done"}
+                aria-label={`${cell.done ? "Mark not done" : "Mark done"}: ${cell.text.trim()}`}
+                aria-pressed={cell.done}
                 className={`absolute top-1 right-1 w-5 h-5 rounded-full border flex items-center justify-center text-xs transition-opacity ${
                   cell.done
-                    ? "pill border-gray-300 text-soft"
-                    : "pill border-gray-300 text-transparent hover:border-green-400 opacity-0 group-hover:opacity-100 focus:opacity-100 pointer-coarse:opacity-100"
+                    ? "pill border-soft text-soft"
+                    : "pill border-soft text-transparent hover:border-(--success) opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 pointer-coarse:opacity-100"
                 }`}
               >
                 {cell.done ? "↺" : "✓"}
@@ -335,12 +507,24 @@ export default function BingoBoard({ tasks = [], setTasks, projects = [] }) {
           </div>
         ))}
       </div>
+      {customMode && !customPresets.some((preset) =>
+        JSON.stringify(preset.items?.[level]) ===
+        JSON.stringify(cells.map((cell) => cell.text.trim()))
+      ) && (
+        <button
+          type="button"
+          onClick={saveCustomPreset}
+          className="button mt-4 px-3 py-1.5 rounded text-sm cursor-pointer"
+        >
+          Save board to presets
+        </button>
+      )}
     </div>
   );
 }
 
 // top-left corner of a filled square: send it to today's goals or pin it
-function SquareMenu({ inToday, pinned, onToday, onPin }) {
+function SquareMenu({ text, inToday, pinned, onToday, onPin }) {
   return (
     <div className="absolute top-1 left-1">
       <Popover
@@ -350,7 +534,8 @@ function SquareMenu({ inToday, pinned, onToday, onPin }) {
             type="button"
             onClick={toggle}
             title="Add to today or pin"
-            className="w-5 h-5 rounded-full border pill border-gray-300 text-soft flex items-center justify-center text-xs cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 pointer-coarse:opacity-100 transition-opacity"
+            aria-label={`Add to today or pin: ${text}`}
+            className="w-5 h-5 rounded-full border pill border-soft text-soft flex items-center justify-center text-xs cursor-pointer opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 pointer-coarse:opacity-100 transition-opacity"
           >
             +
           </button>

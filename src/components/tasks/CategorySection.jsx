@@ -1,4 +1,4 @@
-import TaskRow from "./TaskRow";
+import TaskRow, { SortableTaskList } from "./TaskRow";
 import Chevron from "../ui/Chevron";
 import {
   DIFFICULTIES,
@@ -35,7 +35,9 @@ function groupConfig(groupBy, categories, emojiFor) {
   }
 }
 
-// groupBy="none": plain list (e.g. Completed); otherwise grouped by the field
+// groupBy="none": plain list (e.g. Completed); otherwise grouped by the field.
+// onReorder(list): rows get drag grips; each group reorders on its own and
+// gets back that group's rows in their new order
 export default function CategorySection({
   tasks,
   groupBy = "category",
@@ -52,6 +54,7 @@ export default function CategorySection({
   setFocus,
   onUncomplete,
   nameClass,
+  onReorder,
 }) {
   const { categories, emojiFor } = useCategories();
   const calm = useCalm();
@@ -69,11 +72,22 @@ export default function CategorySection({
     nameClass,
   };
 
-  const renderRow = (task) => (
-    <TaskRow key={task.id} task={task} {...rowProps} />
-  );
+  const hiddenField = groupBy === "none" ? undefined : groupBy;
+  const renderRows = (list) =>
+    onReorder ? (
+      <SortableTaskList
+        tasks={list}
+        onReorder={onReorder}
+        hiddenField={hiddenField}
+        {...rowProps}
+      />
+    ) : (
+      list.map((task) => (
+        <TaskRow key={task.id} task={task} hiddenField={hiddenField} {...rowProps} />
+      ))
+    );
   if (groupBy === "none") {
-    return <div className="flex flex-col gap-1.5">{tasks.map(renderRow)}</div>;
+    return <div className="flex flex-col gap-1.5">{renderRows(tasks)}</div>;
   }
 
   const cfg = groupConfig(groupBy, categories, emojiFor);
@@ -112,7 +126,7 @@ export default function CategorySection({
         {groupHeader(group)}
         {!isCollapsed && (
           <div className="flex flex-col gap-1.5">
-            {group.tasks.map(renderRow)}
+            {renderRows(group.tasks)}
           </div>
         )}
       </div>

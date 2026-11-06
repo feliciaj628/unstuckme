@@ -4,14 +4,46 @@ import {
   REMIND_OPTIONS,
   daysLeftLabel,
   daysUntil,
+  formatDue,
   isReminding,
 } from "../../utils/goalDates";
 
-// due date + reminder + "show on the Hub as a long-term goal", above a
-// project's task list. reminders (Hub countdown + emails) need a due date
-export default function ProjectGoalBar({ project, onChange }) {
-  const left = project.dueDate ? daysUntil(project.dueDate) : null;
+// a project's due date, in two parts: DueChip sits in the project header
+// ("📅 Add due date", or "📅 Due Nov 20 · 3 days left") and toggles the
+// panel below it, which holds the date, the reminder (Hub countdown +
+// emails need a due date) and "show in long-term goals"
 
+export function DueChip({ project, open, onToggle }) {
+  const left = project.dueDate ? daysUntil(project.dueDate) : null;
+  const urgent = project.dueDate && (isReminding(project) || left < 0);
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      className={`text-xs rounded-full px-2.5 py-0.5 cursor-pointer transition-colors ${
+        open
+          ? "pill-hover text-main"
+          : "pill pill-hover text-soft hover:text-main"
+      }`}
+    >
+      📅{" "}
+      {project.dueDate ? (
+        <>
+          Due {formatDue(project.dueDate)}
+          {urgent && (
+            <span className="text-main"> · {daysLeftLabel(left)}</span>
+          )}
+        </>
+      ) : (
+        "Add due date"
+      )}
+    </button>
+  );
+}
+
+export default function ProjectGoalBar({ project, onChange, onClose }) {
+  const hasDate = !!project.dueDate;
   return (
     <div className="pill rounded-lg px-4 py-3 mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-soft">
       <label className="flex items-center gap-2">
@@ -20,20 +52,22 @@ export default function ProjectGoalBar({ project, onChange }) {
           type="date"
           min={localDateKey()}
           value={project.dueDate || ""}
-          onChange={(e) =>
-            onChange(
-              e.target.value
-                ? {
-                    dueDate: e.target.value,
-                    remindDays: project.dueDate ? project.remindDays : DEFAULT_REMIND_DAYS,
-                  }
-                : { dueDate: null, remindDays: null, isGoal: false },
-            )
-          }
+          autoFocus={!hasDate}
+          onChange={(e) => {
+            if (!e.target.value) {
+              onChange({ dueDate: null, remindDays: null, isGoal: false });
+              onClose();
+              return;
+            }
+            onChange({
+              dueDate: e.target.value,
+              remindDays: hasDate ? project.remindDays : DEFAULT_REMIND_DAYS,
+            });
+          }}
           className="field px-2 py-1 text-sm cursor-pointer"
         />
       </label>
-      {project.dueDate && (
+      {hasDate && (
         <>
           <label className="flex items-center gap-2">
             Remind me
@@ -41,7 +75,8 @@ export default function ProjectGoalBar({ project, onChange }) {
               value={project.remindDays ?? ""}
               onChange={(e) =>
                 onChange({
-                  remindDays: e.target.value === "" ? null : Number(e.target.value),
+                  remindDays:
+                    e.target.value === "" ? null : Number(e.target.value),
                 })
               }
               className="field px-2 py-1 text-sm cursor-pointer"
@@ -61,11 +96,29 @@ export default function ProjectGoalBar({ project, onChange }) {
             />
             Show in long-term goals
           </label>
-          {(isReminding(project) || left < 0) && (
-            <span className="text-main">{daysLeftLabel(left)}</span>
-          )}
         </>
       )}
+      <span className="flex items-center gap-3 ml-auto">
+        {hasDate && (
+          <button
+            type="button"
+            onClick={() => {
+              onChange({ dueDate: null, remindDays: null, isGoal: false });
+              onClose();
+            }}
+            className="text-soft hover:text-danger cursor-pointer"
+          >
+            Remove date
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-soft hover:text-main font-semibold cursor-pointer"
+        >
+          {hasDate ? "Done" : "Cancel"}
+        </button>
+      </span>
     </div>
   );
 }

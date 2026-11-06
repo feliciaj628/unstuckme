@@ -1,6 +1,7 @@
 import CategorySection from "./CategorySection";
 import Chevron from "../ui/Chevron";
 import { useCalm, calmFlag } from "../../providers/calm";
+import { isOnDay } from "../../utils/taskLog";
 import { useToday } from "../../utils/useToday";
 
 export default function CompletedGoals({
@@ -9,14 +10,11 @@ export default function CompletedGoals({
   toggleCategory,
   ...rest
 }) {
-  // completed section resets each day: yesterday's done tasks drop off the
-  // list (they stay saved, done, with their completedAt timestamp)
+  // only today's completions: older ones stay saved (task history, Progress)
+  // but drop off the list when the day rolls over
   const today = useToday();
   const completedTasks = tasks.filter(
-    (t) =>
-      t.done &&
-      t.completedAt &&
-      new Date(t.completedAt).toDateString() === today.toDateString(),
+    (t) => t.done && t.completedAt && isOnDay(t.completedAt, today),
   );
   const hideNumbers = calmFlag(useCalm(), "hideNumbers");
   const isCollapsed = collapsedCategories["section-completed"];
@@ -25,12 +23,12 @@ export default function CompletedGoals({
       <button
         onClick={() => toggleCategory("section-completed")}
         type="button"
-        className="flex items-center gap-2 font-bold text-md text-main mb-3 cursor-pointer"
+        className="flex items-center gap-2 font-semibold text-xs text-soft uppercase tracking-wide mb-3 cursor-pointer"
       >
         <Chevron open={!isCollapsed} />
-        Completed
+        Completed today
         {!hideNumbers && (
-          <span className="text-sm text-soft font-normal">
+          <span className="text-faint font-normal normal-case tracking-normal">
             ({completedTasks.length})
           </span>
         )}
@@ -40,7 +38,7 @@ export default function CompletedGoals({
         {!isCollapsed &&
           (completedTasks.length === 0 ? (
             <p className="text-sm text-soft italic py-6 pl-5">
-              Nothing completed yet. Check a goal off to see it here.
+              Nothing completed today yet. Check a goal off to see it here.
             </p>
           ) : (
             <div>
