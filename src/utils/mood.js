@@ -1,22 +1,25 @@
 import { localDateKey } from "./dates";
+import { CHECKIN_EVENT } from "./energy";
 
 const KEY = "moodCheck";
 // one entry per day, like the energy and migraine checks; kept short
 const KEEP_DAYS = 60;
 
-// no mood is "wrong": notes meet each one where it is
+// no mood is "wrong"
 export const MOOD_LEVELS = [
-  { id: "awful", icon: "😞", label: "Rough", note: "That's a hard day. Be gentle with yourself; nothing has to get done." },
-  { id: "low", icon: "😕", label: "Low", note: "Go easy. One small thing is plenty." },
-  { id: "okay", icon: "😐", label: "Okay", note: "A middle-of-the-road day. Do what feels doable." },
-  { id: "good", icon: "🙂", label: "Good", note: "Nice. Ride it, but don't feel you have to fill it." },
-  { id: "great", icon: "😄", label: "Great", note: "Love that. Maybe a good day for something you've been putting off." },
+  { id: "awful", icon: "😞", label: "Rough" },
+  { id: "low", icon: "😕", label: "Low" },
+  { id: "okay", icon: "😐", label: "Okay" },
+  { id: "good", icon: "🙂", label: "Good" },
+  { id: "great", icon: "😄", label: "Great" },
 ];
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    return saved && typeof saved === "object" && !Array.isArray(saved)
+      ? saved
+      : {};
   } catch {
     return {};
   }
@@ -39,4 +42,5 @@ export function saveTodayMood(id) {
   } catch {
     /* private mode etc. */
   }
+  window.dispatchEvent(new Event(CHECKIN_EVENT));
 }

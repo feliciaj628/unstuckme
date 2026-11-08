@@ -189,7 +189,7 @@ export default function TodayStrip({ progress }) {
       </div>
 
       {open === "mood" && (
-        <div className="w-full pt-1 flex flex-col gap-2">
+        <div className="w-full pt-1 px-2 flex flex-col gap-2">
           <div
             className="flex flex-wrap gap-1.5"
             role="radiogroup"
@@ -215,15 +215,10 @@ export default function TodayStrip({ progress }) {
               );
             })}
           </div>
-          <p className="text-xs text-soft">
-            {mood
-              ? mood.note
-              : "Just a check-in for today. Tap your answer again to clear it."}
-          </p>
         </div>
       )}
       {open === "migraine" && (
-        <div className="w-full pt-1 flex flex-col gap-2">
+        <div className="w-full pt-1 px-2 flex flex-col gap-2">
           <div
             className="flex flex-wrap gap-1.5"
             role="radiogroup"
@@ -249,11 +244,6 @@ export default function TodayStrip({ progress }) {
               );
             })}
           </div>
-          <p className="text-xs text-soft">
-            {migraineLevel
-              ? migraineLevel.note
-              : "Just a check-in for today. Tap your answer again to clear it."}
-          </p>
           {hasMigraine && (
             <>
               <p className="text-xs font-semibold text-soft">
@@ -289,7 +279,7 @@ export default function TodayStrip({ progress }) {
         </div>
       )}
       {open === "energy" && (
-        <div className="w-full pt-1 flex flex-col gap-2">
+        <div className="w-full pt-1 px-2 flex flex-col gap-2">
           <div
             className="flex flex-wrap gap-1.5"
             role="radiogroup"
@@ -315,15 +305,10 @@ export default function TodayStrip({ progress }) {
               );
             })}
           </div>
-          <p className="text-xs text-soft">
-            {energy
-              ? energy.note
-              : "Just a check-in for today. No right answer."}
-          </p>
         </div>
       )}
       {open === "today" && (
-        <div className="w-full pt-1 flex flex-wrap gap-2">
+        <div className="w-full pt-1 px-2 flex flex-wrap gap-2">
           {Object.entries(todayCounts).map(([cat, n]) => (
             <span key={cat} className="text-xs chip rounded-full px-2 py-0.5">
               {emojiFor(cat)} {cat}: {n}
@@ -339,7 +324,7 @@ export default function TodayStrip({ progress }) {
       {open === "week" && (
         // one compact row: the sparkline above already shows the shape of
         // the week, so this only adds the day names and exact counts
-        <div className="w-full pt-1 grid grid-cols-7 gap-1 max-w-sm">
+        <div className="w-full pt-1 px-2 grid grid-cols-7 gap-1 max-w-sm">
           {week.map((d) => (
             <span
               key={d.label}

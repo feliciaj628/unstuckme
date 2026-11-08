@@ -5,38 +5,20 @@ const KEY = "energyCheck";
 // here so the pick survives reloads
 const KEEP_DAYS = 60;
 
-// no level is "better": notes meet each one where it is
+// no level is "better"
 export const ENERGY_LEVELS = [
-  {
-    id: "empty",
-    icon: "🪫",
-    label: "Running on empty",
-    note: "Rest counts too. One tiny thing is plenty, or nothing at all.",
-  },
-  {
-    id: "low",
-    icon: "🔋",
-    label: "Low",
-    note: "Go easy today. Pick something small and let that be enough.",
-  },
-  {
-    id: "okay",
-    icon: "🙂",
-    label: "Okay",
-    note: "A steady day. Do what feels doable.",
-  },
-  {
-    id: "good",
-    icon: "⚡",
-    label: "Good",
-    note: "Nice. If you want, it's a good day for something you've been putting off.",
-  },
+  { id: "empty", icon: "🪫", label: "Running on empty" },
+  { id: "low", icon: "🔋", label: "Low" },
+  { id: "okay", icon: "🙂", label: "Okay" },
+  { id: "good", icon: "⚡", label: "Good" },
 ];
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    return saved && typeof saved === "object" && !Array.isArray(saved)
+      ? saved
+      : {};
   } catch {
     return {};
   }
@@ -59,4 +41,9 @@ export function saveTodayEnergy(id) {
   } catch {
     /* private mode etc. */
   }
+  // Today's goals offers "Start small today" after a low check-in
+  window.dispatchEvent(new Event(CHECKIN_EVENT));
 }
+
+// fired on window when today's energy or mood check-in changes
+export const CHECKIN_EVENT = "checkin-changed";

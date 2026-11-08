@@ -21,12 +21,22 @@ import { GripIcon } from "../components/tasks/taskRow/icons";
 import Chevron from "../components/ui/Chevron";
 import Popover from "../components/ui/Popover";
 import PageTitle from "../components/ui/PageTitle";
-import { formatDue } from "../utils/goalDates";
 import { newId } from "../utils/ids";
 import { useFinishedProjects } from "../utils/finishedProjects";
 import { useProjectOrder } from "../utils/projectOrder";
+import {
+  forgetProjectSections,
+  sectionsOf,
+  setProjectSections,
+} from "../utils/projectSections";
+import { forgetProjectNotes } from "../utils/projectNotes";
+import {
+  projectFromTemplate,
+  useProjectTemplates,
+} from "../utils/projectTemplates";
 
-// project accent colors - quiet dot beside the name
+// project accent colors: the color picker's swatches, and (as stroke) the
+// sidebar row's progress ring. class names written out so Tailwind sees them
 const PROJECT_COLORS = {
   red: "bg-red-400",
   orange: "bg-orange-400",
@@ -34,6 +44,14 @@ const PROJECT_COLORS = {
   green: "bg-green-400",
   blue: "bg-blue-400",
   violet: "bg-violet-400",
+};
+const PROJECT_STROKES = {
+  red: "stroke-red-400",
+  orange: "stroke-orange-400",
+  yellow: "stroke-yellow-400",
+  green: "stroke-green-400",
+  blue: "stroke-blue-400",
+  violet: "stroke-violet-400",
 };
 
 // one project in the sidebar - click to select, hover reveals edit/delete.
@@ -49,12 +67,16 @@ function ProjectRow({
   onPin,
   onColor,
   onFinish,
+  // saves its sections + open tasks as a template named after it
+  onSaveTemplate,
   // attributes+listeners from SortableProjectList: shows the drag grip
   dragHandle,
 }) {
   const total = project.tasks.length;
   const doneCount = project.tasks.filter((t) => t.done).length;
   const [editing, setEditing] = useState(false);
+  // the menu stays open to show "✓ Saved as template"
+  const [savedTemplate, setSavedTemplate] = useState(false);
   const [name, setName] = useState(project.name);
   const [confirming, setConfirming] = useState(false);
 
@@ -95,7 +117,7 @@ function ProjectRow({
 
   return (
     <div
-      className={`group rounded-lg px-4 py-3 transition-colors ${
+      className={`group rounded-lg px-3 py-2 transition-colors ${
         selected ? "pill-hover shadow-sm" : "pill pill-hover"
       } ${finished ? "opacity-70" : ""}`}
     >
@@ -136,26 +158,21 @@ function ProjectRow({
             <button
               onClick={onSelect}
               type="button"
-              className="flex-1 flex justify-between items-center font-bold text-md cursor-pointer transition-colors text-left"
+              className="flex-1 min-w-0 flex items-center gap-2 text-sm font-semibold text-main cursor-pointer text-left"
             >
-              <span className="flex items-center gap-1.5">
-                {project.color && (
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${PROJECT_COLORS[project.color]}`}
-                  />
-                )}
-                {project.name}
-              </span>
-              <span className="flex items-center gap-1.5 text-sm text-soft font-normal whitespace-nowrap shrink-0">
-                {project.pinned && <span className="text-xs">📌</span>}
-                {project.dueDate && (
-                  <span className="text-xs" title="Due date">
-                    {formatDue(project.dueDate)} ·
-                  </span>
-                )}
-                {total > 0 ? `${doneCount}/${total} done` : "No tasks"}
-                {selected && <Chevron open={false} />}
-              </span>
+              {/* one circle: progress, drawn in the project's color */}
+              <ProgressRing
+                done={doneCount}
+                total={total}
+                label={project.name}
+                color={project.color}
+              />
+              <span className="flex-1 min-w-0 truncate">{project.name}</span>
+              {project.pinned && (
+                <span className="text-xs shrink-0" title="Pinned">
+                  📌
+                </span>
+              )}
             </button>
             <Popover
               align="right"
@@ -188,6 +205,18 @@ function ProjectRow({
                     }}
                   >
                     ✎ Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="text-left px-2 py-1.5 text-sm rounded hover:pill cursor-pointer"
+                    onClick={() => {
+                      onSaveTemplate();
+                      setSavedTemplate(true);
+                    }}
+                  >
+                    {savedTemplate
+                      ? "✓ Saved as template"
+                      : "⧉ Save as template"}
                   </button>
                   <button
                     type="button"
@@ -261,23 +290,51 @@ function ProjectRow({
           </>
         )}
       </div>
-      {/* progress: share of tasks done */}
-      {!confirming && total > 0 && (
-        <div
-          className="mt-2 h-1 rounded-full bg-(--field-border) overflow-hidden"
-          role="progressbar"
-          aria-label={`${project.name}: ${doneCount} of ${total} tasks done`}
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={doneCount}
-        >
-          <div
-            className="h-full rounded-full bg-(--btn-bottom) transition-[width] duration-300"
-            style={{ width: `${(doneCount / total) * 100}%` }}
-          />
-        </div>
-      )}
     </div>
+  );
+}
+
+// a tiny ring for a sidebar row: how much of the project is done, filled in
+// the project's color (the theme's accent when it has none)
+function ProgressRing({ done, total, label, color }) {
+  const r = 6;
+  const circumference = 2 * Math.PI * r;
+  const share = total ? done / total : 0;
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      role="img"
+      aria-label={`${label}: ${done} of ${total} tasks done`}
+      className="shrink-0"
+    >
+      <title>{total ? `${done}/${total} done` : "No tasks"}</title>
+      <circle
+        cx="8"
+        cy="8"
+        r={r}
+        fill="none"
+        stroke="var(--field-border)"
+        strokeWidth="2"
+      />
+      {done > 0 && (
+        <circle
+          cx="8"
+          cy="8"
+          r={r}
+          fill="none"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - share)}
+          transform="rotate(-90 8 8)"
+          className={`transition-[stroke-dashoffset] duration-300 ${
+            PROJECT_STROKES[color] || "stroke-(--btn-bottom)"
+          }`}
+        />
+      )}
+    </svg>
   );
 }
 
@@ -358,11 +415,33 @@ export default function Projects({
   const [showFinished, setShowFinished] = useState(false);
   const { sortProjects, saveOrder } = useProjectOrder();
 
+  // "+ New project" opens the name box; Enter adds, Esc or an empty blur
+  // closes it. with templates saved, it can start from one (its sections
+  // and tasks, fresh)
+  const [addingProject, setAddingProject] = useState(false);
+  const {
+    templates,
+    save: saveTemplate,
+    remove: removeTemplate,
+  } = useProjectTemplates();
+  const [templateId, setTemplateId] = useState(null);
+  const chosenTemplate = templates.find((t) => t.id === templateId);
+  const closeNewProject = () => {
+    setNewProjectName("");
+    setTemplateId(null);
+    setAddingProject(false);
+  };
   const addProject = () => {
     const name = newProjectName.trim();
     if (!name) return;
-    setProjects([...projects, { id: newId(), name, tasks: [] }]);
-    setNewProjectName("");
+    if (chosenTemplate) {
+      const project = projectFromTemplate(chosenTemplate, name);
+      setProjectSections(project.id, chosenTemplate.sections);
+      setProjects([...projects, project]);
+    } else {
+      setProjects([...projects, { id: newId(), name, tasks: [] }]);
+    }
+    closeNewProject();
   };
 
   const renameProject = (id, name) => {
@@ -375,6 +454,8 @@ export default function Projects({
   const removeProject = (id) => {
     setProjects(projects.filter((p) => p.id !== id));
     forget(id);
+    forgetProjectSections(id);
+    forgetProjectNotes(id);
     if (selectedId === id) setSelectedId(null);
   };
 
@@ -421,6 +502,13 @@ export default function Projects({
       onPin={() => patchProject(project.id, { pinned: !project.pinned })}
       onColor={(color) => patchProject(project.id, { color })}
       onFinish={() => toggleFinished(project.id)}
+      onSaveTemplate={() =>
+        saveTemplate(
+          project.name,
+          project,
+          sectionsOf(project.id, project.tasks),
+        )
+      }
       dragHandle={dragHandle}
     />
   );
@@ -437,29 +525,83 @@ export default function Projects({
       </PageTitle>
 
       <div className="mx-auto max-w-6xl px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 card min-h-[60vh]">
+        <div className="grid grid-cols-1 sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] card min-h-[60vh]">
           {/* Left: project list. on phones it gives way to the open project */}
           <div
-            className={`p-6 border-b sm:border-b-0 sm:border-r border-(--card-border) ${
+            className={`p-4 border-b sm:border-b-0 sm:border-r border-(--card-border) ${
               selectedProject ? "hidden sm:block" : ""
             }`}
           >
-            <div className="flex gap-2 mb-6">
-              <input
-                maxLength={200}
-                value={newProjectName}
-                onChange={(e) => setNewProjectName(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && addProject()}
-                placeholder="New project name"
-                className="field px-2 py-1 flex-1 min-w-0 text-sm"
-              />
-              <button
-                onClick={addProject}
-                type="button"
-                className="button px-3 py-1 rounded text-sm cursor-pointer whitespace-nowrap shrink-0"
-              >
-                Add Project
-              </button>
+            <div className="mb-3">
+              {addingProject ? (
+                <div className="flex flex-col gap-2">
+                  <input
+                    autoFocus
+                    maxLength={200}
+                    value={newProjectName}
+                    onChange={(e) => setNewProjectName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") addProject();
+                      if (e.key === "Escape") closeNewProject();
+                    }}
+                    onBlur={() => !newProjectName.trim() && closeNewProject()}
+                    placeholder="Project name, then Enter"
+                    aria-label="New project name"
+                    className="field w-full px-3 py-1.5 text-sm"
+                  />
+                  {/* mousedown keeps the name box focused, so it doesn't
+                      close on blur before the click lands */}
+                  {templates.length > 0 && (
+                    <div
+                      className="flex flex-wrap items-center gap-1.5"
+                      onMouseDown={(e) => e.preventDefault()}
+                    >
+                      <span className="text-xs text-faint">Start from:</span>
+                      {[{ id: null, name: "Blank" }, ...templates].map((t) => (
+                        <span
+                          key={t.id ?? "blank"}
+                          className={`inline-flex items-center rounded-full text-xs ${
+                            templateId === t.id
+                              ? "pill font-semibold text-main"
+                              : "chip text-soft"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setTemplateId(t.id)}
+                            aria-pressed={templateId === t.id}
+                            className="px-2.5 py-0.5 cursor-pointer"
+                          >
+                            {t.name}
+                          </button>
+                          {t.id && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (templateId === t.id) setTemplateId(null);
+                                removeTemplate(t.id);
+                              }}
+                              aria-label={`Delete template ${t.name}`}
+                              title="Delete template"
+                              className="pr-2 text-faint hover:text-soft cursor-pointer"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAddingProject(true)}
+                  className="w-full text-left text-sm text-soft hover:text-main rounded-lg px-3 py-1.5 border border-dashed border-(--field-border) hover:border-(--btn-bottom) cursor-pointer transition-colors"
+                >
+                  + New project
+                </button>
+              )}
             </div>
 
             {/* capped height: long lists scroll here instead of stretching the page */}
@@ -469,7 +611,7 @@ export default function Projects({
 
               {projects.length === 0 && (
                 <p className="text-sm text-soft italic text-center py-8">
-                  No projects yet. Add one above to get started.
+                  No projects yet. Start one with + New project.
                 </p>
               )}
               {projects.length > 0 && activeProjects.length === 0 && (
@@ -500,7 +642,7 @@ export default function Projects({
 
           {/* Right: details for the selected project */}
           <div
-            className={`sm:col-span-2 p-6 ${selectedProject ? "" : "hidden sm:block"}`}
+            className={`p-6 min-w-0 ${selectedProject ? "" : "hidden sm:block"}`}
           >
             {selectedProject && (
               <button

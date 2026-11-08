@@ -7,12 +7,15 @@ import { toWorkMinutes } from "../../utils/taskTimer";
 const labelCls = "text-xs text-soft";
 const fieldCls = "mt-0.5 field px-2 py-1 text-sm w-full";
 
-// shared fields for both create and edit; calls onSubmit with all values
+// shared fields for both create and edit; calls onSubmit with all values.
+// showDue: offer a due date (project tasks only: Today's goals are stored in
+// fixed columns that have no place for one)
 export default function TaskForm({
   task = {},
   onSubmit,
   onCancel,
   submitLabel = "Save",
+  showDue = false,
 }) {
   const [text, setText] = useState(task.text || "");
   const [category, setCategory] = useState(task.category || "");
@@ -21,6 +24,7 @@ export default function TaskForm({
   const [workMinutes, setWorkMinutes] = useState(task.workMinutes || "");
   const [description, setDescription] = useState(task.description || "");
   const [priority, setPriority] = useState(task.priority || "");
+  const [due, setDue] = useState(task.due || "");
   const [showDetails, setShowDetails] = useState(false);
   const { categories } = useCategories();
   const calm = useCalm();
@@ -37,6 +41,8 @@ export default function TaskForm({
       timeEstimate,
       workMinutes: toWorkMinutes(workMinutes),
       description,
+      // cleared: undefined, so the saved task drops the field
+      ...(showDue ? { due: due || undefined } : {}),
     });
   };
 
@@ -140,6 +146,17 @@ export default function TaskForm({
               />
             </label>
           </div>
+          {showDue && (
+            <label className={labelCls}>
+              Due date
+              <input
+                type="date"
+                value={due}
+                onChange={(e) => setDue(e.target.value)}
+                className={`${fieldCls} cursor-pointer`}
+              />
+            </label>
+          )}
           <label className={labelCls}>
             Description
             <textarea

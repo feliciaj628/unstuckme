@@ -6,6 +6,10 @@ export default function AddTaskMenu({
   label = "+ New Task",
   icon = false,
   align,
+  // projects: the form offers a due date
+  showDue = false,
+  // a small text link instead of a button (e.g. "+ Add subtask")
+  quiet = false,
 }) {
   return (
     <Popover
@@ -25,7 +29,11 @@ export default function AddTaskMenu({
           <button
             type="button"
             onClick={toggle}
-            className="button px-3 py-1 rounded text-sm cursor-pointer"
+            className={
+              quiet
+                ? "self-start px-1 text-xs text-soft hover:text-main cursor-pointer"
+                : "button px-3 py-1 rounded text-sm cursor-pointer"
+            }
           >
             {label}
           </button>
@@ -36,6 +44,7 @@ export default function AddTaskMenu({
       {({ close }) => (
         <TaskForm
           submitLabel="Add"
+          showDue={showDue}
           onSubmit={(data) => {
             onAdd(data);
             close();

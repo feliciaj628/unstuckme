@@ -29,8 +29,9 @@ import { usePrefs } from "../../providers/prefs";
 import { useProjectLink } from "../../utils/projectLinks";
 
 // one draggable goal; translate-only so rows of different heights (an
-// expanded one) don't get stretched while they shuffle
-function SortableTaskRow(props) {
+// expanded one) don't get stretched while they shuffle. exported for lists
+// that share one DndContext across groups (a project's sections)
+export function SortableTaskRow(props) {
   const {
     attributes,
     listeners,
@@ -99,6 +100,11 @@ export default function TaskRow({
   inTodayOf,
   nestTargets,
   onNest,
+  // projects: the project's own sections, and onSection(taskId, name|null)
+  sections,
+  onSection,
+  // projects: tasks can have a due date (edit form)
+  dueDates = false,
   onPromoteSubtask,
   // projects: checked subtasks move into a collapsed "Done" area below
   splitDoneSubtasks = false,
@@ -237,6 +243,9 @@ export default function TaskRow({
             inToday={inToday}
             nestTargets={nestTargets?.filter((t) => t.id !== task.id)}
             onNest={onNest}
+            sections={sections}
+            onSection={onSection}
+            showDue={dueDates}
             onUncomplete={onUncomplete}
           />
         </div>

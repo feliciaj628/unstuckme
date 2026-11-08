@@ -167,6 +167,7 @@ function Hub({
       },
     ]);
     if (focus) setFocusId(id);
+    return id;
   };
 
   const cancelComplete = () => setPendingConfirm(null);

@@ -1,11 +1,23 @@
 import { formatMinutes } from "../../../utils/taskLog";
 import { PRIORITY_EMOJIS } from "../../../utils/TaskConstants";
 import { useCategories } from "../../../providers/categories";
+import { daysUntil, formatDue } from "../../../utils/goalDates";
 import { deferredLabel } from "./deferredLabel";
 import { DiffDots } from "./icons";
 
+// a project task's due date: "Due today", "Due tomorrow", "Due Nov 9", or
+// "Overdue · Nov 3" once it's passed
+function dueLabel(due) {
+  const left = daysUntil(due);
+  if (left < 0) return `Overdue · ${formatDue(due)}`;
+  if (left === 0) return "Due today";
+  if (left === 1) return "Due tomorrow";
+  return `Due ${formatDue(due)}`;
+}
+
 // quiet meta line + optional subtitle under the task name.
-// labeled bits: difficulty dots · priority emoji+word · time · category emoji+name
+// labeled bits: difficulty dots · due date · priority emoji+word · time ·
+// category emoji+name
 export default function TaskMeta({
   task,
   rounds,
@@ -20,9 +32,7 @@ export default function TaskMeta({
     task.started && !task.done ? "started" : null,
     task.deferredUntil && !task.done ? deferredLabel(task.deferredUntil) : null,
     // estimates are a note on how long finishing should take
-    task.timeEstimate
-      ? `~${task.timeEstimate.replace(/^~\s*/, "")}`
-      : null,
+    task.timeEstimate ? `~${task.timeEstimate.replace(/^~\s*/, "")}` : null,
     rounds.length > 1 ? `×${rounds.length}` : null,
     worked ? `${formatMinutes(worked)} worked` : null,
   ].filter(Boolean);
@@ -35,9 +45,15 @@ export default function TaskMeta({
       ? `${PRIORITY_EMOJIS[task.priority] || ""} ${task.priority} priority`
       : null;
   const showDifficulty = task.difficulty && hiddenField !== "difficulty";
+  const dueBit = task.due && !task.done ? dueLabel(task.due) : null;
+  const overdue = dueBit && daysUntil(task.due) < 0;
   const hasMeta =
-    metaBits.length > 0 || priorityBit || categoryBit || showDifficulty;
-  if (!(quietMeta ? (!expanded && subtitle) : (hasMeta || (!expanded && subtitle))))
+    metaBits.length > 0 ||
+    priorityBit ||
+    categoryBit ||
+    showDifficulty ||
+    dueBit;
+  if (!(quietMeta ? !expanded && subtitle : hasMeta || (!expanded && subtitle)))
     return null;
   return (
     <div className="pl-9 flex flex-col">
@@ -51,9 +67,14 @@ export default function TaskMeta({
               <DiffDots level={task.difficulty} />
             </span>
           )}
-          {[priorityBit, ...metaBits, categoryBit]
-            .filter(Boolean)
-            .join(" · ")}
+          {dueBit && (
+            <span
+              className={overdue ? "text-danger font-semibold" : "text-soft"}
+            >
+              {dueBit}
+            </span>
+          )}
+          {[priorityBit, ...metaBits, categoryBit].filter(Boolean).join(" · ")}
         </span>
       )}
       {!expanded && subtitle && (

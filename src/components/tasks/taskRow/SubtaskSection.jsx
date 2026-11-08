@@ -104,7 +104,7 @@ export default function SubtaskSection({
     <div className="flex flex-col gap-1.5">
       {renderLists()}
 
-      <AddTaskMenu onAdd={addSubtask} label="+ Subtask" />
+      <AddTaskMenu onAdd={addSubtask} label="+ Add subtask" quiet />
     </div>
   );
 }

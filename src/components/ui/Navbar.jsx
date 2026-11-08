@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import { useLowCheckIn, useRoughDay } from "../../utils/roughDay";
 import { useCalm } from "../../providers/calm";
 import { useAuth } from "../../providers/auth";
 import { signOut } from "../../lib/session";
@@ -32,14 +33,13 @@ const moreLinks = (calmOn) =>
   ].filter((l) => l.show);
 
 // phone nav page: every destination in one list
-const sheetLinks = (calmOn) =>
-  [
-    ...PRIMARY,
-    { to: "/play", label: "Play" },
-    { to: "/braindump", label: "Brain Dump" },
-    ...(calmOn ? [] : [{ to: "/progress", label: "Progress" }]),
-    { to: "/settings", label: "Settings" },
-  ];
+const sheetLinks = (calmOn) => [
+  ...PRIMARY,
+  { to: "/play", label: "Play" },
+  { to: "/braindump", label: "Brain Dump" },
+  ...(calmOn ? [] : [{ to: "/progress", label: "Progress" }]),
+  { to: "/settings", label: "Settings" },
+];
 
 const SM_QUERY = "(min-width: 640px)"; // Tailwind's sm breakpoint
 
@@ -47,6 +47,9 @@ const Navbar = () => {
   const calm = useCalm();
   const { user, ready } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+  const lowToday = useLowCheckIn();
+  const { state: rough, update: updateRough } = useRoughDay();
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -94,7 +97,14 @@ const Navbar = () => {
           aria-controls="mobile-nav"
           className="sm:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-full text-(--nav-text) hover:pill cursor-pointer"
         >
-          <svg viewBox="0 0 20 14" className="w-5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg
+            viewBox="0 0 20 14"
+            className="w-5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
             <path d="M1 1h18M1 7h18M1 13h18" />
           </svg>
         </button>
@@ -157,12 +167,25 @@ const Navbar = () => {
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          {/* after a low energy/mood check-in: start the rough-day ladder
+              (Today's goals on My Hub), from any page */}
+          {lowToday && !rough.on && (
+            <button
+              type="button"
+              onClick={() => {
+                updateRough({ on: true });
+                if (location.pathname !== "/hub") navigate("/hub");
+              }}
+              title="Low day? Start with small, easy steps"
+              className="calm-chip rounded-full px-3 py-1 text-sm cursor-pointer"
+            >
+              Start small
+            </button>
+          )}
           {/* calm-mode switch, always reachable. the label is a <label> for
               the switch, so clicking the words flips it too */}
           <label className="calm-chip rounded-full px-3 py-1 flex items-center gap-2 cursor-pointer">
-            <span className="text-sm hidden sm:inline">
-              Calm Mode
-            </span>
+            <span className="text-sm hidden sm:inline">Calm Mode</span>
             <Toggle
               on={calm.on}
               onToggle={() => calm.setOn(!calm.on)}
@@ -253,7 +276,14 @@ const Navbar = () => {
               aria-label="Close menu"
               className="w-10 h-10 flex items-center justify-center rounded-full text-main hover:pill cursor-pointer"
             >
-              <svg viewBox="0 0 14 14" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <svg
+                viewBox="0 0 14 14"
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
                 <path d="M1 1l12 12M13 1L1 13" />
               </svg>
             </button>

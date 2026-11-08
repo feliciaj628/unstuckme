@@ -9,6 +9,8 @@ export function todayLabel() {
 }
 
 export const CATEGORY_EMOJIS = {
+  // rough-day ladder wins (utils/roughDay); not a pickable category
+  Care: "🌱",
   Work: "💼",
   Health: "🏃",
   Home: "🏠",

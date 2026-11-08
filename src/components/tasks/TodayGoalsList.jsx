@@ -10,6 +10,8 @@ import { roundsOf } from "../../utils/taskLog";
 import Popover from "../ui/Popover";
 import { useCategories } from "../../providers/categories";
 import { useToday } from "../../utils/useToday";
+import { useRoughDay } from "../../utils/roughDay";
+import RoughDay from "../hub/RoughDay";
 
 // view settings popover - rendered in the widget header via Hub's actions slot
 export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
@@ -175,28 +177,63 @@ export default function TodayGoalsList({
     .sort((a, b) => a.deferredUntil.localeCompare(b.deferredUntil));
   const upcomingCollapsed = collapsedCategories["section-upcoming"];
 
+  // rough day (utils/roughDay): while it's on, the ladder leads and the full
+  // list folds away until it's unfolded
+  const { state: rough, update: updateRough } = useRoughDay();
+  const listFolded = rough.on && !rough.showList;
+  const openCount = todayTasks.filter((t) => !t.done).length;
+
   // body only - SortableWidget draws the card + header around this
   return (
     <div>
-      <GoalAddBar
-        onAdd={addGoal}
-        pinArmed={pinArmed}
-        onPinChange={onPinChange}
-        inputRef={addInputRef}
-        projects={projects}
-        onAddFromProject={addFromProject}
-        inTodayOf={inTodayOf}
-      />
-      <TodayGoals
-        tasks={todayTasks}
-        layout={layout}
-        groupBy={groupBy}
-        onReorder={reorderGoals}
-        {...sharedProps}
-      />
-      <CompletedGoals tasks={tasks} {...sharedProps} />
+      {/* the ladder, once started (navbar "Start small", after a low check-in) */}
+      {rough.on && (
+        <RoughDay
+          state={rough}
+          update={updateRough}
+          tasks={todayTasks}
+          confirmComplete={confirmComplete}
+          addGoal={addGoal}
+          setProgress={setProgress}
+        />
+      )}
+      {rough.on && (
+        <button
+          type="button"
+          onClick={() => updateRough({ showList: !rough.showList })}
+          aria-expanded={!listFolded}
+          className="flex items-center gap-2 font-semibold text-xs text-soft uppercase tracking-wide mb-3 cursor-pointer"
+        >
+          <Chevron open={!listFolded} />
+          Your full list
+          <span className="text-faint font-normal normal-case tracking-normal">
+            ({openCount})
+          </span>
+        </button>
+      )}
+      {!listFolded && (
+        <>
+          <GoalAddBar
+            onAdd={addGoal}
+            pinArmed={pinArmed}
+            onPinChange={onPinChange}
+            inputRef={addInputRef}
+            projects={projects}
+            onAddFromProject={addFromProject}
+            inTodayOf={inTodayOf}
+          />
+          <TodayGoals
+            tasks={todayTasks}
+            layout={layout}
+            groupBy={groupBy}
+            onReorder={reorderGoals}
+            {...sharedProps}
+          />
+          <CompletedGoals tasks={tasks} {...sharedProps} />
+        </>
+      )}
 
-      {upcomingTasks.length > 0 && (
+      {!listFolded && upcomingTasks.length > 0 && (
         <div className="mt-6">
           <button
             onClick={() => toggleCategory("section-upcoming")}

@@ -7,14 +7,15 @@ const KEEP_DAYS = 60;
 // levels describe how much the migraine is affecting the day, not pain:
 // migraines aren't always headaches
 export const MIGRAINE_LEVELS = [
-  { id: "none", label: "None", note: "No migraine today." },
-  { id: "mild", label: "Mild", note: "Go gently. Take breaks when you need them." },
-  { id: "moderate", label: "Moderate", note: "Keep it light. One small thing is plenty." },
-  { id: "severe", label: "Severe", note: "Rest comes first. Your tasks can wait." },
+  { id: "none", label: "None" },
+  { id: "mild", label: "Mild" },
+  { id: "moderate", label: "Moderate" },
+  { id: "severe", label: "Severe" },
 ];
 
 export const MIGRAINE_SYMPTOMS = [
-  { id: "pain", label: "Head pain" },
+  { id: "pain", label: "Headache" },
+  { id: "neck", label: "Neck pain" },
   { id: "nausea", label: "Nausea" },
   { id: "light", label: "Light sensitivity" },
   { id: "sound", label: "Sound sensitivity" },

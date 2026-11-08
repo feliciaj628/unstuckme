@@ -5,6 +5,7 @@ import { localDateKey } from "../../../utils/dates";
 
 // hover-revealed actions; hover keeps them visible while the popover is open.
 // nestTargets/onNest: offer "Make subtask of…" (projects only);
+// sections/onSection: offer "Move to section…" (projects with sections);
 // onPromote: offer "Make its own task" on a subtask;
 // onUncomplete: offer "Mark not done" on a finished task
 export default function RowMenu({
@@ -16,10 +17,14 @@ export default function RowMenu({
   inToday = false,
   nestTargets = [],
   onNest,
+  sections = [],
+  onSection,
   onPromote,
   onUncomplete,
+  // projects: the edit form offers a due date
+  showDue = false,
 }) {
-  const [view, setView] = useState("menu"); // menu | edit | defer | nest
+  const [view, setView] = useState("menu"); // menu | edit | defer | nest | section
 
   const offset = (days) => {
     const d = new Date();
@@ -67,6 +72,7 @@ export default function RowMenu({
           <TaskForm
             task={task}
             submitLabel="Save"
+            showDue={showDue}
             onCancel={() => setView("menu")}
             onSubmit={(changes) => {
               updateTask(task.id, changes);
@@ -99,6 +105,40 @@ export default function RowMenu({
                 Its subtasks come along too.
               </p>
             )}
+            <button
+              type="button"
+              className="text-left px-2 py-1.5 text-xs rounded text-soft hover:text-main cursor-pointer mt-1"
+              onClick={() => setView("menu")}
+            >
+              ← Back
+            </button>
+          </div>
+        ) : view === "section" ? (
+          <div className="flex flex-col">
+            <p className="text-xs font-semibold text-faint uppercase px-2 pb-1">
+              Move to section
+            </p>
+            <div className="flex flex-col max-h-60 overflow-y-auto">
+              {[null, ...sections].map((name) => {
+                const current = (task.section || null) === name;
+                return (
+                  <button
+                    key={name ?? "-"}
+                    type="button"
+                    className={`text-left px-2 py-1.5 text-sm rounded cursor-pointer truncate ${
+                      current ? "pill font-semibold text-main" : "hover:pill"
+                    }`}
+                    onClick={() => {
+                      close();
+                      if (!current) onSection(task.id, name);
+                    }}
+                  >
+                    {current ? "✓ " : ""}
+                    {name ?? "No section"}
+                  </button>
+                );
+              })}
+            </div>
             <button
               type="button"
               className="text-left px-2 py-1.5 text-xs rounded text-soft hover:text-main cursor-pointer mt-1"
@@ -176,6 +216,15 @@ export default function RowMenu({
                 onClick={() => setView("nest")}
               >
                 ↳ Make subtask of…
+              </button>
+            )}
+            {onSection && !task.done && sections.length > 0 && (
+              <button
+                type="button"
+                className="text-left px-2 py-1.5 text-sm rounded hover:pill cursor-pointer"
+                onClick={() => setView("section")}
+              >
+                ▤ Move to section…
               </button>
             )}
             {onPromote && (

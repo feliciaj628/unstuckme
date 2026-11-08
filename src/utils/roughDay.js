@@ -1,0 +1,143 @@
+import { useSyncExternalStore } from "react";
+import { createStore } from "./localStore";
+import { localDateKey } from "./dates";
+import { useToday } from "./useToday";
+import { CHECKIN_EVENT, loadTodayEnergy } from "./energy";
+import { loadTodayMood } from "./mood";
+
+// "Rough day": a warm-up ladder at the top of Today's goals for exhausted or
+// burnt-out days. it starts with basic care (water, food, teeth), then a tiny
+// reset, then one small real goal, and each step counts as a win ("Care" in
+// done today, the week and Progress). today's state lives in localStorage
+// (so settings sync carries it); a new day starts blank
+
+// category the ladder's wins are counted under (🌱, utils/TaskConstants)
+export const CARE_CATEGORY = "Care";
+
+// stages are shown one at a time; any number of steps (even none) is fine
+export const ROUGH_STAGES = [
+  {
+    id: "basics",
+    title: "Basics",
+    steps: [
+      { id: "water", text: "Drink water" },
+      { id: "coffee", text: "Drink coffee" },
+      { id: "eat", text: "Eat something" },
+      { id: "meds", text: "Take meds" },
+      { id: "teeth", text: "Brush your teeth" },
+      { id: "wash", text: "Wash your face" },
+      { id: "clothes", text: "Fresh clothes" },
+    ],
+  },
+  {
+    id: "reset",
+    title: "Reset",
+    steps: [
+      { id: "air", text: "Get some fresh air" },
+      { id: "five", text: "Put away 3 things" },
+      { id: "surface", text: "Clear one surface" },
+      { id: "bed", text: "Make your bed" },
+      { id: "tabs", text: "Close old tabs" },
+      { id: "notifs", text: "Clear notifications" },
+    ],
+  },
+  {
+    id: "setup",
+    title: "Set up",
+    steps: [
+      { id: "music", text: "Put on study music" },
+      { id: "timer", text: "Set a timer" },
+      { id: "light", text: "Get the lighting right" },
+      { id: "phone", text: "Put your phone out of reach" },
+      { id: "drink", text: "Get a drink nearby" },
+      { id: "comfy", text: "Get comfy (blanket, sweater)" },
+    ],
+  },
+  { id: "thing", title: "One small thing" },
+];
+
+const STATE_KEY = "roughDay";
+
+const parseState = (raw) => {
+  try {
+    const saved = JSON.parse(raw);
+    return saved && typeof saved === "object" ? saved : null;
+  } catch {
+    return null;
+  }
+};
+const stateStore = createStore(STATE_KEY, parseState);
+
+// today's blank state. done: { stepId: completedAt } (the time is what
+// undoing a step takes back off the week);
+// thingId: the goal checked off as the "one small real thing" (that ends
+// the rough day, as does End); tinyId: a 2-minute version
+// written for it; showList: the full list unfolded
+const blank = (date) => ({
+  date,
+  on: false,
+  done: {},
+  thingId: null,
+  tinyId: null,
+  showList: false,
+  // the ladder stage being shown (one at a time, RoughDay's pager)
+  page: 0,
+});
+
+export function useRoughDay() {
+  const todayKey = localDateKey(useToday());
+  const saved = useSyncExternalStore(stateStore.subscribe, stateStore.read);
+  // yesterday's ladder doesn't carry over
+  const state =
+    saved?.date === todayKey
+      ? { ...blank(todayKey), ...saved }
+      : blank(todayKey);
+  const update = (changes) => stateStore.write({ ...state, ...changes });
+  return { state, update };
+}
+
+// a low energy or mood check-in today: Today's goals then offers the
+// ladder. re-reads when the stats bar saves a check-in (CHECKIN_EVENT)
+const LOW_ENERGY = ["empty", "low"];
+const LOW_MOOD = ["awful", "low"];
+const isLowToday = () =>
+  LOW_ENERGY.includes(loadTodayEnergy()?.id) ||
+  LOW_MOOD.includes(loadTodayMood()?.id);
+const subscribeCheckIn = (listener) => {
+  window.addEventListener(CHECKIN_EVENT, listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    window.removeEventListener(CHECKIN_EVENT, listener);
+    window.removeEventListener("storage", listener);
+  };
+};
+export function useLowCheckIn() {
+  useToday(); // a new day re-reads (yesterday's answer no longer counts)
+  return useSyncExternalStore(subscribeCheckIn, isLowToday);
+}
+
+const DIFFICULTY_RANK = { Easy: 0, "": 1, Medium: 2, Hard: 3 };
+
+// "30 min", "1h", "1.5 hours" -> minutes; unknown sorts after known
+function estimateMinutes(text) {
+  const m = /(\d+(?:\.\d+)?)\s*(h|hr|hour|m|min)?/i.exec(text || "");
+  if (!m) return Infinity;
+  const n = Number(m[1]);
+  return /^h/i.test(m[2] || "") ? n * 60 : n;
+}
+
+// open goals, easiest first: by difficulty, then time estimate, then list
+// order (a stable sort)
+export function easiestFirst(tasks) {
+  return tasks
+    .filter((t) => !t.done)
+    .map((t, i) => ({ t, i }))
+    .sort(
+      (a, b) =>
+        (DIFFICULTY_RANK[a.t.difficulty || ""] ?? 1) -
+          (DIFFICULTY_RANK[b.t.difficulty || ""] ?? 1) ||
+        estimateMinutes(a.t.timeEstimate) - estimateMinutes(b.t.timeEstimate) ||
+        a.i - b.i,
+    )
+    .map(({ t }) => t);
+}
