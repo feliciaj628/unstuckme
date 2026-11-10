@@ -1,53 +1,40 @@
 import { CALM_OPTIONS } from "../../lib/themes";
-import { useCalm, calmFlag } from "../../providers/calm";
+import { useCalm } from "../../providers/calm";
 import Toggle from "../ui/Toggle";
 import Section from "./Section";
+import { SettingsGroup, SettingRow } from "./SettingsGroup";
 
 export default function CalmSection({ open, onToggle }) {
   const calm = useCalm();
   return (
-    <Section
-      title="Calm mode"
-      desc="A quieter, simpler app: fewer things on screen, less motion."
-      open={open}
-      onToggle={onToggle}
-    >
-      <div className="flex items-center justify-between pill rounded-lg px-4 py-3 mb-3">
-        <div>
-          <p className="font-bold text-sm text-main">Calm mode</p>
-          <p className="text-xs text-soft">
-            Everything below turns on at once. Toggle options to fine-tune. My
-            Hub keeps a separate layout for Calm Mode: turn it on, then use
-            Customize on My Hub.
-          </p>
-        </div>
-        <Toggle
-          on={calm.on}
-          onToggle={() => calm.setOn(!calm.on)}
-          aria-label="Calm mode"
-        />
-      </div>
+    <Section title="Calm mode" icon="calm" open={open} onToggle={onToggle}>
+      <p className="text-xs text-soft mb-3">
+        Pick what Calm mode changes. Turn it on or off with the switch in the
+        top right. My Hub keeps a separate layout for Calm mode: turn it on,
+        then use Customize on My Hub.
+      </p>
 
-      {calm.on && (
-        <div className="flex flex-col gap-2">
-          {CALM_OPTIONS.map((opt) => (
-            <div
+      {/* options stay editable while calm mode is off: each switch shows
+          what turns on with it (unset defaults to on), not what's active */}
+      <SettingsGroup>
+        {CALM_OPTIONS.map((opt) => {
+          const picked = calm.options?.[opt.id] !== false;
+          return (
+            <SettingRow
               key={opt.id}
-              className="flex items-center justify-between px-4 py-2"
-            >
-              <div>
-                <p className="text-sm text-main">{opt.label}</p>
-                <p className="text-xs text-soft">{opt.desc}</p>
-              </div>
-              <Toggle
-                on={calmFlag(calm, opt.id)}
-                onToggle={() => calm.setOption(opt.id, !calmFlag(calm, opt.id))}
-                aria-label={opt.label}
-              />
-            </div>
-          ))}
-        </div>
-      )}
+              title={opt.label}
+              desc={opt.desc}
+              control={
+                <Toggle
+                  on={picked}
+                  onToggle={() => calm.setOption(opt.id, !picked)}
+                  aria-label={opt.label}
+                />
+              }
+            />
+          );
+        })}
+      </SettingsGroup>
     </Section>
   );
 }

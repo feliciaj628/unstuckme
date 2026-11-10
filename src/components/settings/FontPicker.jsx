@@ -1,19 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FONTS,
   PREMIUM_FONTS,
   TEXT_SIZES,
   applyFont,
   applyTextSize,
+  loadAllFontPreviews,
 } from "../../lib/themes";
+import Segmented from "./Segmented";
 
 export default function FontPicker() {
   const [font, setFont] = useState(
-    () => document.documentElement.dataset.font || "fun",
+    () => document.documentElement.dataset.font || "elegant",
   );
   const [textSize, setTextSize] = useState(
     () => document.documentElement.dataset.textSize || "default",
   );
+
+  // the cards preview every font; fetch them once the picker shows
+  useEffect(() => {
+    loadAllFontPreviews();
+  }, []);
 
   const pickFont = (id) => {
     setFont(id);
@@ -26,30 +33,12 @@ export default function FontPicker() {
 
   return (
     <>
-      <div className="card p-3 flex flex-wrap items-center gap-3 mb-4">
-        <span className="text-xs font-semibold text-soft uppercase tracking-wide shrink-0">
-          Text size
-        </span>
-        <div className="flex gap-2 flex-1" role="radiogroup" aria-label="Text size">
-          {TEXT_SIZES.map((s) => {
-            const active = textSize === s.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => pickTextSize(s.id)}
-                className={`flex-1 py-1.5 rounded-lg text-sm whitespace-nowrap transition-all ${
-                  active ? "button" : "pill pill-hover text-soft"
-                }`}
-              >
-                {s.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <Segmented
+        label="Text size"
+        options={TEXT_SIZES}
+        value={textSize}
+        onChange={pickTextSize}
+      />
       {[
         ["free", FONTS.filter((f) => !PREMIUM_FONTS.includes(f.id))],
         ["premium", FONTS.filter((f) => PREMIUM_FONTS.includes(f.id))],

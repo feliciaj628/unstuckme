@@ -33,50 +33,35 @@
   --title-style: normal;
 }
 
-[data-theme="ocean"] {
-  --bg: #88b0ec;
-  --card-tint: rgb(219 234 254);
-  --card-alpha: 0.5;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.7);
-  --pill-hover: rgb(255 255 255 / 0.92);
-  --panel-bg: rgb(255 255 255 / 0.88);
-  --chip-bg: rgb(243 244 246 / 0.85);
-  --field-border: #bfdbfe;
-  --text-main: #334155;
-  --text-soft: #374151;
-  --text-faint: #64748b;
-  --overlay-bg: rgb(243 244 246 / 0.75);
-  --nav-active: #4f4496;
-  --nav-text: #29374a;
-  --btn-base: #5d52a2;
-}
-
-/* sky blue titles: the white title's edge and glow come from a deep sky
-   blue instead of the purple button color, at about half the strength; the
-   purple rim read as heavy against the blue sky. still enough outline for
-   the white title to hold up. faded is excluded: it switches to a dark
-   title with a white edge, which the shared rules already handle. */
-[data-theme="ocean"]:not([data-variant="faded"]) .page-title-text {
-  --sky-edge: #3f6fb8;
-  background-image: linear-gradient(
-    180deg,
-    var(--title-text) 30%,
-    color-mix(in oklch, var(--title-text) 80%, var(--sky-edge)) 100%
-  );
-  filter:
-    drop-shadow(0 0 1px color-mix(in oklch, color-mix(in oklch, var(--sky-edge) 70%, black) 35%, transparent))
-    drop-shadow(0 2px 0 color-mix(in oklch, color-mix(in oklch, var(--sky-edge) 70%, black) 40%, transparent))
-    drop-shadow(0 6px 14px color-mix(in oklch, var(--sky-edge) 25%, transparent));
-}
-/* Sky Blue page titles need a light edge in Balanced and Vivid. */
-[data-theme="ocean"][data-variant="balanced"] .page-title-text,
-[data-theme="ocean"][data-variant="vivid"] .page-title-text {
-  filter:
-    drop-shadow(0 0 2px rgb(255 255 255 / 0.9))
-    drop-shadow(0 2px 0 rgb(255 255 255 / 0.75))
-    drop-shadow(0 6px 14px rgb(255 255 255 / 0.25));
+/* sky blue (remade): an airy morning sky, warm paper cards, cobalt accent;
+   Hub cards get a faint sky wash across the top and cobalt section titles.
+   :root raises it above the shared [data-theme] derivations below, which
+   would reset --bg-1/--card-alpha */
+:root[data-theme="ocean"] {
+  --bg: #a9cbf2;
+  --bg-1: #e6f1ff;
+  --bg-3: #85b3ea;
+  --card-tint: rgb(255 252 246);
+  /* a smidge see-through, so the sky shows faintly behind every card */
+  --card-alpha: 0.66;
+  --card-border: #ffffff;
+  --hub-border: #ffffff;
+  --pill-bg: rgb(255 255 255 / 0.78);
+  --pill-hover: rgb(255 255 255 / 0.96);
+  /* menus and pop-ups are see-through too, with a blur behind (below) */
+  --panel-bg: rgb(255 253 249 / 0.72);
+  --chip-bg: rgb(233 241 252 / 0.92);
+  --field-border: #bcd3ef;
+  --text-main: #1f2e45;
+  --text-soft: #2c3d57;
+  --text-faint: #56677f;
+  --overlay-bg: rgb(233 241 252 / 0.78);
+  --nav-active: #2858a8;
+  --nav-text: #1f2e45;
+  --btn-base: #2f62b8;
+  --shadow-tint: #2b4a7a;
+  --hub-wash: linear-gradient(180deg, rgb(120 170 235 / 0.16), transparent 72px);
+  --widget-title: #2858a8;
 }
 
 /* page subtitles: body-size text straight on the sky. on light-sky themes a
@@ -86,11 +71,11 @@
    and outlined). dark themes keep the default light title colour.
    snowfall/gingerbread/candycane stay on --text-main: their --bg is a
    single stop of a multi-stop sky, so the oklch derivation below misses. */
-:is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"], [data-theme="snowfall"], [data-theme="gingerbread"], [data-theme="candycane"]) {
+:is([data-theme="ocean"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="periwinkle"], [data-theme="frost"], [data-theme="snowfall"], [data-theme="gingerbread"], [data-theme="candycane"]) {
   --subtitle-ink: var(--text-main);
 }
 @supports (color: oklch(from red 0.3 c h)) {
-  :is([data-theme="ocean"], [data-theme="wisteria"], [data-theme="sakura"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="frost"], [data-theme="meadow"]) {
+  :is([data-theme="ocean"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="periwinkle"], [data-theme="frost"]) {
     --subtitle-ink: oklch(from var(--bg) 0.26 calc(c * 0.9) h);
   }
 }
@@ -135,6 +120,50 @@
   --warn: #854d0e;
   --warn-bg: rgb(254 243 199 / 0.9);
   --warn-border: #f2c94c;
+  /* a tint across the top of Hub cards; none unless a theme sets one */
+  --hub-wash: linear-gradient(transparent, transparent);
+  /* raised-card depth: a bevel (lit top edge, shaded bottom edge) over a
+     layered shadow - tight contact shadows close in, a long soft one
+     further out - so cards read as slabs lifted off the page. the Hub's
+     widgets sit a little higher; the joined Hub block casts the outer part
+     only (its cards are flat inside it) */
+  --card-bevel:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 color-mix(in srgb, var(--shadow-tint) 16%, transparent);
+  --card-lift:
+    0 1px 2px color-mix(in srgb, var(--shadow-tint) 14%, transparent),
+    0 3px 6px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
+    0 10px 20px color-mix(in srgb, var(--shadow-tint) 12%, transparent),
+    0 24px 48px color-mix(in srgb, var(--shadow-tint) 18%, transparent);
+  --hub-lift:
+    0 1px 2px color-mix(in srgb, var(--shadow-tint) 16%, transparent),
+    0 4px 8px color-mix(in srgb, var(--shadow-tint) 12%, transparent),
+    0 14px 28px color-mix(in srgb, var(--shadow-tint) 16%, transparent),
+    0 32px 64px color-mix(in srgb, var(--shadow-tint) 24%, transparent);
+  --card-elevation: var(--card-bevel), var(--card-lift);
+  --hub-elevation: var(--card-bevel), var(--hub-lift);
+}
+
+/* dark themes: depth from a deepened shade of the page color instead of
+   black, and a dimmer bevel. black reads as a dark smear under the widgets
+   on the lighter dark themes (dusk, nebula, moonlit); the tinted shade keeps
+   the theme's hue, with a moderate outer layer so cards still lift */
+[data-dark] {
+  --dark-shade: oklch(from var(--bg) calc(l * 0.45) c h);
+  /* shine: a bright top rim line and a soft glow just under it, fading
+     out by ~10px, over a faint shaded bottom edge */
+  --card-bevel:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 10px 14px -12px rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 color-mix(in srgb, var(--dark-shade) 30%, transparent);
+  --card-lift:
+    0 1px 2px color-mix(in srgb, var(--dark-shade) 22%, transparent),
+    0 4px 10px color-mix(in srgb, var(--dark-shade) 13%, transparent),
+    0 12px 26px color-mix(in srgb, var(--dark-shade) 9%, transparent);
+  --hub-lift:
+    0 1px 2px color-mix(in srgb, var(--dark-shade) 24%, transparent),
+    0 4px 10px color-mix(in srgb, var(--dark-shade) 15%, transparent),
+    0 14px 32px color-mix(in srgb, var(--dark-shade) 11%, transparent);
 }
 
 /* dark themes (data-dark, set by applyTheme): light status ink */
@@ -200,6 +229,9 @@
 :root {
   scrollbar-width: thin;
   scrollbar-color: var(--field-border) transparent;
+  /* always reserve the scrollbar's space, so the page doesn't jump sideways
+     when it grows long enough to scroll (e.g. opening a Settings section) */
+  scrollbar-gutter: stable;
 }
 ::-webkit-scrollbar {
   width: 10px;
@@ -244,15 +276,14 @@ html[data-text-size="xl"] {
   font-size: 125%;
 }
 
-[data-font="fun"] {
-  --font-title: "Chewy", system-ui;
-  --font-body: "Nunito", system-ui, sans-serif;
-  --title-weight: 400;
-  --title-tracking: 0.02em;
-  --title-style: normal;
+/* each option starts unadjusted, so previews nested in another font's page
+   don't inherit its adjust */
+[data-font] {
+  --title-size-adjust: none;
 }
 
-[data-font="playful"] {
+/* friendly: soft rounded titles, a warm rounded body */
+[data-font="friendly"] {
   --font-title: "Fredoka", system-ui;
   --font-body: "Nunito", system-ui, sans-serif;
   --title-weight: 600;
@@ -260,11 +291,12 @@ html[data-text-size="xl"] {
   --title-style: normal;
 }
 
-[data-font="modern"] {
+/* bold: chunky characterful grotesk; tight tracking keeps it compact */
+[data-font="bold"] {
   --font-title: "Bricolage Grotesque", system-ui;
   --font-body: "Inter", system-ui, sans-serif;
-  --title-weight: 700;
-  --title-tracking: -0.025em;
+  --title-weight: 800;
+  --title-tracking: -0.03em;
   --title-style: normal;
 }
 
@@ -276,12 +308,13 @@ html[data-text-size="xl"] {
   --title-style: normal;
 }
 
-[data-font="rounded"] {
-  --font-title: "Quicksand", system-ui;
-  --font-body: "DM Sans", system-ui, sans-serif;
+[data-font="calm"] {
+  --font-title: "Comfortaa", system-ui;
+  --font-body: "Lexend", system-ui, sans-serif;
   --title-weight: 700;
   --title-tracking: -0.01em;
   --title-style: normal;
+  --title-size-adjust: 0.44;
 }
 
 /* script: flowing connected cursive for titles only - body stays a clean
@@ -295,20 +328,23 @@ html[data-text-size="xl"] {
   --title-style: normal;
 }
 
+/* notebook: casual marker handwriting for titles; its letters run small,
+   so the size adjust brings them up to the other faces */
+[data-font="notebook"] {
+  --font-title: "Caveat", cursive;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: 0;
+  --title-style: normal;
+  --title-size-adjust: 0.5;
+}
+
 [data-font="regal"] {
   --font-title: "Cinzel", Georgia, serif;
   --font-body: "Manrope", system-ui, sans-serif;
   --title-weight: 700;
   --title-tracking: 0.06em;
   --title-style: normal;
-}
-
-[data-font="novel"] {
-  --font-title: "Lora", Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --title-weight: 600;
-  --title-tracking: 0;
-  --title-style: italic;
 }
 
 [data-font="luxe"] {
@@ -319,115 +355,110 @@ html[data-text-size="xl"] {
   --title-style: normal;
 }
 
-[data-theme="wisteria"] {
-  --bg: #a883c9;
-  --card-tint: rgb(232 222 244);
-  --card-alpha: 0.5;
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.7);
-  --pill-hover: rgb(255 255 255 / 0.92);
-  --panel-bg: rgb(255 255 255 / 0.88);
-  --chip-bg: rgb(245 240 252 / 0.9);
-  --field-border: #cdb8e8;
-  --text-main: #3e3552;
-  --text-soft: #433a5e;
-  --text-faint: #635783;
-  --overlay-bg: rgb(245 240 252 / 0.8);
-  --nav-active: #6a4bab;
-  --nav-text: #1e152f;
-  --btn-base: #6a4bab;
+/* storybook: delicate old-style serif, fairytale tone */
+[data-font="storybook"] {
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: 0;
+  --title-style: normal;
 }
 
-[data-theme="sakura"] {
-  --bg: #dd8fbd;
-  --card-tint: rgb(246 224 240);
-  --card-alpha: 0.5;
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.7);
-  --pill-hover: rgb(255 255 255 / 0.92);
-  --panel-bg: rgb(255 255 255 / 0.88);
-  --chip-bg: rgb(252 242 243 / 0.9);
-  --field-border: #e2a8d4;
-  --text-main: #59353b;
-  --text-soft: #603940;
-  --text-faint: #845e66;
-  --overlay-bg: rgb(252 242 243 / 0.8);
-  --nav-active: #983971;
-  --nav-text: #48262c;
-  --btn-base: #983971;
-}
-
+/* matcha (remade): a soft sage morning, cream paper cards, deep tea-green
+   accent; same Hub wash as sky blue */
 [data-theme="matcha"] {
-  --bg: #8fb87a;
-  --card-tint: rgb(226 238 218);
-  --card-alpha: 0.5;
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.7);
-  --pill-hover: rgb(255 255 255 / 0.92);
-  --panel-bg: rgb(255 255 255 / 0.88);
-  --chip-bg: rgb(242 248 234 / 0.9);
-  --field-border: #aecd97;
-  --text-main: #3d4a2f;
-  --text-soft: #414f32;
-  --text-faint: #66755a;
-  --overlay-bg: rgb(242 248 234 / 0.8);
-  --nav-active: #2c6a2e;
-  --nav-text: #2e3a20;
-  --btn-base: #2c6a2e;
+  --bg: #c4dbb0;
+  --bg-1: #f2f6e8;
+  --bg-3: #9fc28c;
+  --card-tint: rgb(253 251 242);
+  --card-alpha: 0.68;
+  --card-border: #fffffb;
+  --hub-border: #fffffb;
+  --pill-bg: rgb(255 255 250 / 0.78);
+  --pill-hover: rgb(255 255 250 / 0.96);
+  --panel-bg: rgb(254 253 247 / 0.72);
+  --chip-bg: rgb(236 243 224 / 0.92);
+  --field-border: #c3d8ac;
+  --text-main: #2b3a24;
+  --text-soft: #34452b;
+  --text-faint: #5b6b4f;
+  --overlay-bg: rgb(240 245 230 / 0.78);
+  --nav-active: #3d7535;
+  --nav-text: #2b3a24;
+  --btn-base: #3f7a38;
+  --shadow-tint: #3a5530;
+  --hub-wash: linear-gradient(180deg, rgb(150 195 115 / 0.18), transparent 72px);
+  --widget-title: #3d7535;
 }
 
-
-/* lavender: lilac-field sky, heather cards, plum accent - one family from
-   bloom to stem instead of the old green accent */
+/* lavender (remade): a lilac-field morning, white paper cards, plum
+   accent; same Hub wash as sky blue, in lilac */
 [data-theme="lavender"] {
-  --bg: #b9a6e0;
-  --bg-1: #ebe3f7;
-  --bg-3: #a894d6;
-  --card-tint: rgb(245 240 252);
-  --card-alpha: 0.55;
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.7);
-  --pill-hover: rgb(255 255 255 / 0.92);
-  --panel-bg: rgb(250 247 254 / 0.92);
-  --chip-bg: rgb(243 236 251 / 0.9);
-  --field-border: #c9b6ea;
-  --text-main: #3a2f4f;
-  --text-soft: #473a60;
-  --text-faint: #6c5f88;
-  --overlay-bg: rgb(246 242 252 / 0.8);
-  --nav-active: #7b3f8c;
-  --nav-text: #342a48;
-  --btn-base: #7b3f8c;
-  /* shadows in dusky violet */
+  --bg: #cbbbee;
+  --bg-1: #f4effd;
+  --bg-3: #a993dc;
+  --card-tint: rgb(255 252 255);
+  --card-alpha: 0.67;
+  --card-border: #ffffff;
+  --hub-border: #ffffff;
+  --pill-bg: rgb(255 255 255 / 0.78);
+  --pill-hover: rgb(255 255 255 / 0.96);
+  --panel-bg: rgb(254 252 255 / 0.72);
+  --chip-bg: rgb(243 237 252 / 0.92);
+  --field-border: #d2c2ee;
+  --text-main: #33284a;
+  --text-soft: #3f3358;
+  --text-faint: #66597f;
+  --overlay-bg: rgb(244 239 252 / 0.78);
+  --nav-active: #74399a;
+  --nav-text: #33284a;
+  --btn-base: #7a3f9c;
   --shadow-tint: #3b2656;
+  --hub-wash: linear-gradient(180deg, rgb(180 150 230 / 0.16), transparent 72px);
+  --widget-title: #6e3a94;
 }
 
-/* periwinkle: blue-violet dusk-flower sky, pale-iris cards, deep indigo
-   accent (was brick red, which clashed with the blue). light enough for
-   dark-ink titles with a white edge */
+/* periwinkle (remade): a blue-violet dusk-flower sky, cool white paper
+   cards, deep indigo accent; same Hub wash, in periwinkle */
 [data-theme="periwinkle"] {
-  --bg: #aab4f2;
-  --bg-1: #e6e9fd;
-  --bg-3: #97a1ea;
-  --card-tint: rgb(243 245 255);
-  --card-alpha: 0.6;
-  --card-border: rgb(255 255 255 / 0.9);
-  --pill-bg: rgb(255 255 255 / 0.75);
-  --pill-hover: rgb(255 255 255 / 0.95);
-  --panel-bg: rgb(248 249 255 / 0.93);
-  --chip-bg: rgb(238 241 255 / 0.9);
-  --field-border: #bcc5f5;
-  --text-main: #262c52;
-  --text-soft: #333a63;
-  --text-faint: #575f8c;
-  --overlay-bg: rgb(240 243 253 / 0.8);
+  --bg: #b6c0f5;
+  --bg-1: #eef0fe;
+  --bg-3: #909ce9;
+  --card-tint: rgb(253 253 255);
+  --card-alpha: 0.67;
+  --card-border: #ffffff;
+  --hub-border: #ffffff;
+  --pill-bg: rgb(255 255 255 / 0.78);
+  --pill-hover: rgb(255 255 255 / 0.96);
+  --panel-bg: rgb(252 252 255 / 0.72);
+  --chip-bg: rgb(236 239 255 / 0.92);
+  --field-border: #c3cbf5;
+  --text-main: #232a52;
+  --text-soft: #2f3762;
+  --text-faint: #545d8a;
+  --overlay-bg: rgb(238 241 254 / 0.78);
   --nav-active: #3a47b0;
-  --nav-text: #262c52;
-  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
+  --nav-text: #232a52;
   --btn-base: #3f4cb5;
   --shadow-tint: #262c60;
+  --hub-wash: linear-gradient(180deg, rgb(135 150 238 / 0.16), transparent 72px);
+  --widget-title: #3a47b0;
 }
+
+/* the remade classics: paper cards in every variant (the variant rules
+   would otherwise thin them back to glass). titles use the shared style:
+   dark theme-tinted ink with a white sticker edge, like frost */
+:is([data-theme="ocean"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="periwinkle"])[data-variant] {
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* their see-through menus and pop-ups get a soft blur behind, so text
+   stays readable over whatever is underneath */
+:is([data-theme="ocean"], [data-theme="matcha"], [data-theme="lavender"], [data-theme="periwinkle"]) .panel {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 
 
 [data-theme="constellations"] {
@@ -766,7 +797,7 @@ html[data-text-size="xl"] {
 
 /* blossom: cherry trees in spring - petal-white sky blushing pink toward the
    bottom, cream-pink cards, deep cherry-rose accent (dark bark-plum ink).
-   softer and whiter than bubblegum. ::before
+   softer and whiter than most pinks. ::before
    scatters a few soft blooms in the corners. */
 [data-theme="blossom"] {
   --bg: #f6d3e1;
@@ -836,54 +867,37 @@ html[data-text-size="xl"] {
   --bg: #a8c4d8;
   --btn-base: #6397ba;
 }
-[data-theme="meadow"] {
-  --bg: #a8cc92;
-  --card-tint: rgb(246 250 240);
-  --card-alpha: 0.6;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(170 210 140 / 0.75);
-  --pill-bg: rgb(246 250 240 / 0.75);
-  --pill-hover: rgb(246 250 240 / 0.95);
-  --panel-bg: rgb(240 248 232 / 0.92);
-  --chip-bg: rgb(234 244 224 / 0.85);
-  --field-border: #a0c284;
-  --text-main: #33432a;
-  --text-soft: #4a5c3c;
-  --text-faint: #697d59;
-  --overlay-bg: rgb(240 248 232 / 0.8);
-  --nav-active: #4c7f3e;
-  --nav-text: #33432a;
-  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #689d59;
-}
 
 /* ---- light themes with dark-ink titles: title-base mixes the theme's text
    ink toward its accent, with a white sticker edge ---- */
 
-/* sea glass (id "lagoon"): frosted aqua sky, sea-glass cards, deep teal */
-[data-theme="lagoon"] {
-  --bg: #8fd3cf;
-  --bg-1: #e2f6f3;
-  --bg-3: #6cc1c3;
-  --card-tint: rgb(238 250 248);
-  --card-alpha: 0.6;
-  --card-border: rgb(255 255 255 / 0.85);
-  --pill-bg: rgb(255 255 255 / 0.72);
-  --pill-hover: rgb(255 255 255 / 0.94);
-  --panel-bg: rgb(246 253 252 / 0.92);
-  --chip-bg: rgb(234 249 247 / 0.9);
-  --field-border: #9fd8d3;
-  --text-main: #143c40;
-  --text-soft: #1d4a4e;
-  --text-faint: #466c6f;
-  --overlay-bg: rgb(238 250 248 / 0.8);
-  --nav-active: #0c6a70;
-  --nav-text: #143c40;
-  --title-base: color-mix(in oklch, var(--text-main) 60%, var(--nav-active));
+/* sea glass (id "seaspray"): the midpoint of the retired lagoon (the old
+   sea glass) and sea salt - misty aqua sky, pale sea-foam cards, deep teal */
+[data-theme="seaspray"] {
+  --bg: #afdfdd;
+  --bg-1: #eaf8f7;
+  --bg-3: #89cccd;
+  --card-tint: rgb(243 252 251);
+  --card-alpha: 0.62;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+  --card-border: rgb(255 255 255 / 0.86);
+  --pill-bg: rgb(250 254 254 / 0.76);
+  --pill-hover: rgb(250 254 254 / 0.95);
+  --panel-bg: rgb(246 253 253 / 0.94);
+  --chip-bg: rgb(230 246 245 / 0.9);
+  --field-border: #9fd4d1;
+  --text-main: #163c40;
+  --text-soft: #224d51;
+  --text-faint: #466a6e;
+  --overlay-bg: rgb(239 250 249 / 0.81);
+  --nav-active: #146870;
+  --nav-text: #163c40;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
   --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #00646a;
-  --shadow-tint: #0f3f44;
+  --btn-base: #0e656d;
+  --shadow-tint: #164146;
+  --bloom-1: rgb(255 255 255 / 0.3);
+  --bloom-2: rgb(160 220 218 / 0.18);
 }
 
 [data-theme="lumen"] {
@@ -931,74 +945,6 @@ html[data-text-size="xl"] {
   --title-base: #1f4a3d;
   --title-shadow: rgb(255 255 255 / 0.9);
   --btn-base: #2b6854;
-}
-
-/* rosé: a glass of rosé wine - champagne-blush page deepening to a
-   salmon-rose base, pearly cards, rose-gold rims and a deep wine accent.
-   the grown-up pink: dustier than blossom. */
-[data-theme="rose"] {
-  --bg: #eec9c3;
-  --bg-1: #fbefe9;
-  --bg-3: #e2aca6;
-  --card-tint: rgb(255 249 246);
-  --card-alpha: 0.64;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  /* rose-gold rim instead of plain white */
-  --rose-gold: #d8a48f;
-  --card-border: color-mix(in srgb, var(--rose-gold) 55%, white);
-  --pill-bg: rgb(255 249 246 / 0.8);
-  --pill-hover: rgb(255 250 248 / 0.97);
-  --panel-bg: rgb(255 249 246 / 0.95);
-  --chip-bg: rgb(250 234 230 / 0.9);
-  --field-border: #dcaaa0;
-  --text-main: #45202b;
-  --text-soft: #5c2f3a;
-  --text-faint: #80555e;
-  --overlay-bg: rgb(255 246 243 / 0.82);
-  --nav-active: #8e2945;
-  --nav-text: #45202b;
-  /* wine ink with a white sticker edge */
-  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #8e2945;
-  --shadow-tint: #5a2433;
-  /* soft champagne glow instead of a wine-colored bloom */
-  --bloom-1: rgb(255 220 200 / 0.35);
-  --bloom-2: rgb(240 170 170 / 0.18);
-}
-
-/* rose-gold accents: the title bar, button rims, focus glow */
-[data-theme="rose"] .title-accent {
-  background: linear-gradient(90deg, transparent, #ecc3ae 25%, var(--rose-gold) 75%, transparent);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--rose-gold) 55%, transparent);
-}
-
-[data-theme="rose"] .button {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--rose-gold) 70%, transparent),
-    inset 0 1px 0 rgb(255 225 215 / 0.35),
-    0 3px 8px color-mix(in srgb, var(--shadow-tint) 28%, transparent),
-    0 8px 20px color-mix(in srgb, var(--btn-bottom) 25%, transparent);
-}
-
-[data-theme="rose"] .field:focus {
-  border-color: var(--rose-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose-gold) 35%, transparent);
-}
-
-/* a few still champagne bubbles up the right side */
-[data-theme="rose"]::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: 38%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 40px 60px, rgb(255 255 255 / 0.75) 0 2px, rgb(255 240 230 / 0.35) 3px, transparent 5px) 0 0 / 173px 240px,
-    radial-gradient(circle at 110px 150px, rgb(255 255 255 / 0.65) 0 1.5px, rgb(255 240 230 / 0.3) 2.5px, transparent 4px) 0 0 / 211px 300px,
-    radial-gradient(circle at 70px 30px, rgb(255 250 245 / 0.55) 0 1px, transparent 3px) 0 0 / 131px 200px;
-  mask-image: linear-gradient(to left, black 20%, transparent);
 }
 
 /* ---- light depth themes (premium) ----
@@ -1087,33 +1033,6 @@ html[data-text-size="xl"] {
   --shadow-tint: #34305e;
   --bloom-1: rgb(255 255 255 / 0.3);
   --bloom-2: rgb(190 200 255 / 0.18);
-}
-
-[data-theme="seasalt"] {
-  --bg: #cfeceb;
-  --bg-1: #f2fbfb;
-  --bg-3: #a7d8d8;
-  --card-tint: rgb(247 253 253);
-  --card-alpha: 0.64;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(255 255 255 / 0.88);
-  --pill-bg: rgb(247 253 253 / 0.8);
-  --pill-hover: rgb(247 253 253 / 0.97);
-  --panel-bg: rgb(247 253 253 / 0.95);
-  --chip-bg: rgb(226 243 243 / 0.9);
-  --field-border: #9fcfcf;
-  --text-main: #183c40;
-  --text-soft: #285055;
-  --text-faint: #47696d;
-  --overlay-bg: rgb(240 250 250 / 0.82);
-  --nav-active: #1d6670;
-  --nav-text: #183c40;
-  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #1d6670;
-  --shadow-tint: #1d4448;
-  --bloom-1: rgb(255 255 255 / 0.3);
-  --bloom-2: rgb(170 225 225 / 0.18);
 }
 
 [data-theme="honeycomb"] {
@@ -2049,9 +1968,21 @@ html[data-text-size="xl"] {
 /* the page gradient lives on a fixed layer under every theme decoration
    (z -3; html::before/::after and body::before/::after are taken by
    theme effects) instead of a fixed body background, which repaints on
-   scroll. body keeps a flat fill for overscroll. */
+   scroll. --page-gradient is the one definition: the layer paints it, and
+   so does the root background, which is what shows in the reserved
+   scrollbar gutter (scrollbar-gutter: stable) and on overscroll - sized to
+   the full viewport width so the gutter strip continues the gradient
+   instead of showing a flat placeholder. body stays transparent: a body
+   fill would paint over the z -3 layer once html has its own background */
+:root {
+  --page-gradient: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+}
+
+html {
+  background: var(--page-gradient) 0 0 / 100vw 100vh no-repeat fixed var(--bg-2);
+}
+
 body {
-  background-color: var(--bg-2);
   min-height: 100vh;
   font-family: var(--font-body);
   font-weight: 400;
@@ -2083,12 +2014,130 @@ body {
       var(--bloom-2),
       transparent 65%
     ),
-    linear-gradient(
-      160deg,
-      var(--bg-1) 0%,
-      var(--bg-2) 45%,
-      var(--bg-3) 100%
-    );
+    var(--page-gradient);
+}
+
+/* ---- classic pack polish (data-classic: the free, non-seasonal themes,
+   set by applyTheme). the premium packs have scenes and textures; these
+   get depth without a motif:
+   1. a layered background: soft blobs over the gradient - a light sheen,
+      the accent glow and a pale haze - so the page reads as light rather
+      than a flat fill
+   2. cards with a soft top sheen and a deeper, theme-tinted shadow
+   colors are resolved here on <html> so the gradients only reference
+   finished vars (see the bloom note above). kept gentle: the page should
+   read as soft light, not a visible gradient - the sky's two ends are
+   pulled most of the way toward its middle colour (--classic-top /
+   --classic-bottom) and the blobs are faint */
+[data-classic] {
+  /* chroma lifted ~35% over the theme's own colours so the classic sky
+     reads more vivid; lightness and hue stay put */
+  --classic-mid: oklch(from var(--bg-2) l calc(c * 1.35) h);
+  --classic-top: oklch(from color-mix(in oklch, var(--bg-1) 55%, var(--bg-2)) l calc(c * 1.35) h);
+  --classic-bottom: oklch(from color-mix(in oklch, var(--bg-3) 55%, var(--bg-2)) l calc(c * 1.35) h);
+  --classic-sheen: rgb(255 255 255 / 0.18);
+  --classic-glow: color-mix(in srgb, var(--btn-top) 18%, transparent);
+  --classic-haze: color-mix(in srgb, var(--bg-1) 35%, transparent);
+  --classic-card-sheen: rgb(255 255 255 / 0.28);
+  --page-gradient: linear-gradient(160deg, var(--classic-top) 0%, var(--classic-mid) 45%, var(--classic-bottom) 100%);
+}
+
+[data-classic][data-dark] {
+  --classic-sheen: rgb(255 255 255 / 0.04);
+  --classic-glow: color-mix(in srgb, var(--btn-top) 10%, transparent);
+  --classic-haze: color-mix(in srgb, var(--bg-1) 25%, transparent);
+  --classic-card-sheen: rgb(255 255 255 / 0.06);
+}
+
+[data-classic] #root::before {
+  background-image:
+    radial-gradient(70vw 55vw at 12% -8%, var(--classic-sheen), transparent 62%),
+    radial-gradient(60vw 55vw at 95% 105%, var(--classic-glow), transparent 62%),
+    radial-gradient(55vw 40vw at 10% 70%, var(--classic-haze), transparent 65%),
+    var(--page-gradient);
+}
+
+/* cards: light catching the top edge, and a deeper soft shadow in the
+   theme's own hue (the joined Hub layout drops shadows on its own) */
+[data-classic] .card {
+  /* a little more see-through than the theme's own card alpha */
+  background-color: rgb(from var(--card-bg) r g b / calc(alpha * 0.8));
+  background-image: linear-gradient(
+    180deg,
+    var(--classic-card-sheen),
+    transparent 45%
+  );
+  box-shadow: var(--card-elevation);
+}
+
+/* Hub widget cards (.hub-card: SortableWidget, the grouped "saved for you"
+   card, the stats bar): a light edge, brighter than the card rather than a
+   darker outline. shadows stay as for any card. cards in the joined ("None"
+   spacing) block are left alone: they keep their stronger divider lines */
+[data-theme] .card.hub-card:not(.hub-joined *) {
+  border-color: var(--hub-border, rgb(255 255 255 / 0.75));
+}
+
+/* a theme's wash across the top of each Hub card (--hub-wash; a clear
+   gradient unless the theme sets one), over the classic sheen */
+[data-theme] .card.hub-card {
+  background-image:
+    var(--hub-wash),
+    linear-gradient(180deg, var(--classic-card-sheen, transparent), transparent 45%);
+}
+
+/* the stats bar (.hub-stats) has no header to tint, and it's short: the
+   wash would cover the whole bar and grey it against the widgets, whose
+   bodies stay clear. sheen only */
+[data-theme] .card.hub-card.hub-stats {
+  background-image: linear-gradient(180deg, var(--classic-card-sheen, transparent), transparent 45%);
+}
+
+/* Hub widget titles: the theme's --widget-title when it sets one */
+.widget-title {
+  color: var(--widget-title, var(--text-soft));
+}
+
+[data-theme][data-dark] .card.hub-card:not(.hub-joined *) {
+  border-color: rgb(255 255 255 / 0.26);
+}
+
+/* dark cards: the outline shines along the top. the border's top side is
+   brighter than its sides, so the light fades down around the rounded
+   corners (oilslick/neonrim draw their own rims) */
+[data-theme][data-dark]:not([data-theme="oilslick"], [data-theme="neonrim"]) .card:not(.hub-joined *) {
+  border-color: rgb(255 255 255 / 0.26);
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+/* the Hub's widgets sit a little higher than other cards. the joined
+   ("None" spacing) cards drop their own shadows (seams); the block casts
+   one shadow instead, from a layer behind it (.hub-joined::before, inset by
+   the block's px-4 padding so it lines up with the cards) */
+[data-theme] .card.hub-card:not(.hub-joined *) {
+  box-shadow: var(--hub-elevation);
+}
+
+.hub-joined {
+  position: relative;
+  isolation: isolate;
+}
+
+.hub-joined::before {
+  content: "";
+  position: absolute;
+  inset: 0 1rem;
+  z-index: -1;
+  border-radius: 1rem;
+  pointer-events: none;
+  box-shadow: var(--hub-lift);
+}
+
+/* the joined stats bar sits on top of the block: its own rounded shadow
+   layer would show rounded corners where it meets the cards below, so it
+   casts none (the block's shadow falls downward and sideways only) */
+.hub-joined.hub-strip::before {
+  content: none;
 }
 
 
@@ -2579,10 +2628,15 @@ body {
    and touching borders collapsed to one line. single layout: one stack;
    two columns: stacked under lg, side by side from lg up */
 /* per-card drop shadows would leave dark seams where cards meet; the
-   shared borders mark the edges instead, tinted toward the text color so
-   they read on every theme (the plain card border is too faint here) */
+   shared borders mark the edges instead: light lines, brighter than the
+   cards (like the Hub cards' light rim with gaps), strong enough to read on
+   pale glass themes */
 .hub-joined {
-  --joined-line: color-mix(in oklch, var(--card-border), var(--text-main) 22%);
+  --joined-line: rgb(255 255 255 / 0.9);
+}
+
+[data-dark] .hub-joined {
+  --joined-line: rgb(255 255 255 / 0.2);
 }
 
 .hub-joined.flex > .card,
@@ -2660,7 +2714,7 @@ body {
    row. its wrapper gets .hub-joined.hub-strip, the board .hub-under-strip
    (HubBoard): no gap, one shared line, square corners where they meet.
    last in the file so it beats the column rules above */
-.hub-strip > .card {
+.hub-joined.hub-strip > .card {
   box-shadow: none;
   border-color: var(--joined-line);
   border-bottom-left-radius: 0;
@@ -2683,6 +2737,8 @@ body {
   font-weight: var(--title-weight);
   font-style: var(--title-style);
   letter-spacing: var(--title-tracking);
+  /* faces with oversized letters (calm) shrink to a target x-height ratio */
+  font-size-adjust: var(--title-size-adjust, none);
 }
 
 @layer components {
@@ -2692,18 +2748,15 @@ body {
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 1rem;
-    /* inner top highlight + ambient depth - gives the glass a lit edge */
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.6),
-      0 12px 32px color-mix(in srgb, var(--shadow-tint) 22%, transparent),
-      0 2px 6px color-mix(in srgb, var(--shadow-tint) 12%, transparent);
+    /* raised: bevel + layered shadow (--card-elevation, top of file) */
+    box-shadow: var(--card-elevation);
     color: var(--text-main);
     transition: background-color 0.25s ease;
   }
 
-  /* embossed cards: pressed-into-paper feel on the pale pastel trio.
+  /* embossed cards: pressed-into-paper feel on celadon.
      shadow-lip below + pale highlight above, soft ambient lift */
-  :is([data-theme="rose"], [data-theme="celadon"]) .card {
+  [data-theme="celadon"] .card {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.9),
       inset 0 -1px 0 color-mix(in oklch, var(--text-main) 14%, transparent),
@@ -2912,6 +2965,35 @@ body {
   [data-calm="true"] .hover\:shadow-lg:hover {
     transform: none !important;
     box-shadow: none !important;
+  }
+
+  /* Settings sub-page swaps (DrillSection rows <-> page, color packs): the
+     new view fades in place - no sideways slide. it follows calm mode's own
+     Reduce motion option (data-calm-still), not the calm on/off switch; the
+     OS reduced-motion setting swaps instantly too */
+  .settings-in {
+    animation: settings-in 0.24s ease-out;
+  }
+  @keyframes settings-in {
+    from {
+      opacity: 0;
+    }
+  }
+  [data-calm-still] .settings-in {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .settings-in {
+      animation: none;
+    }
+  }
+
+  /* calm mode zeroes every transition above; Settings' expand and height
+     easing (.settings-motion) keep theirs unless Reduce motion is picked */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-calm="true"]:not([data-calm-still]) .settings-motion {
+      transition-duration: 300ms !important;
+    }
   }
 
   /* guided breathing circle: 4s in, 4s hold, 4s out, 4s hold */

@@ -37,6 +37,12 @@ import { useSettingsSync } from "./utils/settingsSync";
 import { useTaskTimer, stopTaskTimer } from "./utils/taskTimer";
 import { clock, useTitleTimer } from "./utils/useTitleTimer";
 import "./App.css";
+// seasonal packs keep their tokens + decorations in their own sheets; loaded
+// after App.css so their [data-theme] blocks win over its shared defaults
+import "./styles/seasons/spring.css";
+import "./styles/seasons/summer.css";
+import "./styles/seasons/autumn.css";
+import "./styles/seasons/valentines.css";
 
 // pages load on first visit, so the first paint doesn't wait for every
 // page's code (dnd-kit, confetti…)

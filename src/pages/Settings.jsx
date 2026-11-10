@@ -35,7 +35,7 @@ function Settings() {
 
       {/* every section in one shared card, split by thin dividers */}
       <div className="mx-auto max-w-3xl card divide-y divide-(--card-border)">
-        {/* Theme: colors + fonts */}
+        {/* Theme: colors + fonts as subcategories */}
         <ThemeSection
           open={open.theme}
           onToggle={() => toggleSection("theme")}

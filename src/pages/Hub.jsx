@@ -148,6 +148,8 @@ function Hub({
     description,
     subtasks,
     focus,
+    // a later day ("Tomorrow" in the add bar): waits in Coming up until then
+    deferredUntil,
   }) => {
     const id = newId();
     setTasks([
@@ -164,6 +166,7 @@ function Hub({
         done: false,
         description: description || "",
         subtasks: subtasks || [],
+        ...(deferredUntil ? { deferredUntil } : {}),
       },
     ]);
     if (focus) setFocusId(id);
@@ -344,15 +347,27 @@ function Hub({
                   Done
                 </button>
               ) : (
+                // pencil + label, not a gear: the gear means Settings
                 <button
                   type="button"
                   onClick={() => setEditMode(true)}
                   aria-expanded={false}
-                  aria-label="Customize Hub"
-                  title="Customize"
-                  className="w-9 h-9 rounded-full pill pill-hover text-soft hover:text-main flex items-center justify-center text-lg cursor-pointer"
+                  className="pill pill-hover rounded-full pl-2.5 pr-3 py-1 text-xs text-soft hover:text-main flex items-center gap-1.5 cursor-pointer"
                 >
-                  ⚙
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
+                    <path d="M14 8l2 2" />
+                  </svg>
+                  Edit layout
                 </button>
               )
             }

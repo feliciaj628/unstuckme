@@ -71,7 +71,7 @@ function HubBoard({
       run.grouped && run.keys.length > 1 ? (
         <div
           key={run.keys.join("+")}
-          className="card divide-y divide-(--card-border)"
+          className="card hub-card divide-y divide-(--card-border)"
         >
           {run.keys.map((key) => renderWidget(key, { grouped: true }))}
         </div>

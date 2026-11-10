@@ -1,0 +1,297 @@
+/* ---- spring (seasonal pack: cherryrain, tulipfield, easterpastel, aprilshowers) ----
+   tokens + decorations for this pack. loaded after App.css (see App.jsx),
+   so these [data-theme] blocks win over the shared defaults there, exactly
+   like the theme blocks inside App.css. all four are light themes with
+   dark-ink titles and a white sticker edge.
+
+   because this file loads after App.css, a plain [data-theme] block setting
+   --bg-1/--bg-3/--card-bg would also beat App.css's computed
+   [data-variant="faded"/"vivid"] mixes (same specificity, later) and pin
+   those variants to Balanced. so those tokens sit in a
+   :not([data-variant="faded"], [data-variant="vivid"]) block per theme. */
+
+/* cherry rain: blush-pink sky deepening toward rose at the bottom, cream-pink
+   glass cards, cherry-pink accent; notched cherry petals drift down
+   diagonally in a near and a far layer */
+[data-theme="cherryrain"] {
+  --bg: #f8d2dd;
+  --card-tint: rgb(255 248 250);
+  --card-alpha: 0.64;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 255 255 / 0.75);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(255 249 251 / 0.94);
+  --chip-bg: rgb(253 234 240 / 0.9);
+  --field-border: #efafc3;
+  --text-main: #4b1d2f;
+  --text-soft: #5f283d;
+  --text-faint: #855266;
+  --overlay-bg: rgb(255 244 247 / 0.82);
+  --nav-active: #ad2858;
+  --nav-text: #4b1d2f;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #bc2f62;
+  --shadow-tint: #6a2440;
+  --bloom-1: rgb(255 255 255 / 0.3);
+  --bloom-2: rgb(240 140 175 / 0.18);
+  --cherry-opacity: 0.8;
+}
+
+[data-theme="cherryrain"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fff2f5;
+  --bg-3: #f1b3c6;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* tulip field: warm peach sky fading down into fresh spring green, cream
+   cards, tulip-red accent; a row of tulips along the bottom sways */
+[data-theme="tulipfield"] {
+  --bg: #ffd9c7;
+  --card-tint: rgb(255 251 246);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 253 250 / 0.76);
+  --pill-hover: rgb(255 253 250 / 0.95);
+  --panel-bg: rgb(255 250 245 / 0.95);
+  --chip-bg: rgb(255 238 226 / 0.9);
+  --field-border: #efbca2;
+  --text-main: #422617;
+  --text-soft: #563222;
+  --text-faint: #7a5845;
+  --overlay-bg: rgb(255 247 240 / 0.82);
+  --nav-active: #ad3029;
+  --nav-text: #422617;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #bd372d;
+  --shadow-tint: #6b3a22;
+  --bloom-1: rgb(255 255 255 / 0.28);
+  --bloom-2: rgb(255 190 160 / 0.2);
+  --tulip-opacity: 0.85;
+}
+
+[data-theme="tulipfield"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fff4ec;
+  --bg-3: #cfe6b8;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* easter pastel: lilac sky with a mint foot and butter-yellow glow, near-white
+   cards, violet accent; pastel eggs + scattered dots, the dots twinkle */
+[data-theme="easterpastel"] {
+  --bg: #e7dcf8;
+  --card-tint: rgb(255 253 255);
+  --card-alpha: 0.64;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 255 255 / 0.75);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(252 249 255 / 0.95);
+  --chip-bg: rgb(243 236 253 / 0.9);
+  --field-border: #cbb9ec;
+  --text-main: #33254e;
+  --text-soft: #44345e;
+  --text-faint: #685a84;
+  --overlay-bg: rgb(251 247 255 / 0.82);
+  --nav-active: #6845a6;
+  --nav-text: #33254e;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #7050ad;
+  --shadow-tint: #4a3870;
+  --bloom-1: rgb(255 236 160 / 0.32);
+  --bloom-2: rgb(180 232 208 / 0.24);
+  --egg-opacity: 0.8;
+}
+
+[data-theme="easterpastel"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fdf8ff;
+  --bg-3: #d4efe2;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* april showers: soft blue-gray overcast sky, cool white cards, slate-blue
+   accent; thin light rain streaks falling in a near and a far layer */
+[data-theme="aprilshowers"] {
+  --bg: #d3e1eb;
+  --card-tint: rgb(250 253 255);
+  --card-alpha: 0.62;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(252 254 255 / 0.76);
+  --pill-hover: rgb(252 254 255 / 0.95);
+  --panel-bg: rgb(247 251 254 / 0.95);
+  --chip-bg: rgb(232 241 247 / 0.9);
+  --field-border: #a8c1d3;
+  --text-main: #1e3142;
+  --text-soft: #2b4155;
+  --text-faint: #506578;
+  --overlay-bg: rgb(242 247 251 / 0.82);
+  --nav-active: #335d80;
+  --nav-text: #1e3142;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #3b6587;
+  --shadow-tint: #263f55;
+  --bloom-1: rgb(255 255 255 / 0.3);
+  --bloom-2: rgb(170 200 222 / 0.2);
+  --rain-opacity: 0.75;
+}
+
+[data-theme="aprilshowers"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #eff5f9;
+  --bg-3: #b9cedd;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* intensity = how much decoration shows. faded also softens the button
+   toward the theme's own sky instead of the generic slate mix, which drops
+   the label under 4.5:1 on these accents */
+[data-theme="cherryrain"][data-variant="faded"] {
+  --cherry-opacity: 0.5;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f8d2dd);
+}
+
+[data-theme="cherryrain"][data-variant="vivid"] { --cherry-opacity: 0.95; }
+
+[data-theme="tulipfield"][data-variant="faded"] {
+  --tulip-opacity: 0.55;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #ffd9c7);
+}
+
+[data-theme="tulipfield"][data-variant="vivid"] { --tulip-opacity: 1; }
+
+[data-theme="easterpastel"][data-variant="faded"] {
+  --egg-opacity: 0.5;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #e7dcf8);
+}
+
+[data-theme="easterpastel"][data-variant="vivid"] { --egg-opacity: 0.95; }
+
+[data-theme="aprilshowers"][data-variant="faded"] {
+  --rain-opacity: 0.5;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #d3e1eb);
+}
+
+[data-theme="aprilshowers"][data-variant="vivid"] { --rain-opacity: 0.9; }
+
+/* ---- spring decorations ----
+   html::before = far/static layer, body::before = near layer (both z -1,
+   behind content). moving layers follow the THEMES.md tile rules. */
+:is([data-theme="cherryrain"], [data-theme="tulipfield"], [data-theme="easterpastel"], [data-theme="aprilshowers"])::before,
+:is([data-theme="cherryrain"], [data-theme="tulipfield"], [data-theme="easterpastel"], [data-theme="aprilshowers"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* cherry rain: petals fall with deco-fall (600px X, 1200px Y). the layers
+   start 600px left and 1200px above the viewport; tiles are 600x400 (near)
+   and 300x600 (far), both dividing the fall distance */
+[data-theme="cherryrain"]::before {
+  inset: -1200px 0 0 -600px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600' viewBox='0 0 300 600'%3E%3Cdefs%3E%3Cpath id='p' d='M0 9C-5 6-8 0-7-5C-6.5-8-4-10-2-9.5L0-6.5L2-9.5C4-10 6.5-8 7-5C8 0 5 6 0 9z'/%3E%3C/defs%3E%3Cuse href='%23p' fill='%23ec7ca3' transform='translate(163 519) rotate(40) scale(0.67)'/%3E%3Cuse href='%23p' fill='%23f7b0c7' transform='translate(200 232) rotate(-62) scale(0.53)'/%3E%3Cuse href='%23p' fill='%23f39ab9' transform='translate(55 391) rotate(-174) scale(0.6)'/%3E%3Cuse href='%23p' fill='%23ec7ca3' transform='translate(64 175) rotate(-106) scale(0.58)'/%3E%3Cuse href='%23p' fill='%23f08db0' transform='translate(48 505) rotate(136) scale(0.63)'/%3E%3Cuse href='%23p' fill='%23f9c3d4' transform='translate(273 403) rotate(106) scale(0.58)'/%3E%3Cuse href='%23p' fill='%23f08db0' transform='translate(121 289) rotate(25) scale(0.51)'/%3E%3C/svg%3E") 0 0 / 300px 600px;
+  filter: blur(0.6px);
+  opacity: calc(var(--cherry-opacity) * 0.75);
+  will-change: transform;
+  animation: deco-fall 70s linear infinite;
+}
+
+[data-theme="cherryrain"] body::before {
+  inset: -1200px 0 0 -600px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3Cpath id='p' d='M0 9C-5 6-8 0-7-5C-6.5-8-4-10-2-9.5L0-6.5L2-9.5C4-10 6.5-8 7-5C8 0 5 6 0 9z'/%3E%3C/defs%3E%3Cuse href='%23p' fill='%23f39ab9' transform='translate(199 70) rotate(153) scale(1.02)'/%3E%3Cuse href='%23p' fill='%23f08db0' transform='translate(68 231) rotate(79) scale(1.1)'/%3E%3Cuse href='%23p' fill='%23f39ab9' transform='translate(487 60) rotate(-66) scale(1.28)'/%3E%3Cuse href='%23p' fill='%23f7b0c7' transform='translate(556 229) rotate(23) scale(1.02)'/%3E%3Cuse href='%23p' fill='%23f08db0' transform='translate(347 252) rotate(10) scale(1.04)'/%3E%3Cuse href='%23p' fill='%23ec7ca3' transform='translate(186 198) rotate(-5) scale(1.33)'/%3E%3Cuse href='%23p' fill='%23ec7ca3' transform='translate(362 41) rotate(82) scale(1.19)'/%3E%3Cuse href='%23p' fill='%23f08db0' transform='translate(494 365) rotate(62) scale(1.31)'/%3E%3Cuse href='%23p' fill='%23f9c3d4' transform='translate(238 338) rotate(-139) scale(1.07)'/%3E%3C/svg%3E") 0 0 / 600px 400px;
+  opacity: var(--cherry-opacity);
+  will-change: transform;
+  animation: deco-fall 42s linear infinite;
+}
+
+/* tulip field: a green ground haze with a paler back row of tulips (static)
+   and a front row along the bottom edge swaying in the breeze. the row
+   layers overhang the sides so the skew never shows an edge */
+[data-theme="tulipfield"]::before {
+  inset: auto -24px 0;
+  height: 170px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='100' viewBox='0 0 190 100'%3E%3Cpath d='M28 39Q30 65 28 100' stroke='%2386b673' stroke-width='2.2' fill='none'/%3E%3Cpath d='M28 100C15 84 13 70 16 56C23 70 26 82 28 100z' fill='%2393c47f'/%3E%3Cpath d='M28 100C40 88 42 76 39 66C33 76 30 86 28 100z' fill='%2393c47f' fill-opacity='.85'/%3E%3Cg transform='translate(28 30)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23f4a3a0'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3Cpath d='M84 53Q82 72 84 100' stroke='%2386b673' stroke-width='2.2' fill='none'/%3E%3Cpath d='M84 100C71 84 69 70 72 56C79 70 82 82 84 100z' fill='%2393c47f'/%3E%3Cpath d='M84 100C96 88 98 76 95 66C89 76 86 86 84 100z' fill='%2393c47f' fill-opacity='.85'/%3E%3Cg transform='translate(84 44)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23f8c9d6'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3Cpath d='M142 35Q145 63 142 100' stroke='%2386b673' stroke-width='2.2' fill='none'/%3E%3Cpath d='M142 100C129 84 127 70 130 56C137 70 140 82 142 100z' fill='%2393c47f'/%3E%3Cpath d='M142 100C154 88 156 76 153 66C147 76 144 86 142 100z' fill='%2393c47f' fill-opacity='.85'/%3E%3Cg transform='translate(142 26)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23f8d98a'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E") 70px bottom 22px / 190px 100px repeat-x,
+    linear-gradient(to top, rgb(122 178 96 / 0.4), rgb(150 200 120 / 0.18) 55%, transparent);
+  opacity: var(--tulip-opacity);
+}
+
+[data-theme="tulipfield"] body::before {
+  inset: auto -24px 0;
+  height: 130px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='130' viewBox='0 0 240 130'%3E%3Cpath d='M32 51Q35 86 32 130' stroke='%235f9a4a' stroke-width='2.2' fill='none'/%3E%3Cpath d='M32 130C19 114 17 100 20 86C27 100 30 112 32 130z' fill='%2372b058'/%3E%3Cpath d='M32 130C44 118 46 106 43 96C37 106 34 116 32 130z' fill='%2372b058' fill-opacity='.85'/%3E%3Cg transform='translate(32 42)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23e0483f'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3Cpath d='M94 69Q91 95 94 130' stroke='%235f9a4a' stroke-width='2.2' fill='none'/%3E%3Cpath d='M94 130C81 114 79 100 82 86C89 100 92 112 94 130z' fill='%2372b058'/%3E%3Cpath d='M94 130C106 118 108 106 105 96C99 106 96 116 94 130z' fill='%2372b058' fill-opacity='.85'/%3E%3Cg transform='translate(94 60)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23f28aa6'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3Cpath d='M152 43Q154 82 152 130' stroke='%235f9a4a' stroke-width='2.2' fill='none'/%3E%3Cpath d='M152 130C139 114 137 100 140 86C147 100 150 112 152 130z' fill='%2372b058'/%3E%3Cpath d='M152 130C164 118 166 106 163 96C157 106 154 116 152 130z' fill='%2372b058' fill-opacity='.85'/%3E%3Cg transform='translate(152 34)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23f5bf3f'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3Cpath d='M208 77Q206 99 208 130' stroke='%235f9a4a' stroke-width='2.2' fill='none'/%3E%3Cpath d='M208 130C195 114 193 100 196 86C203 100 206 112 208 130z' fill='%2372b058'/%3E%3Cpath d='M208 130C220 118 222 106 219 96C213 106 210 116 208 130z' fill='%2372b058' fill-opacity='.85'/%3E%3Cg transform='translate(208 68)'%3E%3Cpath d='M-9-8C-10 4-5 11 0 11S10 4 9-8L4.5-3L0-11L-4.5-3z' fill='%23d83a5c'/%3E%3Cpath d='M0-11C4-6 4 6 0 11C-4 6-4-6 0-11z' fill='%23fff' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E") 0 bottom / 240px 130px repeat-x;
+  opacity: var(--tulip-opacity);
+  transform-origin: 50% 100%;
+  animation: spring-tulip-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes spring-tulip-sway {
+  from {
+    transform: skewX(-2.5deg);
+  }
+  to {
+    transform: skewX(2.5deg);
+  }
+}
+
+/* easter pastel: eggs scattered at a coprime tile (static), pastel dots on
+   a second tile twinkle slowly */
+[data-theme="easterpastel"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='290' viewBox='0 0 340 290'%3E%3Cdefs%3E%3CclipPath id='k'%3E%3Cpath d='M0-14C7-14 11-3 11 4C11 10 6 14 0 14S-11 10-11 4C-11-3-7-14 0-14z'/%3E%3C/clipPath%3E%3Cg id='a'%3E%3Cg clip-path='url(%23k)'%3E%3Crect x='-12' y='-15' width='24' height='30' fill='currentColor'/%3E%3Cpath d='M-12 1L-8-3L-4 1L0-3L4 1L8-3L12 1' fill='none' stroke='%23fff' stroke-width='2.2' stroke-opacity='.9'/%3E%3C/g%3E%3C/g%3E%3Cg id='b'%3E%3Cg clip-path='url(%23k)'%3E%3Crect x='-12' y='-15' width='24' height='30' fill='currentColor'/%3E%3Crect x='-12' y='-4' width='24' height='3' fill='%23fff' fill-opacity='.85'/%3E%3Crect x='-12' y='5' width='24' height='3' fill='%23fff' fill-opacity='.6'/%3E%3C/g%3E%3C/g%3E%3Cg id='c'%3E%3Cg clip-path='url(%23k)'%3E%3Crect x='-12' y='-15' width='24' height='30' fill='currentColor'/%3E%3Cg fill='%23fff' fill-opacity='.85'%3E%3Ccircle cx='-4' cy='-5' r='2'/%3E%3Ccircle cx='4' cy='0' r='2'/%3E%3Ccircle cx='-3' cy='7' r='2'/%3E%3Ccircle cx='6' cy='9' r='1.4'/%3E%3Ccircle cx='3' cy='-9' r='1.4'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23a' color='%23c4abef' transform='translate(52 62) rotate(-15) scale(1.0)'/%3E%3Cuse href='%23b' color='%239fdcbf' transform='translate(232 44) rotate(12) scale(0.9)'/%3E%3Cuse href='%23c' color='%23f6d77a' transform='translate(150 172) rotate(-6) scale(1.1)'/%3E%3Cuse href='%23a' color='%23f5b5cc' transform='translate(298 204) rotate(20) scale(0.85)'/%3E%3Cuse href='%23b' color='%23aecff2' transform='translate(62 238) rotate(8) scale(0.95)'/%3E%3C/svg%3E") 0 0 / 340px 290px;
+  opacity: var(--egg-opacity);
+}
+
+[data-theme="easterpastel"] body::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='270' height='230' viewBox='0 0 270 230'%3E%3Ccircle cx='24' cy='30' r='3' fill='%23c4abef'/%3E%3Ccircle cx='118' cy='92' r='2.4' fill='%23f6d77a'/%3E%3Ccircle cx='206' cy='22' r='2.8' fill='%239fdcbf'/%3E%3Ccircle cx='250' cy='140' r='3.2' fill='%23f5b5cc'/%3E%3Ccircle cx='80' cy='180' r='2.2' fill='%23aecff2'/%3E%3Ccircle cx='170' cy='208' r='3' fill='%23c4abef'/%3E%3Ccircle cx='36' cy='120' r='1.8' fill='%239fdcbf'/%3E%3Ccircle cx='232' cy='214' r='2' fill='%23f6d77a'/%3E%3C/svg%3E") 113px 61px / 270px 230px;
+  opacity: var(--egg-opacity);
+  animation: spring-dot-twinkle 9s ease-in-out infinite alternate;
+}
+
+@keyframes spring-dot-twinkle {
+  from {
+    opacity: var(--egg-opacity);
+  }
+  to {
+    opacity: calc(var(--egg-opacity) * 0.35);
+  }
+}
+
+/* april showers: thin streaks slanted 1:6, falling along their own slope
+   (200px X, 1200px Y). tiles 200x300 (near) and 100x240 (far) divide it */
+[data-theme="aprilshowers"]::before {
+  inset: -1200px 0 0 -200px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='240' viewBox='0 0 100 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236f8ca6' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%236f8ca6' stop-opacity='.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 40l2.7 16' stroke='url(%23g)' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M66 150l2.7 16' stroke='url(%23g)' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100px 240px;
+  opacity: calc(var(--rain-opacity) * 0.8);
+  will-change: transform;
+  animation: spring-rain-fall 14s linear infinite;
+}
+
+[data-theme="aprilshowers"] body::before {
+  inset: -1200px 0 0 -200px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234f7393' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%234f7393' stop-opacity='.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 28l4.3 26' stroke='url(%23g)' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M96 138l4.3 26' stroke='url(%23g)' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M162 58l4.3 26' stroke='url(%23g)' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M56 214l4.3 26' stroke='url(%23g)' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M140 246l4.3 26' stroke='url(%23g)' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 37px 0 / 200px 300px;
+  opacity: var(--rain-opacity);
+  will-change: transform;
+  animation: spring-rain-fall 8s linear infinite;
+}
+
+@keyframes spring-rain-fall {
+  to {
+    transform: translate(200px, 1200px);
+  }
+}
+
+/* calm: stop the motion and drop the layers to 0.6; reduced motion stops it */
+[data-calm="true"]:is([data-theme="cherryrain"], [data-theme="tulipfield"], [data-theme="easterpastel"], [data-theme="aprilshowers"])::before,
+[data-calm="true"]:is([data-theme="cherryrain"], [data-theme="tulipfield"], [data-theme="easterpastel"], [data-theme="aprilshowers"]) body::before {
+  animation: none;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-theme="cherryrain"], [data-theme="aprilshowers"])::before,
+  :is([data-theme="cherryrain"], [data-theme="tulipfield"], [data-theme="easterpastel"], [data-theme="aprilshowers"]) body::before {
+    animation: none;
+  }
+}

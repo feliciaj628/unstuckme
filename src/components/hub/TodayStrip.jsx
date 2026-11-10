@@ -90,7 +90,7 @@ export default function TodayStrip({ progress }) {
     }`;
 
   return (
-    <div className="card px-5 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+    <div className="card hub-card hub-stats px-5 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
       {/* check-ins on the left, stats on the right; each group wraps as a
           unit, so turning on more check-ins never strands a separator or
           splits the stats across lines */}

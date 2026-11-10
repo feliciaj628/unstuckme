@@ -22,7 +22,7 @@ Each theme block sets the same tokens. What they drive:
 | `--overlay-bg` | dimmed backdrop (`.overlay`) |
 | `--text-main` / `--text-soft` / `--text-faint` | body / secondary / hint text (`text-main`, `text-soft`, `text-faint` classes) |
 | `--nav-active` / `--nav-text` | navbar links, active vs idle |
-| `--title-text` / `--title-base` / `--title-shadow` | page titles: gradient runs from `--title-text` into a tint of `--btn-base`. Light-title themes get a deep-accent outline (`--title-edge-deep`); pale themes (`blossom`, `periwinkle`, `frost`, `meadow`, and the newer light themes) use a dark ink `--title-base` and set `--title-shadow` to a white edge |
+| `--title-text` / `--title-base` / `--title-shadow` | page titles: gradient runs from `--title-text` into a tint of `--btn-base`. Light-title themes get a deep-accent outline (`--title-edge-deep`); pale themes (`blossom`, `frost`, `meadow`, and the newer light themes) use a dark ink `--title-base` and set `--title-shadow` to a white edge |
 | `--btn-top` / `--btn-bottom` | button gradient ends (`.button`) |
 | `--btn-text` | button label color, derived automatically: dark accent-tinted ink when `--btn-bottom` is lighter than oklch L 0.6, white otherwise. Never hard-code `text-white` on `.button`: Tailwind utilities beat component styles |
 | `--shadow-tint` | card/button shadow color, derived from `--bg` so shadows carry the theme's hue |
@@ -40,22 +40,39 @@ Every theme × variant was checked against these minimums (WCAG ratios, measured
 - `--nav-text` on the page background: 4.5
 - `--nav-active` on the active pill: 3
 
-When you recolor a theme, first move `--btn-base`, `--nav-*` or `--text-faint` in lightness only (e.g. `oklch(from #hex calc(l - 0.05) c h)`), so the hue stays and the number passes. Sky-colored light themes (ocean, sakura, matcha, lavender) keep white titles by design; the outline carries their legibility.
+When you recolor a theme, first move `--btn-base`, `--nav-*` or `--text-faint` in lightness only (e.g. `oklch(from #hex calc(l - 0.05) c h)`), so the hue stays and the number passes. Sky-colored light themes (sakura) keep white titles by design; the outline carries their legibility.
 
-Retired or renamed theme IDs are mapped in `THEME_ALIASES` in `themes.js` (exact matches only), e.g. `porcelain`/`marble`/`pearl`/`blanket`/`coffee`/`mocha` → `frost`, `clementine`/`lemonade`/`apricot`/`terracotta`/`peach` → `blossom`, `sunset`/`twilight` → `dusk`, `starry` (Starry Night) → `constellations`, `eclipse`/`city` → `meteor`. A new theme can't reuse an alias key; that's why the pink sunset theme is `pinksunset`. Display names can change freely without an alias: the Sea Glass theme keeps the id `lagoon`.
+Retired or renamed theme IDs are mapped in `THEME_ALIASES` in `themes.js` (exact matches only), e.g. `porcelain`/`marble`/`pearl`/`blanket`/`coffee`/`mocha` → `frost`, `clementine`/`lemonade`/`apricot`/`terracotta`/`peach` → `blossom`, `wisteria` (Grape Soda) and `purple` → `lavender`, `rose` (Rosé) → `blossom`, `sunset`/`twilight` → `dusk`, `starry` (Starry Night) → `constellations`, `eclipse`/`city` → `meteor`, `lagoon` (the old Sea Glass)/`seasalt` (Sea Salt)/`koi` → `seaspray` (today's Sea Glass, the midpoint of the two). A new theme can't reuse an alias key; that's why the pink sunset theme is `pinksunset` and today's Sea Glass is `seaspray`. Display names can change freely without an alias.
 
+
+## Classic polish
+
+`applyTheme` also sets `data-classic` on `<html>` for the free Classic pack (every theme that is neither in `PREMIUM_THEMES` nor in a `SEASONS` pack). The "classic pack polish" block in `App.css` (after `#root::before`) gives these themes depth without a motif:
+
+- **Layered background**: `#root::before` gets three soft blobs over the usual gradient: a light sheen top left, the accent glow bottom right and a pale haze on the left. The gradient's three stops (`--classic-top`, `--classic-mid`, `--classic-bottom`) take the theme's colours with chroma lifted 35% (relative oklch, lightness and hue unchanged), so the classic sky reads more vivid; the ends are pulled 45% of the way toward `--bg-2`. Blobs stay faint (sheen 0.18, accent glow 18%, haze 35%).
+- **Cards**: `.card` gets a soft top sheen (`--classic-card-sheen`) and is a little more see-through: its fill keeps 80% of the theme's card alpha. The joined Hub layout still drops card shadows.
+
+All themes share the raised-card depth vars at the top of `App.css`: `--card-bevel` (lit top edge, shaded bottom edge), `--card-lift` and the stronger `--hub-lift` (layered shadows in `--shadow-tint`). Dark themes swap the tint for `--dark-shade`, the page color `--bg` at 45% of its lightness, using a contact shadow plus a modest outer layer. Black read as a dark smear under the widgets on the lighter dark themes (`dusk`, `nebula`, `moonlit`). Dark cards also shine along the top: the bevel adds a bright top line with a soft glow beneath it, and the border's top side is brighter than its sides, so the light fades down around the corners. `oilslick` and `neonrim` keep their own rims. These combine into `--card-elevation` and `--hub-elevation`. The joined Hub block casts `--hub-lift` from `.hub-joined::before`; the joined stats bar casts none, so no rounded shadow shows where it meets the block.
+
+Strengths are `--classic-*` variables on `[data-classic]`, with lighter values under `[data-classic][data-dark]`.
+
+### Remade classics (trial): Sky Blue, Matcha, Lavender, Periwinkle
+
+`ocean`, `matcha`, `lavender` and `periwinkle` were rebuilt as a trial for a classic overhaul: an airy light sky (`--bg-1`/`--bg-3` set explicitly) and warm paper cards that are a smidge see-through (`--card-alpha` ~0.67, kept in every variant), with white card and Hub borders and see-through blurred menus (`.panel`). Their titles use the shared style (dark theme-tinted ink with a white sticker edge, as on Frost). Two optional tokens make the Hub less plain and work for any theme that sets them: `--hub-wash` (a gradient across the top of each Hub card in the theme's hue; clear by default) and `--widget-title` (Hub widget title colour; falls back to `--text-soft`). The stats bar (`.hub-stats`) skips the wash: it's short enough that the wash would cover all of it and grey it against the widgets. Sky Blue's block uses `:root[data-theme="ocean"]` because it sits above the shared `[data-theme]` derivations in the file.
 
 ## Premium collections
 
-`PREMIUM_COLLECTIONS` in `themes.js` groups the premium themes into collections. The Settings colour picker shows one pack card per group (Classic, each collection marked ✦ for premium, then the seasonal packs) in a two-column grid, each with mini swatches; tapping one opens its themes in a panel below the grid, one pack at a time. A premium theme that no collection claims lands in a "More ✦" pack, which only appears when there is one. Each id must also be in `PREMIUM_THEMES`. Currently: Night Sky → `moonlit`, `nebula`, `dusk`, `constellations`, `milkyway`, `starlake`, `meteor`, `aurora`; Iridescent → `opal`, `nacre`, `prism`, `bubblebath`, `silk`, `oilslick`, `neonrim`; Depths → `deepblue`, `abyss`, `forest`; Golden Hour → `sunbeam`, `honeycomb`, `pinksunset`, `lumen`.
+`PREMIUM_COLLECTIONS` in `themes.js` groups the premium themes into collections. The Settings colour picker shows one pack card per group (Classic, each collection marked ✦ for premium, then the seasonal packs) in a two-column grid, each with mini swatches; tapping one opens its themes in a panel below the grid, one pack at a time. A premium theme that no collection claims lands in a "More ✦" pack, which only appears when there is one. Each id must also be in `PREMIUM_THEMES`. Currently: Night Sky → `moonlit`, `nebula`, `dusk`, `constellations`, `milkyway`, `starlake`, `meteor`, `aurora`; Iridescent → `opal`, `nacre`, `prism`, `bubblebath`, `silk`, `oilslick`, `neonrim`; Depths → `forest`, `abyss`, `deepblue`. Golden Hour was retired: `sunbeam`, `honeycomb` and `pinksunset` sit in "More ✦" until they get a pack, and `lumen` (Emberlight) moved to Autumn.
 
 ## Seasonal themes
 
-`SEASONS` in `themes.js` lists seasonal collections. Each renders as its own labelled section in the Settings picker, after Premium, and its themes are left out of the free/premium lists. The themes stay in `THEMES`, so saved picks keep working, and they keep any `PREMIUM_THEMES` flag. To add one, append an entry such as `{ id: "autumn", name: "Autumn", themes: [...] }`. Currently: Halloween → `boneyard`, `witchy`, `haunted`, `candycorn`; Winter → `winter` (Winter Night).
+`SEASONS` in `themes.js` lists seasonal collections, in calendar order. Each renders as its own labelled section in the Settings picker, after Premium, and its themes are left out of the free/premium lists. The themes stay in `THEMES`, so saved picks keep working, and they keep any `PREMIUM_THEMES` flag. To add one, append an entry such as `{ id: "autumn", name: "Autumn", themes: [...] }`. Currently: Spring → `cherryrain`, `tulipfield`, `easterpastel`, `aprilshowers`; Summer → `beachday`, `lemonadestand` (Lemonade), `fireflynight`, `poolparty`; Autumn → `maple`, `harvest`, `rainycafe`, `cozysweater`, `lumen` (Emberlight); Halloween → `boneyard`, `witchy`, `haunted`, `candycorn`; Winter → `winter` (Winter Night), `snowfall`, `gingerbread`, `candycane`, `evergreen`; Valentine's → `sweetheart`, `rosewater` (Rosé), `loveletter`. Spring, Summer, Autumn and Valentine's are all premium.
+
+Spring, Summer, Autumn and Valentine's keep their tokens and decorations in their own stylesheets, `src/styles/seasons/<pack>.css`, imported in `App.jsx` right after `App.css`. Loading after it is what lets their plain `[data-theme="…"]` blocks override the shared `[data-theme]` defaults. It also means they'd beat `App.css`'s `[data-variant="faded"/"vivid"]` rules at equal specificity, so in these sheets the variant-driven tokens (`--bg-1`, `--bg-2`, `--bg-3`, `--card-bg`) go in `[data-theme="…"]:not([data-variant="faded"], [data-variant="vivid"])`, and everything else in the plain block. Emberlight's tokens stay in `App.css`. Halloween and Winter predate this and still live in `App.css`.
 
 ### Halloween
 
-Tokens sit after the `rose` block in `App.css`; decorations are in the "halloween decorations" block above `::selection`. `boneyard`, `witchy` and `haunted` are flagged `dark: true`; `witchy` is also `starry: true`. The light one (`candycorn`) uses dark ink titles with a white edge. Each decoration's strength is a variable that faded/vivid change.
+Tokens sit with the other theme blocks in `App.css`; decorations are in the "halloween decorations" block above `::selection`. `boneyard`, `witchy` and `haunted` are flagged `dark: true`; `witchy` is also `starry: true`. The light one (`candycorn`) uses dark ink titles with a white edge. Each decoration's strength is a variable that faded/vivid change.
 
 | Theme | Look | Decoration | Motion |
 |---|---|---|---|
@@ -66,7 +83,7 @@ Tokens sit after the `rose` block in `App.css`; decorations are in the "hallowee
 
 ## Fonts
 
-Each `[data-font="…"]` block in `App.css` sets `--font-title`, `--font-body`, `--title-weight`, `--title-tracking` and `--title-style`. `.title-font` applies the title set; `body` uses `--font-body`. The Settings previews put `data-font` on each card, so they render from the same CSS. Font IDs are stored in localStorage, so rename one only if you also migrate it in `currentSettings()`. Google Fonts specs live in each `FONTS` entry's `families`: `applyFont` injects a stylesheet for the active pair only, and `loadAllFontPreviews()` loads every pair when the Settings font section opens.
+Each `[data-font="…"]` block in `App.css` sets `--font-title`, `--font-body`, `--title-weight`, `--title-tracking` and `--title-style`. `.title-font` applies the title set; `body` uses `--font-body`. The Settings previews put `data-font` on each card, so they render from the same CSS. Font IDs are stored in localStorage, so rename one only if you also migrate it in `currentSettings()`. Google Fonts specs live in each `FONTS` entry's `families`: `applyFont` injects a stylesheet for the active pair only, and `loadAllFontPreviews()` loads every pair when Settings → Theme → Fonts opens.
 
 Script fonts belong in titles only; pair them with a plain sans body (the `script` option uses Dancing Script + Figtree). Keep `--title-tracking: 0` for connected scripts, because letter-spacing breaks the joins between letters.
 
@@ -128,13 +145,11 @@ Every non-starry theme gets its own background decoration in the same fixed slot
 | Theme | Decoration | Motion |
 |---|---|---|
 | `ocean` | soft sunbeams from the top + two layers of rising bubbles | beams pulse, bubbles rise |
-| `wisteria` | blossom clusters hanging along the top edge + small falling petals | clusters sway, petals fall |
 | `sakura` | cherry-blossom petals (notched SVG shape), near + far layers | fall diagonally at two speeds |
 | `matcha` | soft bokeh circles | drift upward like steam |
 | `forest` | layered pine silhouettes along the bottom + fireflies | fireflies glow and drift |
 | `pinksunset` | sun sinking at the bottom edge with a gold halo (`::before`, strength via `--sun-opacity`) | sun breathes; calm and reduced motion stop it |
 | `blossom` | five-petal cherry blossoms (inline SVG) down the right edge and in the bottom-left corner (`::before`, strength via `--bloom-opacity`) | none |
-| `rose` | a few still champagne bubbles up the right side (`::before`), plus rose-gold card rims, button rims, focus glow and title bar (`--rose-gold`) | none |
 | `sunbeam` (premium) | diagonal light shaft (`::before`) with dust motes masked to it: tiny sharp far motes (`::after`) and big soft near ones (`body::before`) | shaft breathes, motes rise (tiles scroll via `depth-motes` so the mask stays fixed), near motes glint |
 | `opal` (premium) | blurred pastel colour fields (`::after`), soft-light iridescent sheen (`::before`), fine grain (`body::before`) | fields shift, sheen turns |
 | `bubblebath` (premium) | tiny faint bubbles (`::after`), big rainbow-rimmed bubbles with highlights (`::before`), foam along the bottom (`body::before`) | both bubble layers rise at different speeds |
@@ -149,8 +164,8 @@ The seven light depth themes share `--depth-opacity` (faded 0.55, balanced 0.85,
 
 Rules for moving layers - breaking them makes the loop visibly jump:
 
-- Moving layers extend past the viewport (e.g. `bottom: -1200px`) and animate one shared keyframe by a fixed distance: `deco-rise` (−1200px Y), `deco-fall` (600px X, 1200px Y), `deco-drift-x` (1200px X).
-- Every tile in the layer must divide that distance on the moving axis (rise: heights divide 1200; fall: widths divide 600 and heights divide 1200; drift-x: widths divide 1200). Non-moving axes are free - use odd, coprime sizes so dots don't line up in columns.
+- Moving layers extend past the viewport (e.g. `bottom: -1200px`) and animate one shared keyframe by a fixed distance: `deco-rise` (−1200px Y) or `deco-fall` (600px X, 1200px Y), both in `App.css`. There's no shared horizontal one; a sideways drift defines its own pack-prefixed keyframe over 1200px X (e.g. `summer-drift-x`).
+- Every tile in the layer must divide that distance on the moving axis (rise: heights divide 1200; fall: widths divide 600 and heights divide 1200; a 1200px drift: widths divide 1200). Non-moving axes are free - use odd, coprime sizes so dots don't line up in columns.
 - Shapes that aren't circles (petals, pines) are inline SVG `data:` URIs. Leave a transparent row at the edge of `repeat-x` SVG tiles, or the tile edge draws a seam line.
 
 Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduced-motion` stops the motion.
@@ -159,7 +174,7 @@ Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduc
 
 1. Copy a `[data-theme]` block, rename the selector, recolor tokens (`--bg`, `--card-tint`, `--btn-base`, `--nav-active`, `--nav-text`, `--title-text`, the three text colors, `--field-border`, `--chip-bg`, `--overlay-bg`).
 2. If retiring an old theme ID, add it to `THEME_ALIASES` in `themes.js`.
-3. Add an entry to `THEMES` in `themes.js` - `bg`/`card`/`button` fields are just the Settings-picker swatch; keep them matching the CSS values. Add `dark: true` for a dark theme (dark variant mixes, light status colors) and `starry: true` for the shared star field.
+3. Add an entry to `THEMES` in `themes.js` - `bg`/`card`/`button` are the Settings-picker swatch, and must be the colors the theme actually renders in Balanced, not its raw CSS tokens: `bg` is the page gradient's three resolved stops (`--bg-1`/`--bg-2`/`--bg-3`, or the boosted `--classic-*` stops for Classic themes) as `linear-gradient(160deg, a, b 45%, c)`; `card` is the resolved `--card-bg` (Classic cards keep 80% of its alpha); `button` is the midpoint of `--btn-top`/`--btn-bottom`. Read them in DevTools by resolving each var on a probe element. Candy Cane and Aurora keep hand-drawn swatches that show their decorations. Add `dark: true` for a dark theme (dark variant mixes, light status colors) and `starry: true` for the shared star field.
 4. Sanity-check: set it in Settings, flip variants, check contrast on buttons + nav.
 
 ## Quick verification loop
@@ -168,4 +183,4 @@ Calm mode stops the motion and drops these layers to 0.6 opacity; `prefers-reduc
 npm run dev → Settings → pick theme + variant → click around Hub/tasks
 ```
 
-DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-dark`/`data-starry`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode and the OS "reduce motion" setting only kill motion (`animation: none`, zeroed transitions, no hover lifts); they don't change colors, shadows, or surfaces.
+DevTools → Elements → `<html>` shows `data-theme`/`data-variant`/`data-dark`/`data-starry`/`data-calm`/`data-font` attributes; the computed pane shows which `--token` won. Calm mode and the OS "reduce motion" setting only kill motion (`animation: none`, zeroed transitions, no hover lifts); they don't change colors, shadows, or surfaces. Settings' own transitions (expand, sub-page fade, height easing; `.settings-motion`, `.settings-in`) are the exception: under Calm they follow its Reduce motion option (`data-calm-still`, set by `applyCalm`), not the on/off switch.

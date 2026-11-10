@@ -5,6 +5,7 @@ import { supabase } from "../../lib/supabase";
 import { signOut } from "../../lib/session";
 import Toggle from "../ui/Toggle";
 import Section from "./Section";
+import { SettingsGroup, SettingRow } from "./SettingsGroup";
 
 export default function AccountSection({ open, onToggle }) {
   const { user, ready } = useAuth();
@@ -101,7 +102,7 @@ export default function AccountSection({ open, onToggle }) {
     <Section
       id="account"
       title="Account"
-      desc="Your login, password, and account data."
+      icon="account"
       open={open}
       onToggle={onToggle}
     >
@@ -117,79 +118,74 @@ export default function AccountSection({ open, onToggle }) {
           to manage your account.
         </p>
       ) : (
-        <div className="flex flex-col gap-4">
-          <div className="pill rounded-lg px-4 py-3">
-            <p className="text-xs text-soft">Signed in as</p>
-            <p className="font-bold text-sm text-main break-all">
-              {user.email}
-            </p>
-          </div>
+        <div className="flex flex-col gap-3">
+          <SettingsGroup>
+            <SettingRow title="Signed in as">
+              <p className="text-xs text-soft break-all">{user.email}</p>
+            </SettingRow>
 
-          <div className="flex items-center justify-between gap-4 pill rounded-lg px-4 py-3">
-            <div>
-              <p className="font-bold text-sm text-main">
-                Goal reminder emails
-              </p>
-              <p className="text-xs text-soft">
-                Emails as a goal's deadline gets close. The unsubscribe link
-                in those emails turns this off too.
-              </p>
+            <SettingRow
+              title="Goal reminder emails"
+              desc="Emails as a goal's deadline gets close. The unsubscribe link in those emails turns this off too."
+              control={
+                remindersOn !== null && (
+                  <Toggle
+                    on={remindersOn}
+                    onToggle={toggleReminders}
+                    aria-label="Goal reminder emails"
+                  />
+                )
+              }
+            >
               {reminderError && (
                 <p role="alert" className="text-xs text-danger mt-1">
                   {reminderError}
                 </p>
               )}
-            </div>
-            {remindersOn !== null && (
-              <Toggle
-                on={remindersOn}
-                onToggle={toggleReminders}
-                aria-label="Goal reminder emails"
-              />
-            )}
-          </div>
+            </SettingRow>
 
-          <form onSubmit={changePassword} className="pill rounded-lg px-4 py-3">
-            <label
-              htmlFor="new-password"
-              className="block font-bold text-sm text-main mb-2"
-            >
-              Change password
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="new-password"
-                type="password"
-                required
-                minLength={6}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="New password"
-                className="field px-3 py-1.5 text-sm flex-1 min-w-0"
-              />
-              <button
-                type="submit"
-                disabled={pwBusy || !supabase}
-                className="button px-4 py-1.5 rounded text-sm cursor-pointer disabled:opacity-50"
+            <form onSubmit={changePassword} className="px-4 py-3">
+              <label
+                htmlFor="new-password"
+                className="block font-medium text-sm text-main mb-2"
               >
-                {pwBusy ? "Saving…" : "Update"}
-              </button>
-            </div>
-            {pwError && (
-              <p role="alert" className="text-xs text-danger mt-2">
-                {pwError}
-              </p>
-            )}
-            {pwMessage && (
-              <p role="status" className="text-xs text-success mt-2">
-                {pwMessage}
-              </p>
-            )}
-          </form>
+                Change password
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="new-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="New password"
+                  className="field px-3 py-1.5 text-sm flex-1 min-w-0"
+                />
+                <button
+                  type="submit"
+                  disabled={pwBusy || !supabase}
+                  className="button px-4 py-1.5 rounded text-sm cursor-pointer disabled:opacity-50"
+                >
+                  {pwBusy ? "Saving…" : "Update"}
+                </button>
+              </div>
+              {pwError && (
+                <p role="alert" className="text-xs text-danger mt-2">
+                  {pwError}
+                </p>
+              )}
+              {pwMessage && (
+                <p role="status" className="text-xs text-success mt-2">
+                  {pwMessage}
+                </p>
+              )}
+            </form>
+          </SettingsGroup>
 
-          <div className="notice-danger rounded-lg px-4 py-3">
-            <p className="font-bold text-sm">Delete account</p>
+          <div className="notice-danger rounded-xl px-4 py-3">
+            <p className="font-medium text-sm">Delete account</p>
             <p className="text-xs mb-2">
               Permanently deletes your account and everything synced to it:
               tasks, projects, and settings. This can't be undone.

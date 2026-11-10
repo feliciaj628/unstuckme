@@ -31,11 +31,11 @@ export default function SortableWidget({
     transition,
     isDragging,
   } = useSortable({ id });
-  const shell = grouped ? "relative" : `card relative ${className}`;
+  const shell = grouped ? "relative" : `card hub-card relative ${className}`;
   const padX = grouped ? "px-5" : "px-6";
   // one quiet heading style for every widget, card or grouped section
   const titleCls =
-    "font-semibold text-xs text-soft uppercase tracking-wide truncate";
+    "widget-title font-semibold text-xs uppercase tracking-wide truncate";
   const style = { transform: CSS.Transform.toString(transform), transition };
   const dragHandle = editMode && (
     <button

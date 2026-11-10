@@ -24,7 +24,7 @@ export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
           onClick={toggle}
           className="pill pill-hover text-soft px-3 py-1.5 rounded-full text-xs cursor-pointer"
         >
-          ⚙ View
+          View ▾
         </button>
       )}
       panelClassName="w-44"

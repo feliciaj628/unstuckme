@@ -6,7 +6,7 @@ export const VARIANTS = [
 
 // order = display order; premium themes render under a divider at the
 // bottom - they'll gate on a subscription later
-export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "constellations", "milkyway", "starlake", "meteor", "abyss", "deepblue", "nebula", "moonlit", "winter", "lumen", "pinksunset", "sunbeam", "opal", "bubblebath", "nacre", "honeycomb", "prism", "silk", "oilslick", "neonrim", "boneyard", "witchy", "haunted"];
+export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "constellations", "milkyway", "starlake", "meteor", "abyss", "deepblue", "nebula", "moonlit", "winter", "lumen", "pinksunset", "sunbeam", "opal", "bubblebath", "nacre", "honeycomb", "prism", "silk", "oilslick", "neonrim", "boneyard", "witchy", "haunted", "cherryrain", "tulipfield", "easterpastel", "aprilshowers", "beachday", "lemonadestand", "fireflynight", "poolparty", "maple", "harvest", "rainycafe", "cozysweater", "sweetheart", "rosewater", "loveletter"];
 
 // premium collections: related premium themes grouped into their own
 // labelled pack in the picker, ahead of the leftover Premium pack. ids must
@@ -14,85 +14,103 @@ export const PREMIUM_THEMES = ["forest", "dusk", "aurora", "constellations", "mi
 export const PREMIUM_COLLECTIONS = [
   { id: "nightsky", name: "Night Sky", themes: ["moonlit", "nebula", "dusk", "constellations", "milkyway", "starlake", "meteor", "aurora"] },
   { id: "iridescent", name: "Iridescent", themes: ["opal", "nacre", "prism", "bubblebath", "silk", "oilslick", "neonrim"] },
-  { id: "depths", name: "Depths", themes: ["deepblue", "abyss", "forest"] },
-  { id: "goldenhour", name: "Golden Hour", themes: ["sunbeam", "honeycomb", "pinksunset", "lumen"] },
+  { id: "depths", name: "Depths", themes: ["forest", "abyss", "deepblue"] },
+  // sunbeam, honeycomb and pinksunset aren't in a collection: they show in
+  // the leftover "More ✦" pack until they get one
 ];
 
 // seasonal collections: listed in their own section below free/premium and
 // kept out of those lists. themes stay in THEMES (so saved picks still
 // apply) and keep their premium flag for when gating lands.
+// in calendar order. ids avoid THEME_ALIASES keys ("lemonade", "rose" are
+// taken), so some ids differ from their display names
 export const SEASONS = [
+  { id: "spring", name: "Spring", themes: ["cherryrain", "tulipfield", "easterpastel", "aprilshowers"] },
+  { id: "summer", name: "Summer", themes: ["beachday", "lemonadestand", "fireflynight", "poolparty"] },
+  { id: "autumn", name: "Autumn", themes: ["maple", "harvest", "rainycafe", "cozysweater", "lumen"] },
   { id: "halloween", name: "Halloween", themes: ["boneyard", "witchy", "haunted", "candycorn"] },
   { id: "winter", name: "Winter", themes: ["winter", "snowfall", "gingerbread", "candycane", "evergreen"] },
+  { id: "valentines", name: "Valentine's", themes: ["sweetheart", "rosewater", "loveletter"] },
 ];
 
 // dark: light-on-dark theme (sets data-dark: dark variant mixes, light
 // status colors, color-scheme). starry: shares the star field (data-starry).
 export const THEMES = [
-  { id: "ocean", name: "Sky Blue", bg: "#88b0ec", card: "rgba(219,234,254,0.5)", button: "#5d52a2" },
-  { id: "wisteria", name: "Grape Soda", bg: "#a883c9", card: "rgba(232,222,244,0.5)", button: "#6a4bab" },
-  { id: "sakura", name: "Bubblegum", bg: "#dd8fbd", card: "rgba(246,224,240,0.5)", button: "#983971" },
-  { id: "matcha", name: "Matcha", bg: "#8fb87a", card: "rgba(226,238,218,0.5)", button: "#2c6a2e" },
-  { id: "lavender", name: "Lavender", bg: "linear-gradient(160deg,#ebe3f7,#b9a6e0 55%,#a894d6)", card: "rgba(245,240,252,0.55)", button: "#7b3f8c" },
-  { id: "periwinkle", name: "Periwinkle", bg: "linear-gradient(160deg,#e6e9fd,#aab4f2 55%,#97a1ea)", card: "rgba(243,245,255,0.6)", button: "#3f4cb5" },
-  { id: "blossom", name: "Blossom", bg: "linear-gradient(160deg,#fff6f9,#f6d3e1 55%,#efbcd1)", card: "rgba(255,248,251,0.66)", button: "#b8376e" },
-  { id: "frost", name: "Frost", bg: "#cfe2ee", card: "rgba(246,251,255,0.6)", button: "#6ba3cc" },
-  { id: "meadow", name: "Meadow", bg: "#a8cc92", card: "rgba(246,250,240,0.6)", button: "#689d59" },
-  { id: "lagoon", name: "Sea Glass", bg: "linear-gradient(160deg,#e2f6f3,#8fd3cf 55%,#6cc1c3)", card: "rgba(238,250,248,0.6)", button: "#00646a" },
-  { id: "celadon", name: "Celadon", bg: "linear-gradient(160deg,#e0ebe3,#cfe0d5)", card: "rgba(248,252,249,0.62)", button: "#2b6854" },
-  { id: "rose", name: "Rosé", bg: "linear-gradient(160deg,#fbefe9,#eec9c3 55%,#e2aca6)", card: "rgba(255,249,246,0.64)", button: "#8e2945" },
-  { id: "seasalt", name: "Sea Salt", bg: "linear-gradient(160deg,#f2fbfb,#cfeceb 55%,#a7d8d8)", card: "rgba(247,253,253,0.64)", button: "#1d6670" },
-  { id: "deepblue", name: "Deep Blue", bg: "#14486e", card: "rgba(26,60,92,0.6)", button: "#6cb8f0", dark: true },
-  { id: "night", name: "Night", bg: "#1e293b", card: "rgba(51,65,85,0.6)", button: "#9185db", dark: true },
-  { id: "forest", name: "Forest", bg: "#21483a", card: "rgba(40,78,64,0.6)", button: "#5fbf8f", dark: true },
-  { id: "dusk", name: "Dusk", bg: "#1f1630", card: "rgba(43,32,63,0.6)", button: "#cf94c0", dark: true, starry: true },
-  { id: "constellations", name: "Constellations", bg: "linear-gradient(160deg,#070c22,#121c42 55%,#1c2a5c)", card: "rgba(24,34,74,0.6)", button: "#e8c46a", dark: true, starry: true },
-  { id: "milkyway", name: "Milky Way", bg: "linear-gradient(160deg,#05060e,#0d0f20 55%,#1a1830)", card: "rgba(24,24,42,0.6)", button: "#e6a6b8", dark: true, starry: true },
-  { id: "starlake", name: "Starlit Lake", bg: "linear-gradient(180deg,#050b16,#0c1c30 60%,#12304a)", card: "rgba(20,36,54,0.6)", button: "#9fd3e6", dark: true, starry: true },
-  { id: "meteor", name: "Meteor Shower", bg: "linear-gradient(160deg,#060a1c,#0f1634 55%,#1b2350)", card: "rgba(22,30,64,0.6)", button: "#ffb07a", dark: true, starry: true },
-  { id: "abyss", name: "Abyss", bg: "#0a4550", card: "rgba(20,62,74,0.6)", button: "#4de0c8", dark: true },
-  { id: "nebula", name: "Nebula", bg: "#3a1f4d", card: "rgba(48,28,66,0.6)", button: "#a97ef5", dark: true, starry: true },
-  { id: "moonlit", name: "Moonlit", bg: "#26365c", card: "rgba(36,50,84,0.6)", button: "#c9d8f0", dark: true, starry: true },
-  { id: "snowfall", name: "Snowfall", bg: "linear-gradient(160deg,#c9def0,#dcebf7 55%,#f6fafd)", card: "rgba(250,253,255,0.62)", button: "#2f5f93" },
-  { id: "gingerbread", name: "Gingerbread", bg: "linear-gradient(160deg,#f3dcc0,#d9a878 55%,#bd8152)", card: "rgba(255,248,236,0.72)", button: "#9c3b22" },
-  { id: "candycane", name: "Candy Cane", bg: "linear-gradient(180deg,#c81e3a 0 12%,#fff 12% 20%,#c81e3a 20% 28%,#ffffff 28% 60%,#f9e1e5)", card: "rgba(255,255,255,0.85)", button: "#c81e3a" },
-  { id: "evergreen", name: "Evergreen", bg: "linear-gradient(160deg,#0b1a13,#173528 55%,#22473a)", card: "rgba(28,58,44,0.6)", button: "#e3b85c", dark: true },
-  { id: "winter", name: "Winter Night", bg: "#2b3d55", card: "rgba(40,55,78,0.6)", button: "#9fd0f0", dark: true, starry: true },
-  { id: "lumen", name: "Emberlight", bg: "#3d2f3f", card: "rgba(52,40,56,0.6)", button: "#f0a860", dark: true },
+  { id: "ocean", name: "Sky Blue", bg: "linear-gradient(160deg,#c4e0ff,#9dccff 45%,#87beff)", card: "rgba(255,252,246,0.53)", button: "#3b6cbd" },
+  { id: "matcha", name: "Matcha", bg: "linear-gradient(160deg,#d9ecc8,#bfdea3 45%,#a9d18d)", card: "rgba(254,251,242,0.54)", button: "#4b8244" },
+  { id: "lavender", name: "Lavender", bg: "linear-gradient(160deg,#e2d6ff,#cdb7fc 45%,#bba0f5)", card: "rgba(255,252,255,0.54)", button: "#824ba2" },
+  { id: "periwinkle", name: "Periwinkle", bg: "linear-gradient(160deg,#d1daff,#b2beff 45%,#9ca9ff)", card: "rgba(254,254,255,0.54)", button: "#4857ba" },
+  { id: "blossom", name: "Blossom", bg: "linear-gradient(160deg,#ffe4ef,#fecfe2 45%,#fcc1da)", card: "rgba(255,247,250,0.53)", button: "#be4576" },
+  { id: "frost", name: "Frost", bg: "linear-gradient(160deg,#abcde6,#a7cae5 45%,#aacce6)", card: "rgba(255,255,255,0.4)", button: "#74a8cf" },
+  { id: "seaspray", name: "Sea Glass", bg: "linear-gradient(160deg,#c7efed,#a0e3e0 45%,#86d9d8)", card: "rgba(244,252,252,0.5)", button: "#256e75" },
+  { id: "celadon", name: "Celadon", bg: "linear-gradient(160deg,#d5e8db,#cbe2d3 45%,#c0daca)", card: "rgba(249,252,249,0.5)", button: "#39705d" },
+  { id: "deepblue", name: "Deep Blue", bg: "linear-gradient(160deg,#081826,#14486e 45%,#1a5a86)", card: "rgba(27,60,92,0.6)", button: "#76bcf1", dark: true },
+  { id: "night", name: "Night", bg: "linear-gradient(160deg,#223149,#1a2941 45%,#213048)", card: "rgba(52,65,85,0.48)", button: "#978cde", dark: true },
+  { id: "forest", name: "Forest", bg: "linear-gradient(160deg,#325548,#21483a 45%,#305446)", card: "rgba(40,78,63,0.6)", button: "#6ac396", dark: true },
+  { id: "dusk", name: "Dusk", bg: "linear-gradient(160deg,#171021,#1f1630 45%,#2b1f42)", card: "rgba(43,32,63,0.6)", button: "#d29ac4", dark: true, starry: true },
+  { id: "constellations", name: "Constellations", bg: "linear-gradient(160deg,#070c22,#121c42 45%,#1c2a5c)", card: "rgba(23,33,73,0.6)", button: "#e9c874", dark: true, starry: true },
+  { id: "milkyway", name: "Milky Way", bg: "linear-gradient(160deg,#05060e,#0d0f20 45%,#1a1830)", card: "rgba(23,23,42,0.6)", button: "#e8abbc", dark: true, starry: true },
+  { id: "starlake", name: "Starlit Lake", bg: "linear-gradient(160deg,#050b16,#0c1c30 45%,#12304a)", card: "rgba(20,37,53,0.6)", button: "#a5d6e8", dark: true, starry: true },
+  { id: "meteor", name: "Meteor Shower", bg: "linear-gradient(160deg,#060a1c,#0f1634 45%,#1b2350)", card: "rgba(22,30,63,0.6)", button: "#ffb582", dark: true, starry: true },
+  { id: "abyss", name: "Abyss", bg: "linear-gradient(160deg,#062b33,#0a4550 45%,#0e5a64)", card: "rgba(20,62,73,0.6)", button: "#5ee2cb", dark: true },
+  { id: "nebula", name: "Nebula", bg: "linear-gradient(160deg,#160f2e,#3a1f4d 45%,#4d2a60)", card: "rgba(48,28,67,0.6)", button: "#ae86f6", dark: true, starry: true },
+  { id: "moonlit", name: "Moonlit", bg: "linear-gradient(160deg,#131a2e,#26365c 45%,#34466e)", card: "rgba(37,50,83,0.6)", button: "#ccdaf1", dark: true, starry: true },
+  { id: "snowfall", name: "Snowfall", bg: "linear-gradient(160deg,#c9def0,#dcebf7 45%,#f6fafd)", card: "rgba(250,253,255,0.62)", button: "#3b689a" },
+  { id: "gingerbread", name: "Gingerbread", bg: "linear-gradient(160deg,#f3dcc0,#d9a878 45%,#bd8152)", card: "rgba(255,248,236,0.72)", button: "#a34730" },
+  { id: "candycane", name: "Candy Cane", bg: "linear-gradient(180deg,#c81e3a 0 12%,#fff 12% 20%,#c81e3a 20% 28%,#ffffff 28% 60%,#f9e1e5)", card: "rgba(255,255,255,0.85)", button: "#cd3545" },
+  { id: "evergreen", name: "Evergreen", bg: "linear-gradient(160deg,#0b1a13,#173528 45%,#22473a)", card: "rgba(28,58,43,0.6)", button: "#e5bc68", dark: true },
+  { id: "winter", name: "Winter Night", bg: "linear-gradient(160deg,#1a2436,#2b3d55 45%,#3a4e68)", card: "rgba(40,55,78,0.6)", button: "#a5d3f1", dark: true, starry: true },
+  { id: "lumen", name: "Emberlight", bg: "linear-gradient(160deg,#4b3d4d,#3d2f3f 45%,#493c4b)", card: "rgba(52,40,57,0.6)", button: "#f1ad6b", dark: true },
   // id isn't "sunset": that's a legacy alias (migrates to dusk)
-  { id: "pinksunset", name: "Pink Sunset", bg: "linear-gradient(180deg,#6a3a86,#e0628e 50%,#ffb070)", card: "rgba(255,242,245,0.74)", button: "#c2305f" },
-  { id: "sunbeam", name: "Sunbeam", bg: "linear-gradient(160deg,#fbecc8,#efd29a 55%,#dcaa5e)", card: "rgba(255,250,238,0.66)", button: "#9a5a12" },
-  { id: "opal", name: "Opal", bg: "linear-gradient(160deg,#fbfaf8,#ece8f2 55%,#dfe6ef)", card: "rgba(255,255,255,0.6)", button: "#6b5aa8" },
-  { id: "bubblebath", name: "Bubble Bath", bg: "linear-gradient(160deg,#f3f3fd,#d9dcf3 55%,#bcc0ea)", card: "rgba(250,250,255,0.64)", button: "#5d52b5" },
-  { id: "nacre", name: "Mother of Pearl", bg: "linear-gradient(160deg,#fbf8f2,#efe8dc 55%,#e2d8c8)", card: "rgba(255,253,249,0.62)", button: "#6e5a4a" },
-  { id: "honeycomb", name: "Honeycomb", bg: "linear-gradient(160deg,#fff7e6,#f6e2b3 55%,#ebc777)", card: "rgba(255,251,240,0.64)", button: "#94600a" },
-  { id: "prism", name: "Prism", bg: "linear-gradient(160deg,#ffffff,#f1f2f7 55%,#e4e6f0)", card: "rgba(255,255,255,0.64)", button: "#4b4fb0" },
-  { id: "silk", name: "Silk", bg: "linear-gradient(160deg,#fcf4ec,#f1ddd0 55%,#e3c2ae)", card: "rgba(255,250,246,0.64)", button: "#8f5442" },
-  { id: "neonrim", name: "Neon Edge", bg: "linear-gradient(160deg,#050507,#0c0b10 55%,#111017)", card: "rgba(30,28,38,0.6)", button: "#b48cff", dark: true },
-  { id: "oilslick", name: "Oil Slick", bg: "linear-gradient(160deg,#050507,#0c0b10 55%,#111017)", card: "rgba(30,28,38,0.6)", button: "#b48cff", dark: true },
-  { id: "boneyard", name: "Boneyard", bg: "linear-gradient(160deg,#121016,#1f1c24 50%,#2c2733)", card: "rgba(38,34,44,0.62)", button: "#e2d6b8", dark: true },
-  { id: "witchy", name: "Witch's Brew", bg: "linear-gradient(160deg,#140a22,#2a1640 50%,#3a1f52)", card: "rgba(44,26,64,0.6)", button: "#8fdc6a", dark: true, starry: true },
-  { id: "haunted", name: "Haunted", bg: "linear-gradient(160deg,#0f171d,#1c2a33 50%,#283a44)", card: "rgba(32,46,56,0.6)", button: "#9fdfe6", dark: true },
-  { id: "candycorn", name: "Candy Corn", bg: "linear-gradient(180deg,#fff6e2,#ffd27a 50%,#f6a04d)", card: "rgba(255,251,242,0.74)", button: "#b9500e" },
-  { id: "aurora", name: "Aurora", bg: "linear-gradient(160deg,#070b1e 20%,#1f9e78 55%,#6a4fc9 80%,#0b1430)", card: "rgba(16,26,54,0.55)", button: "#9b79fe", dark: true, starry: true },
+  { id: "pinksunset", name: "Pink Sunset", bg: "linear-gradient(160deg,#784790,#e678a0 45%,#ffbd88)", card: "rgba(255,242,246,0.74)", button: "#c74068" },
+  { id: "sunbeam", name: "Sunbeam", bg: "linear-gradient(160deg,#fbecc8,#efd29a 45%,#dcaa5e)", card: "rgba(255,250,238,0.66)", button: "#a06427" },
+  { id: "opal", name: "Opal", bg: "linear-gradient(160deg,#fbfaf8,#ece8f2 45%,#dfe6ef)", card: "rgba(255,255,255,0.6)", button: "#7364ae" },
+  { id: "bubblebath", name: "Bubble Bath", bg: "linear-gradient(160deg,#f3f3fd,#d9dcf3 45%,#bcc0ea)", card: "rgba(250,250,255,0.64)", button: "#655dba" },
+  { id: "nacre", name: "Mother of Pearl", bg: "linear-gradient(160deg,#fbf8f2,#efe8dc 45%,#e2d8c8)", card: "rgba(255,253,249,0.62)", button: "#766354" },
+  { id: "honeycomb", name: "Honeycomb", bg: "linear-gradient(160deg,#fff7e6,#f6e2b3 45%,#ebc777)", card: "rgba(255,250,239,0.64)", button: "#9b6923" },
+  { id: "prism", name: "Prism", bg: "linear-gradient(160deg,#ffffff,#f1f2f7 45%,#e4e6f0)", card: "rgba(255,255,255,0.64)", button: "#545ab5" },
+  { id: "silk", name: "Silk", bg: "linear-gradient(160deg,#fcf4ec,#f1ddd0 45%,#e3c2ae)", card: "rgba(255,250,246,0.64)", button: "#965e4d" },
+  { id: "neonrim", name: "Neon Edge", bg: "linear-gradient(160deg,#050507,#0c0b10 45%,#111017)", card: "rgba(20,18,26,1)", button: "#b893ff", dark: true },
+  { id: "oilslick", name: "Oil Slick", bg: "linear-gradient(160deg,#050507,#0c0b10 45%,#111017)", card: "rgba(20,18,26,1)", button: "#b893ff", dark: true },
+  { id: "boneyard", name: "Boneyard", bg: "linear-gradient(160deg,#121016,#1f1c24 45%,#2c2733)", card: "rgba(39,34,44,0.62)", button: "#e4d8bc", dark: true },
+  { id: "witchy", name: "Witch's Brew", bg: "linear-gradient(160deg,#140a22,#2a1640 45%,#3a1f52)", card: "rgba(43,27,63,0.6)", button: "#96de74", dark: true, starry: true },
+  { id: "haunted", name: "Haunted", bg: "linear-gradient(160deg,#0f171d,#1c2a33 45%,#283a44)", card: "rgba(32,47,57,0.6)", button: "#a5e1e8", dark: true },
+  { id: "candycorn", name: "Candy Corn", bg: "linear-gradient(160deg,#fff6e2,#ffd27a 45%,#f6a04d)", card: "rgba(255,251,242,0.74)", button: "#be5b26" },
+  { id: "aurora", name: "Aurora", bg: "linear-gradient(160deg,#070b1e 20%,#1f9e78 55%,#6a4fc9 80%,#0b1430)", card: "rgba(16,26,55,0.55)", button: "#a082ff", dark: true, starry: true },
+  // seasonal packs (see SEASONS). swatches are measured from the rendered theme
+  { id: "cherryrain", name: "Cherry Rain", bg: "linear-gradient(160deg,#fff2f5,#f8d2dd 45%,#f1b3c6)", card: "rgba(255,248,250,0.64)", button: "#c23f6b" },
+  { id: "tulipfield", name: "Tulip Field", bg: "linear-gradient(160deg,#fff4ec,#ffd9c7 45%,#cfe6b8)", card: "rgba(255,251,246,0.66)", button: "#c3463a" },
+  { id: "easterpastel", name: "Easter Pastel", bg: "linear-gradient(160deg,#fdf8ff,#e7dcf8 45%,#d4efe2)", card: "rgba(255,253,255,0.64)", button: "#785bb2" },
+  { id: "aprilshowers", name: "April Showers", bg: "linear-gradient(160deg,#eff5f9,#d3e1eb 45%,#b9cedd)", card: "rgba(250,253,255,0.62)", button: "#466e8e" },
+  { id: "beachday", name: "Beach Day", bg: "linear-gradient(160deg,#e8f7fb,#bfe7f1 45%,#f2dfb6)", card: "rgba(255,252,244,0.66)", button: "#226978" },
+  { id: "lemonadestand", name: "Lemonade", bg: "linear-gradient(160deg,#fffbe2,#fff0a8 45%,#ffdf78)", card: "rgba(255,254,244,0.68)", button: "#855a1b" },
+  { id: "fireflynight", name: "Firefly Night", bg: "linear-gradient(160deg,#0b1612,#16291f 45%,#1f3a2c)", card: "rgba(26,46,36,0.62)", button: "#f1d26e", dark: true },
+  { id: "poolparty", name: "Pool Party", bg: "linear-gradient(160deg,#e3fbff,#a9ecf6 45%,#74d8ec)", card: "rgba(248,255,255,0.64)", button: "#226b7c" },
+  { id: "maple", name: "Maple", bg: "linear-gradient(160deg,#fbe9d8,#f2c39a 45%,#e39a63)", card: "rgba(255,248,240,0.66)", button: "#a74022" },
+  { id: "harvest", name: "Harvest", bg: "linear-gradient(160deg,#fbf2dc,#ecd7a3 45%,#d9b56a)", card: "rgba(255,251,240,0.66)", button: "#84571d" },
+  { id: "rainycafe", name: "Rainy Café", bg: "linear-gradient(160deg,#1c1714,#2c241f 45%,#3a2f28)", card: "rgba(52,42,36,0.6)", button: "#e2b582", dark: true },
+  { id: "cozysweater", name: "Cozy Sweater", bg: "linear-gradient(160deg,#f7ece4,#e8cfc0 45%,#d4ae98)", card: "rgba(255,249,245,0.66)", button: "#934935" },
+  { id: "sweetheart", name: "Sweetheart", bg: "linear-gradient(160deg,#fff0f3,#ffc4d0 45%,#ff98ab)", card: "rgba(255,247,249,0.68)", button: "#b22d4d" },
+  { id: "rosewater", name: "Rosé", bg: "linear-gradient(160deg,#fbf1ed,#efd3cb 45%,#e4bea6)", card: "rgba(255,250,248,0.66)", button: "#944052" },
+  { id: "loveletter", name: "Love Letter", bg: "linear-gradient(160deg,#fbf5ec,#f1e3cf 45%,#e3cdb0)", card: "rgba(255,252,246,0.7)", button: "#aa373b" },
 ];
 
 // premium fonts render under a divider like the themes
-export const PREMIUM_FONTS = ["regal", "novel", "luxe"];
+export const PREMIUM_FONTS = ["regal", "luxe", "storybook"];
 
 // families/weights live in App.css under [data-font="…"]; previews scope
 // them by setting data-font on the preview element. `families` are google
 // fonts css2 specs; only the active pair loads up front.
 export const FONTS = [
-  { id: "fun", name: "Fun", desc: "Chewy + Nunito", families: ["Chewy", "Nunito:wght@400;500;600;700;800"] },
-  { id: "playful", name: "Playful", desc: "Fredoka + Nunito", families: ["Fredoka:wght@600", "Nunito:wght@400;500;600;700;800"] },
-  { id: "modern", name: "Modern", desc: "Bricolage Grotesque + Inter", families: ["Bricolage+Grotesque:opsz,wght@12..96,700", "Inter:wght@400;500;600;700"] },
+  { id: "friendly", name: "Friendly", desc: "Fredoka + Nunito", families: ["Fredoka:wght@600", "Nunito:wght@400;500;600;700"] },
+  { id: "bold", name: "Bold", desc: "Bricolage Grotesque + Inter", families: ["Bricolage+Grotesque:opsz,wght@12..96,800", "Inter:wght@400;500;600;700"] },
+  { id: "calm", name: "Calm", desc: "Comfortaa + Lexend", families: ["Comfortaa:wght@700", "Lexend:wght@400;500;600;700"] },
   { id: "elegant", name: "Elegant", desc: "Fraunces + Figtree", families: ["Fraunces:opsz,wght@9..144,600", "Figtree:wght@400;500;600;700"] },
-  { id: "rounded", name: "Rounded", desc: "Quicksand + DM Sans", families: ["Quicksand:wght@700", "DM+Sans:wght@400;500;600;700"] },
   { id: "script", name: "Script", desc: "Dancing Script + Figtree", families: ["Dancing+Script:wght@700", "Figtree:wght@400;500;600;700"] },
+  { id: "notebook", name: "Notebook", desc: "Caveat + Nunito Sans", families: ["Caveat:wght@700", "Nunito+Sans:wght@400;500;600;700"] },
   { id: "regal", name: "Regal", desc: "Cinzel + Manrope", families: ["Cinzel:wght@700", "Manrope:wght@400;500;600;700"] },
-  { id: "novel", name: "Novel", desc: "Lora Italic + DM Sans", families: ["Lora:ital,wght@1,600", "DM+Sans:wght@400;500;600;700"] },
   { id: "luxe", name: "Luxe", desc: "Marcellus + Figtree", families: ["Marcellus", "Figtree:wght@400;500;600;700"] },
+  { id: "storybook", name: "Storybook", desc: "Cormorant Garamond + Lato", families: ["Cormorant+Garamond:wght@700", "Lato:wght@400;700"] },
 ];
 
 const FONT_KEY = "app-font";
@@ -123,8 +141,22 @@ export function loadAllFontPreviews() {
   setFontLink("font-previews", fontHref(FONTS.flatMap((f) => f.families)));
 }
 
+// retired font ids -> the closest current pair. applied on every apply, so
+// both saved and synced picks land on a real font
+const FONT_ALIASES = {
+  fun: "friendly",
+  playful: "friendly",
+  rounded: "friendly",
+  modern: "bold",
+  clean: "bold",
+  novel: "storybook",
+  editorial: "storybook",
+  deco: "regal",
+};
+
 export function applyFont(id) {
-  const font = FONTS.find((f) => f.id === id) ?? FONTS.find((f) => f.id === "elegant");
+  const wanted = FONT_ALIASES[id] ?? id;
+  const font = FONTS.find((f) => f.id === wanted) ?? FONTS.find((f) => f.id === "elegant");
   document.documentElement.dataset.font = font.id;
   setFontLink("font-active", fontHref(font.families));
   try {
@@ -162,6 +194,13 @@ export function applyTheme(theme, variant) {
   root.dataset.variant = variant;
   root.toggleAttribute("data-dark", !!entry.dark);
   root.toggleAttribute("data-starry", !!entry.starry);
+  // the free Classic pack (not premium, not seasonal): App.css gives these a
+  // richer layered background and sheened cards
+  root.toggleAttribute(
+    "data-classic",
+    !PREMIUM_THEMES.includes(entry.id) &&
+      !SEASONS.some((s) => s.themes.includes(entry.id)),
+  );
   root.style.colorScheme = entry.dark ? "dark" : "light";
   // mobile browser bar matches the theme (first color of the swatch)
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -178,8 +217,12 @@ export function applyTheme(theme, variant) {
 // substring replaces used to mangle live ids ("pinksunset" became
 // "sakuratwilight").
 const THEME_ALIASES = {
-  purple: "wisteria",
-  pink: "sakura",
+  purple: "lavender",
+  wisteria: "lavender",
+  rose: "blossom",
+  pink: "blossom",
+  sakura: "blossom",
+  meadow: "matcha",
   mint: "matcha",
   peach: "blossom",
   clementine: "blossom",
@@ -211,7 +254,9 @@ const THEME_ALIASES = {
   rainy: "frost",
   glasshouse: "celadon",
   watercolor: "frost",
-  koi: "lagoon",
+  koi: "seaspray",
+  lagoon: "seaspray",
+  seasalt: "seaspray",
   starry: "constellations",
   eclipse: "meteor",
   city: "meteor",
@@ -244,7 +289,14 @@ export const CALM_OPTIONS = [
 export function applyCalm(calm) {
   // calm = boolean on master switch, or object { on, options: {...} }
   const on = typeof calm === "boolean" ? calm : calm?.on;
-  document.documentElement.dataset.calm = on ? "true" : "false";
+  const root = document.documentElement;
+  root.dataset.calm = on ? "true" : "false";
+  // calm's Reduce motion option (on unless switched off); Settings motion
+  // follows this rather than the on/off switch alone
+  root.toggleAttribute(
+    "data-calm-still",
+    !!on && (typeof calm === "boolean" || calm?.options?.reduceMotion !== false),
+  );
   try {
     localStorage.setItem(CALM_KEY, JSON.stringify(calm));
   } catch {
@@ -255,10 +307,12 @@ export function applyCalm(calm) {
 export function currentCalm() {
   try {
     const saved = JSON.parse(localStorage.getItem(CALM_KEY));
-    if (saved === true || saved?.on) {
-      return { on: true, options: saved?.options || {} };
-    }
-    return { on: false, options: {} };
+    // options load even while calm is off: they're editable in Settings
+    // and take effect when it's turned on
+    return {
+      on: saved === true || !!saved?.on,
+      options: saved?.options || {},
+    };
   } catch {
     return { on: false, options: {} };
   }

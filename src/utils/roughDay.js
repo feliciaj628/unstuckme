@@ -17,6 +17,19 @@ export const CARE_CATEGORY = "Care";
 // stages are shown one at a time; any number of steps (even none) is fine
 export const ROUGH_STAGES = [
   {
+    id: "reset",
+    title: "Reset",
+    steps: [
+      { id: "shower", text: "Take a shower" },
+      { id: "air", text: "Get some fresh air" },
+      { id: "five", text: "Put away 3 things" },
+      { id: "surface", text: "Clear one surface" },
+      { id: "bed", text: "Make your bed" },
+      { id: "tabs", text: "Close old tabs" },
+      { id: "notifs", text: "Clear notifications" },
+    ],
+  },
+  {
     id: "basics",
     title: "Basics",
     steps: [
@@ -27,18 +40,6 @@ export const ROUGH_STAGES = [
       { id: "teeth", text: "Brush your teeth" },
       { id: "wash", text: "Wash your face" },
       { id: "clothes", text: "Fresh clothes" },
-    ],
-  },
-  {
-    id: "reset",
-    title: "Reset",
-    steps: [
-      { id: "air", text: "Get some fresh air" },
-      { id: "five", text: "Put away 3 things" },
-      { id: "surface", text: "Clear one surface" },
-      { id: "bed", text: "Make your bed" },
-      { id: "tabs", text: "Close old tabs" },
-      { id: "notifs", text: "Clear notifications" },
     ],
   },
   {

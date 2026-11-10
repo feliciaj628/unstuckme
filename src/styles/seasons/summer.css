@@ -1,0 +1,349 @@
+/* ---- summer (seasonal pack: beachday, lemonadestand, fireflynight, poolparty) ----
+   tokens + decorations for this pack. loaded after App.css (see App.jsx),
+   so these [data-theme] blocks win over the shared defaults there, exactly
+   like the theme blocks inside App.css.
+   the page stops (--bg-1/2/3) and --card-bg sit in a :not(faded/vivid)
+   block: loaded this late, a plain [data-theme] block would also beat the
+   computed faded/vivid mixes in App.css. fireflynight is dark (data-dark);
+   the light three use dark ink titles with a white edge. */
+
+/* beach day: clear sky fading down to warm sand, ocean-teal accent; a soft
+   wave line laps along the bottom */
+[data-theme="beachday"] {
+  --bg: #bfe7f1;
+  --card-tint: rgb(255 252 244);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(255 253 248 / 0.78);
+  --pill-hover: rgb(255 253 248 / 0.96);
+  --panel-bg: rgb(253 251 245 / 0.95);
+  --chip-bg: rgb(234 246 249 / 0.92);
+  --field-border: #a6d5df;
+  --text-main: #143a47;
+  --text-soft: #1f4b58;
+  --text-faint: #46666f;
+  --overlay-bg: rgb(240 249 251 / 0.82);
+  --nav-active: #0b6577;
+  --nav-text: #143a47;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #0a6070;
+  --shadow-tint: #1d4a56;
+  --bloom-1: rgb(255 232 186 / 0.35);
+  --bloom-2: rgb(255 255 255 / 0.3);
+  --wave-opacity: 0.8;
+}
+
+[data-theme="beachday"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #e8f7fb;
+  --bg-3: #f2dfb6;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* lemonade: sunny lemon yellows, deep amber accent; lemon slices and little
+   sparkles scattered around */
+[data-theme="lemonadestand"] {
+  --bg: #fff0a8;
+  --card-tint: rgb(255 254 244);
+  --card-alpha: 0.68;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 254 244 / 0.8);
+  --pill-hover: rgb(255 254 244 / 0.97);
+  --panel-bg: rgb(255 253 240 / 0.95);
+  --chip-bg: rgb(255 246 206 / 0.92);
+  --field-border: #ecd27a;
+  --text-main: #46330a;
+  --text-soft: #5a4312;
+  --text-faint: #786024;
+  --overlay-bg: rgb(255 251 230 / 0.82);
+  --nav-active: #875700;
+  --nav-text: #46330a;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.95);
+  --btn-base: #7d5000;
+  --shadow-tint: #7a5a08;
+  --bloom-1: rgb(255 255 255 / 0.3);
+  --bloom-2: rgb(255 248 200 / 0.35);
+  --lemon-opacity: 0.7;
+}
+
+[data-theme="lemonadestand"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fffbe2;
+  --bg-3: #ffdf78;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* firefly night (dark): deep summer-night meadow green, warm firefly-gold
+   accent; fireflies glow over a dark grass silhouette */
+[data-theme="fireflynight"] {
+  --bg: #16291f;
+  --card-tint: rgb(26 46 36);
+  --card-alpha: 0.62;
+  --card-border: rgb(243 211 107 / 0.22);
+  --pill-bg: rgb(40 66 52 / 0.65);
+  --pill-hover: rgb(54 86 68 / 0.85);
+  --panel-bg: rgb(20 36 28 / 0.95);
+  --chip-bg: rgb(40 66 52 / 0.7);
+  --field-border: #3d6250;
+  --text-main: #e6efe0;
+  --text-soft: #c0d2bf;
+  --text-faint: #98ad99;
+  --overlay-bg: rgb(6 12 9 / 0.78);
+  --nav-active: #f3d36b;
+  --nav-text: #e6efe0;
+  --title-text: color-mix(in oklch, #f6f3e0 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f6f3e0 72%, var(--nav-active));
+  --btn-base: #f0cf62;
+  --shadow-tint: #050b08;
+  --bloom-1: rgb(243 211 107 / 0.1);
+  --bloom-2: rgb(140 200 120 / 0.08);
+  --firefly-opacity: 0.85;
+}
+
+[data-theme="fireflynight"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #0b1612;
+  --bg-2: #16291f;
+  --bg-3: #1f3a2c;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* pool party: bright aqua pool water, deep teal accent; caustic light
+   ripples slide slowly across the page */
+[data-theme="poolparty"] {
+  --bg: #a9ecf6;
+  --card-tint: rgb(248 255 255);
+  --card-alpha: 0.64;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(250 255 255 / 0.78);
+  --pill-hover: rgb(250 255 255 / 0.96);
+  --panel-bg: rgb(244 253 255 / 0.95);
+  --chip-bg: rgb(226 248 252 / 0.92);
+  --field-border: #8fd5e2;
+  --text-main: #0f3a44;
+  --text-soft: #184a55;
+  --text-faint: #3c6670;
+  --overlay-bg: rgb(236 251 254 / 0.82);
+  --nav-active: #076477;
+  --nav-text: #0f3a44;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  --btn-base: #076274;
+  --shadow-tint: #0d4a58;
+  --bloom-1: rgb(255 255 255 / 0.28);
+  --bloom-2: rgb(200 250 255 / 0.3);
+  --caustic-opacity: 0.5;
+}
+
+[data-theme="poolparty"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #e3fbff;
+  --bg-3: #74d8ec;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* intensity = how much decoration shows */
+[data-theme="beachday"][data-variant="faded"] { --wave-opacity: 0.5; }
+[data-theme="beachday"][data-variant="vivid"] { --wave-opacity: 1; }
+[data-theme="lemonadestand"][data-variant="faded"] { --lemon-opacity: 0.45; }
+[data-theme="lemonadestand"][data-variant="vivid"] { --lemon-opacity: 0.9; }
+[data-theme="fireflynight"][data-variant="faded"] { --firefly-opacity: 0.6; }
+[data-theme="fireflynight"][data-variant="vivid"] { --firefly-opacity: 1; }
+[data-theme="poolparty"][data-variant="faded"] { --caustic-opacity: 0.35; }
+[data-theme="poolparty"][data-variant="vivid"] { --caustic-opacity: 0.75; }
+
+/* faded: soften the button toward the theme's own page color rather than
+   the generic gray, so the label keeps 4.5:1 and the hue stays warm/clear */
+[data-theme="beachday"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #bfe7f1);
+}
+
+[data-theme="lemonadestand"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #fff0a8);
+}
+
+[data-theme="poolparty"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #a9ecf6);
+}
+
+/* ---- summer decorations ----
+   fixed layers behind the page (z -1). moving layers follow the THEMES.md
+   rules: they extend 1200px past the viewport and shift by exactly 1200px
+   (summer-drift-x), and every tile width divides 1200. */
+:is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::before,
+:is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::after,
+[data-theme="fireflynight"] body::before,
+[data-theme="fireflynight"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes summer-drift-x {
+  to {
+    transform: translateX(1200px);
+  }
+}
+
+/* beach day: a far wash of shallow water (600px tiles, ::before) and a
+   white foam line in front (400px tiles, ::after), drifting opposite ways */
+[data-theme="beachday"]::before,
+[data-theme="beachday"]::after {
+  inset: auto 0 0 -1200px;
+  opacity: var(--wave-opacity);
+}
+
+[data-theme="beachday"]::before {
+  height: 130px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='130' viewBox='0 0 600 130'%3E %3Cpath d='M0 52Q75 26 150 52T300 52T450 52T600 52V130H0Z' fill='%233fb3c6' fill-opacity='.30'/%3E %3Cpath d='M0 52Q75 26 150 52T300 52T450 52T600 52' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2'/%3E %3C/svg%3E") 0 100% / 600px 130px repeat-x;
+  animation: summer-drift-x 140s linear infinite;
+}
+
+[data-theme="beachday"]::after {
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='90' viewBox='0 0 400 90'%3E %3Cpath d='M0 34Q50 20 100 34T200 34T300 34T400 34V90H0Z' fill='%23ffffff' fill-opacity='.30'/%3E %3Cpath d='M0 34Q50 20 100 34T200 34T300 34T400 34' fill='none' stroke='%23ffffff' stroke-opacity='.92' stroke-width='3' stroke-linecap='round'/%3E %3Cpath d='M0 52Q50 44 100 52T200 52T300 52T400 52' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='1.5'/%3E %3C/svg%3E") 0 100% / 400px 90px repeat-x;
+  animation: summer-drift-x 90s linear infinite reverse;
+}
+
+/* lemonade: lemon slices at a coprime tile (::before), sparkles on a
+   second coprime tile that glint (::after) */
+[data-theme="lemonadestand"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='310' viewBox='0 0 360 310'%3E%3Cdefs%3E %3Cg id='l'%3E%3Ccircle r='17' fill='%23f2bf1a'/%3E%3Ccircle r='15' fill='%23fff8d2'/%3E%3Ccircle r='13' fill='%23ffd842'/%3E %3Cpath d='M0-13V13M-13 0H13M-9.2-9.2L9.2 9.2M9.2-9.2L-9.2 9.2' stroke='%23fff8d2' stroke-width='1.6'/%3E%3Ccircle r='2.4' fill='%23fff8d2'/%3E%3C/g%3E %3Cg id='h'%3E%3Cpath d='M-17 0A17 17 0 0 1 17 0Z' fill='%23f2bf1a'/%3E%3Cpath d='M-15 0A15 15 0 0 1 15 0Z' fill='%23fff8d2'/%3E%3Cpath d='M-13 0A13 13 0 0 1 13 0Z' fill='%23ffd842'/%3E %3Cpath d='M0 0V-13M0 0L-9.2-9.2M0 0L9.2-9.2M0 0H-13M0 0H13' stroke='%23fff8d2' stroke-width='1.6'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23l' transform='translate(62 70) rotate(18)'/%3E %3Cuse href='%23h' transform='translate(238 44) rotate(-32) scale(.8)'/%3E %3Cuse href='%23l' transform='translate(296 196) rotate(52) scale(1.12)'/%3E %3Cuse href='%23h' transform='translate(132 232) rotate(160) scale(.85)'/%3E %3Cuse href='%23l' transform='translate(170 128) rotate(-12) scale(.62)'/%3E %3C/svg%3E") 0 0 / 360px 310px;
+  opacity: var(--lemon-opacity);
+}
+
+[data-theme="lemonadestand"]::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='283' height='251' viewBox='0 0 283 251'%3E%3Cdefs%3E %3Cpath id='s' d='M0-7L1.4-1.4L7 0L1.4 1.4L0 7L-1.4 1.4L-7 0L-1.4-1.4Z'/%3E%3C/defs%3E %3Cg fill='%23ffffff'%3E%3Cuse href='%23s' transform='translate(40 30)'/%3E%3Cuse href='%23s' transform='translate(212 92) scale(.7)'/%3E %3Cuse href='%23s' transform='translate(118 186) scale(.85)'/%3E%3Cuse href='%23s' transform='translate(250 214) scale(.55)'/%3E%3C/g%3E %3Cg fill='%23ffffff' fill-opacity='.9'%3E%3Ccircle cx='96' cy='64' r='1.8'/%3E%3Ccircle cx='172' cy='22' r='1.4'/%3E%3Ccircle cx='22' cy='140' r='1.6'/%3E %3Ccircle cx='190' cy='150' r='1.3'/%3E%3Ccircle cx='70' cy='226' r='1.5'/%3E%3C/g%3E %3Cg fill='%23e9a400' fill-opacity='.55'%3E%3Ccircle cx='150' cy='108' r='1.6'/%3E%3Ccircle cx='262' cy='40' r='1.3'/%3E%3Ccircle cx='30' cy='86' r='1.2'/%3E%3C/g%3E %3C/svg%3E") 137px 89px / 283px 251px;
+  opacity: var(--lemon-opacity);
+  animation: summer-sparkle 6s ease-in-out infinite;
+}
+
+@keyframes summer-sparkle {
+  0%, 100% {
+    opacity: var(--lemon-opacity);
+  }
+  50% {
+    opacity: calc(var(--lemon-opacity) * 0.35);
+  }
+}
+
+/* firefly night: far fireflies (html::before) behind a grass silhouette
+   (body::after), mid (body::before) and near (html::after) ones in front;
+   each layer wanders and pulses on its own cycle so they blink out of step */
+[data-theme="fireflynight"]::before,
+[data-theme="fireflynight"]::after,
+[data-theme="fireflynight"] body::before {
+  inset: -60px;
+  mask-image: linear-gradient(to top, black 35%, rgb(0 0 0 / 0.3) 100%);
+  opacity: var(--firefly-opacity);
+}
+
+[data-theme="fireflynight"]::before {
+  background:
+    radial-gradient(circle at 40px 60px, rgb(255 240 170) 0 1px, rgb(243 211 107 / 0.4) 2px, transparent 5px) 0 0 / 233px 197px,
+    radial-gradient(circle at 150px 30px, rgb(255 240 170) 0 1px, rgb(243 211 107 / 0.35) 2px, transparent 5px) 0 0 / 271px 229px,
+    radial-gradient(circle at 90px 140px, rgb(230 245 160) 0 1px, rgb(200 230 120 / 0.35) 2px, transparent 5px) 0 0 / 307px 263px;
+  animation:
+    summer-firefly-wander 17s ease-in-out infinite alternate,
+    summer-firefly-pulse 4.2s ease-in-out infinite;
+}
+
+[data-theme="fireflynight"] body::before {
+  background:
+    radial-gradient(circle at 60px 110px, rgb(255 244 180) 0 1.5px, rgb(243 211 107 / 0.45) 3px, transparent 8px) 0 0 / 331px 283px,
+    radial-gradient(circle at 220px 50px, rgb(255 244 180) 0 1.5px, rgb(243 211 107 / 0.4) 3px, transparent 8px) 0 0 / 389px 317px;
+  animation:
+    summer-firefly-wander 23s ease-in-out -6s infinite alternate-reverse,
+    summer-firefly-pulse 5.6s ease-in-out -2s infinite;
+}
+
+[data-theme="fireflynight"]::after {
+  background:
+    radial-gradient(circle at 120px 220px, rgb(255 248 200) 0 2.2px, rgb(245 214 110 / 0.5) 4px, rgb(243 211 107 / 0.12) 9px, transparent 16px) 0 0 / 467px 409px,
+    radial-gradient(circle at 330px 90px, rgb(255 248 200) 0 2px, rgb(245 214 110 / 0.45) 4px, rgb(243 211 107 / 0.1) 9px, transparent 15px) 0 0 / 523px 449px;
+  animation:
+    summer-firefly-wander 29s ease-in-out -11s infinite alternate,
+    summer-firefly-pulse 7s ease-in-out -4.5s infinite;
+}
+
+/* the meadow edge: a dark grass silhouette along the bottom, static */
+[data-theme="fireflynight"] body::after {
+  inset: auto 0 0 0;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='140' viewBox='0 0 600 140'%3E%3Cpath fill='%2307110b' d='M-3.1 140Q-2.9 113.5 -9.8 95.8Q-1.7 115.7 3.1 140ZM1.0 140Q2.2 107.1 -0.5 85.2Q3.1 109.9 5.6 140ZM6.0 140Q7.8 122.1 6.5 110.1Q8.7 123.6 10.6 140ZM9.3 140Q14.4 110.5 20.8 90.8Q15.4 112.9 14.1 140ZM12.6 140Q19.3 104.4 28.1 80.6Q20.5 107.3 18.6 140ZM16.8 140Q16.4 93.9 7.5 63.2Q17.7 97.8 23.6 140ZM21.7 140Q21.1 118.9 13.6 104.8Q22.2 120.6 27.0 140ZM27.5 140Q31.3 117.8 32.9 103.0Q32.5 119.6 33.7 140ZM32.8 140Q31.4 106.8 22.8 84.6Q32.3 109.5 37.4 140ZM36.3 140Q38.3 102.8 36.9 78.0Q39.3 105.9 41.5 140ZM40.9 140Q42.6 109.6 38.6 89.3Q43.9 112.1 47.6 140ZM47.1 140Q50.7 115.9 52.1 99.8Q51.8 117.9 53.0 140ZM53.0 140Q54.8 101.3 50.6 75.5Q56.2 104.5 60.1 140ZM57.6 140Q62.2 110.7 67.2 91.1Q63.1 113.1 62.4 140ZM61.7 140Q66.4 122.0 69.7 110.0Q67.7 123.5 68.2 140ZM67.1 140Q68.7 96.9 65.0 68.2Q70.0 100.5 73.4 140ZM72.3 140Q75.3 105.8 74.4 83.0Q76.6 108.7 79.0 140ZM80.1 140Q83.8 109.0 87.0 88.3Q84.7 111.6 84.7 140ZM84.9 140Q92.4 103.8 102.0 79.6Q93.7 106.8 91.6 140ZM90.1 140Q93.8 111.6 97.1 92.7Q94.7 114.0 94.6 140ZM94.9 140Q94.0 118.2 86.5 103.6Q94.9 120.0 99.5 140ZM100.5 140Q101.2 119.3 96.2 105.5Q102.3 121.0 106.0 140ZM106.8 140Q109.3 120.8 108.3 108.0Q110.5 122.4 112.7 140ZM113.7 140Q119.4 98.6 126.5 71.0Q120.4 102.1 118.9 140ZM117.4 140Q124.2 112.4 131.7 94.1Q125.6 114.7 124.5 140ZM122.0 140Q122.3 117.9 117.1 103.2Q123.3 119.8 127.1 140ZM127.3 140Q127.5 105.5 122.9 82.5Q128.4 108.4 131.7 140ZM130.6 140Q134.7 112.1 136.0 93.5Q136.1 114.4 137.7 140ZM136.8 140Q140.9 107.7 143.2 86.2Q142.2 110.4 143.1 140ZM139.7 140Q145.5 96.2 151.0 67.0Q146.9 99.9 146.6 140ZM147.0 140Q148.5 111.4 146.5 92.4Q149.4 113.8 151.7 140ZM152.4 140Q151.2 121.3 142.8 108.9Q152.2 122.9 157.4 140ZM156.3 140Q154.8 113.0 146.0 95.0Q155.7 115.2 160.7 140ZM159.9 140Q161.0 120.2 158.3 106.9Q161.9 121.8 164.4 140ZM166.1 140Q165.7 104.8 158.8 81.3Q166.7 107.7 171.2 140ZM169.6 140Q169.9 112.3 162.5 93.8Q171.2 114.6 176.4 140ZM177.7 140Q179.9 109.2 179.5 88.7Q180.8 111.8 182.3 140ZM180.0 140Q181.4 112.9 176.8 94.9Q182.8 115.2 186.8 140ZM184.1 140Q190.8 122.5 199.7 110.8Q192.0 124.0 190.0 140ZM187.7 140Q186.7 106.9 177.4 84.8Q187.8 109.7 193.6 140ZM195.0 140Q199.2 97.3 203.0 68.8Q200.2 100.9 200.1 140ZM199.1 140Q204.3 118.2 209.6 103.6Q205.5 120.0 205.0 140ZM204.8 140Q205.8 113.3 200.4 95.5Q207.1 115.5 211.5 140ZM211.7 140Q217.6 97.6 223.6 69.4Q219.0 101.2 218.4 140ZM218.3 140Q221.2 116.4 221.5 100.7Q222.3 118.4 223.7 140ZM221.6 140Q222.3 122.4 218.0 110.6Q223.3 123.8 226.7 140ZM226.4 140Q229.5 94.5 228.4 64.2Q230.9 98.3 233.4 140ZM234.4 140Q235.7 94.5 233.1 64.2Q236.7 98.3 239.4 140ZM237.7 140Q238.3 117.3 232.5 102.2Q239.5 119.2 243.9 140ZM244.3 140Q247.2 98.0 246.8 70.0Q248.5 101.5 250.5 140ZM250.1 140Q254.9 120.7 258.1 107.8Q256.3 122.3 257.1 140ZM257.3 140Q259.5 100.7 259.1 74.5Q260.5 104.0 262.2 140ZM262.3 140Q268.4 113.2 274.3 95.4Q269.8 115.5 269.4 140ZM267.2 140Q274.2 111.2 283.0 91.9Q275.5 113.6 273.7 140ZM270.7 140Q271.2 119.4 264.4 105.6Q272.6 121.1 277.6 140ZM276.8 140Q283.1 118.8 289.5 104.7Q284.5 120.6 283.9 140ZM283.6 140Q286.4 112.7 287.3 94.5Q287.3 115.0 288.4 140ZM286.1 140Q290.3 94.1 293.2 63.5Q291.5 97.9 292.0 140ZM292.4 140Q298.9 110.2 306.2 90.3Q300.2 112.7 299.1 140ZM297.1 140Q297.9 115.6 293.8 99.4Q298.9 117.7 302.2 140ZM302.6 140Q304.3 115.4 302.7 99.0Q305.2 117.5 307.3 140ZM308.6 140Q311.3 112.6 310.4 94.3Q312.5 114.9 314.6 140ZM315.3 140Q321.7 110.6 329.9 91.0Q322.9 113.0 321.1 140ZM320.5 140Q319.3 107.5 309.9 85.8Q320.4 110.2 326.2 140ZM324.6 140Q329.6 123.1 335.5 111.8Q330.6 124.5 329.5 140ZM329.3 140Q332.5 101.4 333.6 75.7Q333.5 104.7 334.6 140ZM334.7 140Q339.4 106.5 345.0 84.2Q340.4 109.3 339.4 140ZM339.0 140Q340.4 115.7 336.0 99.6Q341.7 117.8 345.6 140ZM343.8 140Q349.5 106.3 354.6 83.9Q350.9 109.2 350.8 140ZM349.2 140Q352.1 104.8 352.3 81.4Q353.3 107.8 355.0 140ZM355.0 140Q358.1 109.6 358.8 89.4Q359.3 112.2 360.7 140ZM361.1 140Q367.8 102.2 375.2 77.0Q369.2 105.4 368.2 140ZM365.3 140Q372.4 106.4 381.1 84.0Q373.7 109.2 372.0 140ZM369.9 140Q371.7 119.6 370.6 105.9Q372.7 121.3 374.5 140ZM372.9 140Q377.6 121.0 380.9 108.3Q378.9 122.6 379.5 140ZM379.6 140Q384.6 118.6 388.8 104.3Q385.8 120.4 385.9 140ZM383.8 140Q390.3 96.7 399.4 67.9Q391.3 100.3 388.8 140ZM389.6 140Q393.0 111.3 392.8 92.1Q394.5 113.6 396.7 140ZM396.6 140Q398.9 118.4 397.6 103.9Q400.1 120.2 402.4 140ZM400.6 140Q402.3 117.3 398.8 102.2Q403.6 119.2 407.0 140ZM404.7 140Q406.4 106.6 405.2 84.3Q407.3 109.4 409.1 140ZM409.0 140Q411.3 104.5 411.6 80.8Q412.3 107.4 413.5 140ZM415.8 140Q422.1 99.5 431.4 72.6Q423.1 102.9 420.5 140ZM419.7 140Q424.6 122.0 430.1 110.0Q425.6 123.5 424.8 140ZM422.4 140Q429.2 110.5 437.3 90.9Q430.6 113.0 429.1 140ZM426.8 140Q433.3 118.7 441.5 104.5Q434.5 120.5 432.8 140ZM432.4 140Q431.9 120.5 423.2 107.5Q433.1 122.1 438.8 140ZM437.2 140Q444.0 121.0 452.6 108.4Q445.2 122.6 443.4 140ZM444.2 140Q449.5 120.7 456.5 107.8Q450.4 122.3 448.8 140ZM450.0 140Q451.6 109.6 448.5 89.3Q452.8 112.1 455.9 140ZM456.7 140Q456.5 115.2 449.3 98.6Q457.7 117.2 462.6 140ZM461.3 140Q460.8 119.9 454.1 106.5Q461.7 121.6 465.9 140ZM464.2 140Q465.8 113.8 462.0 96.4Q467.1 116.0 470.7 140ZM468.9 140Q468.9 108.2 462.6 87.0Q470.0 110.8 474.3 140ZM471.4 140Q470.6 115.7 461.1 99.5Q471.9 117.7 477.9 140ZM476.4 140Q479.6 117.5 479.2 102.5Q481.1 119.4 483.4 140ZM480.4 140Q482.7 98.6 481.4 71.1Q483.9 102.1 486.2 140ZM486.5 140Q489.7 111.4 489.8 92.3Q490.9 113.8 492.8 140ZM493.4 140Q499.3 112.9 505.9 94.9Q500.6 115.2 499.7 140ZM499.8 140Q500.8 111.1 497.8 91.8Q501.7 113.5 504.4 140ZM503.1 140Q507.6 121.1 512.4 108.5Q508.7 122.7 508.2 140ZM505.9 140Q512.1 120.7 518.8 107.8Q513.5 122.3 512.7 140ZM512.3 140Q512.8 114.7 507.7 97.9Q513.8 116.8 517.6 140ZM517.2 140Q519.3 118.5 518.3 104.1Q520.4 120.3 522.4 140ZM524.1 140Q527.0 94.0 528.0 63.4Q528.1 97.9 529.2 140ZM531.3 140Q532.3 113.9 529.5 96.5Q533.2 116.1 535.7 140ZM535.5 140Q538.1 109.0 538.1 88.3Q539.0 111.5 540.5 140ZM540.7 140Q541.1 123.1 536.4 111.8Q542.0 124.5 545.4 140ZM545.0 140Q543.6 121.9 534.3 109.9Q544.7 123.5 550.3 140ZM548.3 140Q551.8 105.6 552.4 82.7Q553.1 108.5 554.8 140ZM554.5 140Q560.4 101.7 567.8 76.2Q561.5 104.9 560.0 140ZM558.3 140Q558.6 93.7 551.7 62.8Q559.9 97.5 564.7 140ZM563.6 140Q569.9 121.9 576.5 109.8Q571.3 123.4 570.5 140ZM570.2 140Q575.2 101.2 581.3 75.3Q576.2 104.4 575.0 140ZM574.4 140Q580.5 108.1 587.1 86.8Q581.8 110.7 581.0 140ZM580.8 140Q587.3 105.7 595.0 82.8Q588.6 108.5 587.1 140ZM587.4 140Q585.8 116.3 576.6 100.5Q586.8 118.3 592.2 140ZM591.2 140Q597.0 120.1 603.6 106.8Q598.2 121.7 597.2 140ZM596.8 140Q601.2 104.4 604.8 80.7Q602.4 107.4 602.6 140ZM596.9 140Q597.1 113.5 590.2 95.8Q598.3 115.7 603.1 140ZM601.0 140Q602.2 107.1 599.5 85.2Q603.1 109.9 605.6 140ZM606.0 140Q607.8 122.1 606.5 110.1Q608.7 123.6 610.6 140ZM609.3 140Q614.4 110.5 620.8 90.8Q615.4 112.9 614.1 140ZM612.6 140Q619.3 104.4 628.1 80.6Q620.5 107.3 618.6 140ZM-19.2 140Q-12.7 105.7 -5.0 82.8Q-11.4 108.5 -12.9 140ZM-12.6 140Q-14.2 116.3 -23.4 100.5Q-13.2 118.3 -7.8 140ZM-8.8 140Q-3.0 120.1 3.6 106.8Q-1.8 121.7 -2.8 140ZM-3.2 140Q1.2 104.4 4.8 80.7Q2.4 107.4 2.6 140Z'/%3E%3Cpath d='M70 140Q71.6 83.3 74.0 26.7' fill='none' stroke='%2307110b' stroke-width='1.6'/%3E%3Cellipse cx='74.0' cy='22.7' rx='2.6' ry='6' fill='%2307110b'/%3E%3Cpath d='M215 140Q215.2 86.7 215.6 33.4' fill='none' stroke='%2307110b' stroke-width='1.6'/%3E%3Cellipse cx='215.6' cy='29.4' rx='2.6' ry='6' fill='%2307110b'/%3E%3Cpath d='M388 140Q385.2 84.9 381.1 29.8' fill='none' stroke='%2307110b' stroke-width='1.6'/%3E%3Cellipse cx='381.1' cy='25.8' rx='2.6' ry='6' fill='%2307110b'/%3E%3Cpath d='M520 140Q518.4 84.0 516.0 28.1' fill='none' stroke='%2307110b' stroke-width='1.6'/%3E%3Cellipse cx='516.0' cy='24.1' rx='2.6' ry='6' fill='%2307110b'/%3E%3Crect y='128' width='600' height='12' fill='%2307110b'/%3E%3C/svg%3E") 0 100% / 600px 140px repeat-x;
+  opacity: 0.9;
+}
+
+@keyframes summer-firefly-wander {
+  to {
+    transform: translate(26px, -34px);
+  }
+}
+
+@keyframes summer-firefly-pulse {
+  0%, 100% {
+    opacity: calc(var(--firefly-opacity) * 0.25);
+  }
+  50% {
+    opacity: var(--firefly-opacity);
+  }
+}
+
+/* pool party: two layers of caustic light (seamless turbulence tiles,
+   600px and 400px wide) sliding slowly in opposite directions, so the
+   network of bright lines shifts like sun on pool water */
+[data-theme="poolparty"]::before,
+[data-theme="poolparty"]::after {
+  inset: 0 0 0 -1200px;
+  opacity: var(--caustic-opacity);
+}
+
+[data-theme="poolparty"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='turbulence' baseFrequency='0.008' numOctaves='2' seed='4' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -2.6 0 0 0 1'/%3E %3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .05 .5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E %3Crect width='600' height='600' filter='url(%23c)'/%3E%3C/svg%3E") 0 0 / 600px 600px;
+  animation: summer-drift-x 200s linear infinite;
+}
+
+[data-theme="poolparty"]::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='340' viewBox='0 0 400 340'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='turbulence' baseFrequency='0.011' numOctaves='2' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -2.6 0 0 0 1'/%3E %3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .05 .5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E %3Crect width='400' height='340' filter='url(%23d)'/%3E%3C/svg%3E") 0 0 / 400px 340px;
+  opacity: calc(var(--caustic-opacity) * 0.7);
+  animation: summer-drift-x 150s linear infinite reverse;
+}
+
+/* calm: stop the motion and drop the layers to 0.6 of their strength */
+[data-calm="true"]:is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::before,
+[data-calm="true"]:is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::after,
+[data-calm="true"][data-theme="fireflynight"] body::before {
+  animation: none;
+}
+
+[data-calm="true"][data-theme="beachday"]::before,
+[data-calm="true"][data-theme="beachday"]::after {
+  opacity: calc(var(--wave-opacity) * 0.6);
+}
+
+[data-calm="true"][data-theme="lemonadestand"]::before,
+[data-calm="true"][data-theme="lemonadestand"]::after {
+  opacity: calc(var(--lemon-opacity) * 0.6);
+}
+
+[data-calm="true"][data-theme="fireflynight"]::before,
+[data-calm="true"][data-theme="fireflynight"]::after,
+[data-calm="true"][data-theme="fireflynight"] body::before {
+  opacity: calc(var(--firefly-opacity) * 0.6);
+}
+
+[data-calm="true"][data-theme="poolparty"]::before {
+  opacity: calc(var(--caustic-opacity) * 0.6);
+}
+
+[data-calm="true"][data-theme="poolparty"]::after {
+  opacity: calc(var(--caustic-opacity) * 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::before,
+  :is([data-theme="beachday"], [data-theme="lemonadestand"], [data-theme="fireflynight"], [data-theme="poolparty"])::after,
+  [data-theme="fireflynight"] body::before {
+    animation: none;
+  }
+}

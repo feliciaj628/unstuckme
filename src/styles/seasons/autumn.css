@@ -1,0 +1,362 @@
+/* ---- autumn (seasonal pack: maple, harvest, rainycafe, cozysweater) ----
+   tokens + decorations for this pack. loaded after App.css (see App.jsx),
+   so these [data-theme] blocks win over the shared defaults there, exactly
+   like the theme blocks inside App.css. */
+/* emberlight (lumen) belongs to this pack too; its tokens stay in App.css */
+
+/* this sheet loads after App.css, so the page stops and --card-bg sit in a
+   :not(faded, vivid) block - otherwise they'd beat the computed variant
+   mixes at equal specificity and pin Faded/Vivid to the Balanced values */
+
+/* maple: an October afternoon - cream-peach sky deepening to amber, warm
+   paper cards, maple-red accent. maple leaves tumble down diagonally. */
+[data-theme="maple"] {
+  --bg: #f2c39a;
+  --card-tint: rgb(255 248 240);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(255 249 242 / 0.8);
+  --pill-hover: rgb(255 250 245 / 0.97);
+  --panel-bg: rgb(255 248 240 / 0.95);
+  --chip-bg: rgb(253 232 214 / 0.9);
+  --field-border: #e8b48a;
+  --text-main: #4a2210;
+  --text-soft: #5d2f18;
+  --text-faint: #7f4a2c;
+  --overlay-bg: rgb(255 244 234 / 0.82);
+  --nav-active: #a8341a;
+  --nav-text: #4a2210;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #a83a18 calc(l - 0.025) c h);
+  --shadow-tint: #6e2a10;
+  --bloom-1: rgb(255 255 255 / 0.22);
+  --bloom-2: rgb(214 90 40 / 0.14);
+  --leaf-opacity: 0.75;
+}
+
+[data-theme="maple"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fbe9d8;
+  --bg-3: #e39a63;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+[data-theme="maple"][data-variant="faded"] {
+  --leaf-opacity: 0.5;
+  /* soften toward the amber sky rather than gray - keeps white labels */
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f2c39a);
+}
+
+[data-theme="maple"][data-variant="vivid"] {
+  --leaf-opacity: 0.9;
+}
+
+/* harvest: late-summer fields - pale straw sky to golden wheat, cream
+   cards, deep ochre-brown accent. wheat stalks sway along the bottom. */
+[data-theme="harvest"] {
+  --bg: #ecd7a3;
+  --card-tint: rgb(255 251 240);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(255 252 242 / 0.8);
+  --pill-hover: rgb(255 252 244 / 0.97);
+  --panel-bg: rgb(255 251 240 / 0.95);
+  --chip-bg: rgb(248 236 204 / 0.9);
+  --field-border: #dcc086;
+  --text-main: #3f2d0c;
+  --text-soft: #52390f;
+  --text-faint: #75592a;
+  --overlay-bg: rgb(255 249 232 / 0.82);
+  --nav-active: #87520f;
+  --nav-text: #3f2d0c;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #845412 calc(l - 0.025) c h);
+  --shadow-tint: #5e4210;
+  --bloom-1: rgb(255 255 255 / 0.24);
+  --bloom-2: rgb(200 150 60 / 0.14);
+  --wheat-opacity: 0.6;
+}
+
+[data-theme="harvest"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #fbf2dc;
+  --bg-3: #d9b56a;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+[data-theme="harvest"][data-variant="faded"] {
+  --wheat-opacity: 0.4;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #ecd7a3);
+}
+
+[data-theme="harvest"][data-variant="vivid"] {
+  --wheat-opacity: 0.8;
+}
+
+/* rainy café: a corner table on a wet evening - espresso browns, mocha
+   cards, warm caramel-light accent. rain runs down the window, droplets
+   bead on the glass and steam curls up from the bottom-left. */
+[data-theme="rainycafe"] {
+  --bg: #2c241f;
+  --card-tint: rgb(52 42 36);
+  --card-alpha: 0.6;
+  --card-border: rgb(240 200 150 / 0.22);
+  --pill-bg: rgb(72 58 48 / 0.65);
+  --pill-hover: rgb(92 74 62 / 0.85);
+  --panel-bg: rgb(40 32 27 / 0.95);
+  --chip-bg: rgb(72 58 48 / 0.7);
+  --field-border: #5c4a3e;
+  --text-main: #f1e4d6;
+  --text-soft: #cdbba8;
+  --text-faint: #a8957f;
+  --overlay-bg: rgb(14 10 8 / 0.78);
+  --nav-active: #e8b47c;
+  --nav-text: #f1e4d6;
+  --title-text: color-mix(in oklch, #f8eee2 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f8eee2 72%, var(--nav-active));
+  --btn-base: #e0b07a;
+  --shadow-tint: #120d0a;
+  --bloom-1: rgb(224 176 122 / 0.12);
+  --bloom-2: rgb(160 110 70 / 0.1);
+  --rain-opacity: 0.5;
+}
+
+[data-theme="rainycafe"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #1c1714;
+  --bg-2: #2c241f;
+  --bg-3: #3a2f28;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+[data-theme="rainycafe"][data-variant="faded"] {
+  --rain-opacity: 0.32;
+}
+
+[data-theme="rainycafe"][data-variant="vivid"] {
+  --rain-opacity: 0.7;
+}
+
+/* cozy sweater: oatmeal knit - soft cream to warm rose-beige, milky
+   cards, rust accent. a faint cable-knit texture covers the page. static. */
+[data-theme="cozysweater"] {
+  --bg: #e8cfc0;
+  --card-tint: rgb(255 249 245);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.88);
+  --pill-bg: rgb(255 250 247 / 0.8);
+  --pill-hover: rgb(255 251 248 / 0.97);
+  --panel-bg: rgb(255 249 245 / 0.95);
+  --chip-bg: rgb(246 230 220 / 0.9);
+  --field-border: #dcb6a2;
+  --text-main: #43231a;
+  --text-soft: #573024;
+  --text-faint: #7a4f42;
+  --overlay-bg: rgb(252 244 238 / 0.82);
+  --nav-active: #9a4430;
+  --nav-text: #43231a;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #93452f calc(l - 0.025) c h);
+  --shadow-tint: #5e2e22;
+  --bloom-1: rgb(255 255 255 / 0.24);
+  --bloom-2: rgb(180 90 60 / 0.12);
+  --knit-opacity: 0.38;
+}
+
+[data-theme="cozysweater"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #f7ece4;
+  --bg-3: #d4ae98;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+[data-theme="cozysweater"][data-variant="faded"] {
+  --knit-opacity: 0.24;
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #e8cfc0);
+}
+
+[data-theme="cozysweater"][data-variant="vivid"] {
+  --knit-opacity: 0.52;
+}
+
+/* ---- autumn decorations ----
+   maple: body::before/::after (near/far leaves); harvest: ::before/::after
+   (far/near wheat rows); rainycafe: ::before (rain), ::after (droplets),
+   body::before (steam); cozysweater: ::before (knit). all fixed at z -1
+   behind content. calm drops the moving layers to 0.6 and stops motion;
+   reduced motion stops motion. */
+[data-theme="maple"] body::before,
+[data-theme="maple"] body::after,
+[data-theme="harvest"]::before,
+[data-theme="harvest"]::after,
+[data-theme="rainycafe"]::before,
+[data-theme="rainycafe"]::after,
+[data-theme="rainycafe"] body::before,
+[data-theme="cozysweater"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* maple leaves (inline SVG maple-leaf path, veined), tumbling at varied
+   angles. deco-fall moves 600px X / 1200px Y: near tiles are 600x600 and
+   far tiles 300x400, so both divide the distance and the loop is seamless.
+   the layers start 600px left and 1200px up so they always cover the view */
+[data-theme="maple"] body::before,
+[data-theme="maple"] body::after {
+  inset: -1200px 0 0 -600px;
+}
+
+[data-theme="maple"] body::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cg id='l'%3E%3Cpath d='m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z'/%3E%3Cpath d='M0 1300V-1500M0 300L-900 -500M0 300L900 -500M0 900L-700 700M0 900L700 700' fill='none' stroke='%23fff3e0' stroke-opacity='.35' stroke-width='70'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23l' fill='%23c7401d' transform='translate(110 120) rotate(-28) scale(0.0095)'/%3E%3Cuse href='%23l' fill='%23e0742a' transform='translate(420 250) rotate(34) scale(0.0115)'/%3E%3Cuse href='%23l' fill='%23a8331b' transform='translate(230 470) rotate(160) scale(0.0085)'/%3E%3Cuse href='%23l' fill='%23e9a23b' transform='translate(520 520) rotate(-70) scale(0.0075)'/%3E%3C/svg%3E") 0 0 / 600px 600px;
+  opacity: var(--leaf-opacity);
+  animation: deco-fall 80s linear infinite;
+}
+
+[data-theme="maple"] body::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Cdefs%3E%3Cg id='l'%3E%3Cpath d='m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z'/%3E%3Cpath d='M0 1300V-1500M0 300L-900 -500M0 300L900 -500M0 900L-700 700M0 900L700 700' fill='none' stroke='%23fff3e0' stroke-opacity='.35' stroke-width='70'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23l' fill='%23d9622a' transform='translate(70 90) rotate(50) scale(0.0055)'/%3E%3Cuse href='%23l' fill='%23e8a03c' transform='translate(220 270) rotate(-120) scale(0.0048)'/%3E%3Cuse href='%23l' fill='%23b9441f' transform='translate(130 350) rotate(15) scale(0.0042)'/%3E%3C/svg%3E") 137px 59px / 300px 400px;
+  filter: blur(0.8px);
+  opacity: calc(var(--leaf-opacity) * 0.7);
+  animation: deco-fall 130s linear infinite;
+}
+
+/* harvest: two rows of wheat stalks along the bottom, far (paler, smaller)
+   behind near. top of each tile is clear so repeat-x draws no seam. the
+   rows sway from the ground out of phase; they overhang the sides so the
+   skew never shows an edge */
+[data-theme="harvest"]::before,
+[data-theme="harvest"]::after {
+  inset: auto -6% 0 -6%;
+  transform-origin: 50% 100%;
+  animation: autumn-wheat-sway 10s ease-in-out infinite alternate;
+}
+
+[data-theme="harvest"]::before {
+  height: clamp(120px, 22vh, 200px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='337' height='200' viewBox='0 0 337 200'%3E%3Cdefs%3E%3Cg id='h'%3E%3Cellipse cx='-3.1' cy='8.0' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 8.0)'/%3E%3Cellipse cx='3.1' cy='8.0' rx='2.9' ry='6.2' transform='rotate(24 3.1 8.0)'/%3E%3Cellipse cx='-3.1' cy='15.2' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 15.2)'/%3E%3Cellipse cx='3.1' cy='15.2' rx='2.9' ry='6.2' transform='rotate(24 3.1 15.2)'/%3E%3Cellipse cx='-3.1' cy='22.4' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 22.4)'/%3E%3Cellipse cx='3.1' cy='22.4' rx='2.9' ry='6.2' transform='rotate(24 3.1 22.4)'/%3E%3Cellipse cx='-3.1' cy='29.6' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 29.6)'/%3E%3Cellipse cx='3.1' cy='29.6' rx='2.9' ry='6.2' transform='rotate(24 3.1 29.6)'/%3E%3Cellipse cx='-3.1' cy='36.8' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 36.8)'/%3E%3Cellipse cx='3.1' cy='36.8' rx='2.9' ry='6.2' transform='rotate(24 3.1 36.8)'/%3E%3Cellipse cx='-3.1' cy='44.0' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 44.0)'/%3E%3Cellipse cx='3.1' cy='44.0' rx='2.9' ry='6.2' transform='rotate(24 3.1 44.0)'/%3E%3Cellipse cx='-3.1' cy='51.2' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 51.2)'/%3E%3Cellipse cx='3.1' cy='51.2' rx='2.9' ry='6.2' transform='rotate(24 3.1 51.2)'/%3E%3Cellipse cx='0' cy='1' rx='2.6' ry='6'/%3E%3Cpath d='M-3.1 3.0l-7 -15M3.1 3.0l7 -15M-3.1 10.2l-7 -15M3.1 10.2l7 -15M-3.1 17.4l-7 -15M3.1 17.4l7 -15M-3.1 24.6l-7 -15M3.1 24.6l7 -15M-3.1 31.8l-7 -15M3.1 31.8l7 -15M-3.1 39.0l-7 -15M3.1 39.0l7 -15M-3.1 46.2l-7 -15M3.1 46.2l7 -15M0 -4v-16' fill='none' stroke-width='.7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='%23b88a3c' stroke='%23b88a3c'%3E%3Cg transform='translate(30 200) rotate(-4) scale(0.9)'%3E%3Cpath d='M0 0Q-3 -75 0 -150' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -63q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-150'/%3E%3C/g%3E%3Cg transform='translate(78 200) rotate(3) scale(0.95)'%3E%3Cpath d='M0 0Q-3 -80 0 -160' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -67q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-160'/%3E%3C/g%3E%3Cg transform='translate(121 200) rotate(-2) scale(0.85)'%3E%3Cpath d='M0 0Q-3 -69 0 -138' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -58q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-138'/%3E%3C/g%3E%3Cg transform='translate(170 200) rotate(5) scale(1)'%3E%3Cpath d='M0 0Q-3 -79 0 -158' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -66q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-158'/%3E%3C/g%3E%3Cg transform='translate(214 200) rotate(-5) scale(0.9)'%3E%3Cpath d='M0 0Q-3 -76 0 -152' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -64q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-152'/%3E%3C/g%3E%3Cg transform='translate(262 200) rotate(2) scale(0.95)'%3E%3Cpath d='M0 0Q-3 -78 0 -156' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -66q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-156'/%3E%3C/g%3E%3Cg transform='translate(306 200) rotate(-3) scale(0.85)'%3E%3Cpath d='M0 0Q-3 -71 0 -142' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -60q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-142'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 61px 100% / auto 100% repeat-x;
+  opacity: calc(var(--wheat-opacity) * 0.75);
+  animation-delay: -5s;
+}
+
+[data-theme="harvest"]::after {
+  height: clamp(150px, 28vh, 260px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='419' height='260' viewBox='0 0 419 260'%3E%3Cdefs%3E%3Cg id='h'%3E%3Cellipse cx='-3.1' cy='8.0' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 8.0)'/%3E%3Cellipse cx='3.1' cy='8.0' rx='2.9' ry='6.2' transform='rotate(24 3.1 8.0)'/%3E%3Cellipse cx='-3.1' cy='15.2' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 15.2)'/%3E%3Cellipse cx='3.1' cy='15.2' rx='2.9' ry='6.2' transform='rotate(24 3.1 15.2)'/%3E%3Cellipse cx='-3.1' cy='22.4' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 22.4)'/%3E%3Cellipse cx='3.1' cy='22.4' rx='2.9' ry='6.2' transform='rotate(24 3.1 22.4)'/%3E%3Cellipse cx='-3.1' cy='29.6' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 29.6)'/%3E%3Cellipse cx='3.1' cy='29.6' rx='2.9' ry='6.2' transform='rotate(24 3.1 29.6)'/%3E%3Cellipse cx='-3.1' cy='36.8' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 36.8)'/%3E%3Cellipse cx='3.1' cy='36.8' rx='2.9' ry='6.2' transform='rotate(24 3.1 36.8)'/%3E%3Cellipse cx='-3.1' cy='44.0' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 44.0)'/%3E%3Cellipse cx='3.1' cy='44.0' rx='2.9' ry='6.2' transform='rotate(24 3.1 44.0)'/%3E%3Cellipse cx='-3.1' cy='51.2' rx='2.9' ry='6.2' transform='rotate(-24 -3.1 51.2)'/%3E%3Cellipse cx='3.1' cy='51.2' rx='2.9' ry='6.2' transform='rotate(24 3.1 51.2)'/%3E%3Cellipse cx='0' cy='1' rx='2.6' ry='6'/%3E%3Cpath d='M-3.1 3.0l-7 -15M3.1 3.0l7 -15M-3.1 10.2l-7 -15M3.1 10.2l7 -15M-3.1 17.4l-7 -15M3.1 17.4l7 -15M-3.1 24.6l-7 -15M3.1 24.6l7 -15M-3.1 31.8l-7 -15M3.1 31.8l7 -15M-3.1 39.0l-7 -15M3.1 39.0l7 -15M-3.1 46.2l-7 -15M3.1 46.2l7 -15M0 -4v-16' fill='none' stroke-width='.7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='%238e5f1c' stroke='%238e5f1c'%3E%3Cg transform='translate(40 260) rotate(-5) scale(1.25)'%3E%3Cpath d='M0 0Q-3 -80 0 -160' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -67q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-160'/%3E%3C/g%3E%3Cg transform='translate(118 260) rotate(4) scale(1.3)'%3E%3Cpath d='M0 0Q-3 -84 0 -168' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -71q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-168'/%3E%3C/g%3E%3Cg transform='translate(196 260) rotate(-2) scale(1.2)'%3E%3Cpath d='M0 0Q-3 -75 0 -150' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -63q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-150'/%3E%3C/g%3E%3Cg transform='translate(270 260) rotate(6) scale(1.3)'%3E%3Cpath d='M0 0Q-3 -82 0 -164' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -69q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-164'/%3E%3C/g%3E%3Cg transform='translate(352 260) rotate(-4) scale(1.25)'%3E%3Cpath d='M0 0Q-3 -79 0 -158' fill='none' stroke-width='1.6'/%3E%3Cpath d='M0 -66q10 -8 22 -26q-4 18 -22 30z' stroke='none'/%3E%3Cuse href='%23h' y='-158'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 100% / auto 100% repeat-x,
+    linear-gradient(to top, rgb(150 100 30 / 0.22), transparent 40%);
+  opacity: var(--wheat-opacity);
+}
+
+@keyframes autumn-wheat-sway {
+  from {
+    transform: skewX(-2deg);
+  }
+  to {
+    transform: skewX(2deg);
+  }
+}
+
+/* rainycafe: rain streaks running straight down the window. tiles are
+   400/300px tall, both dividing the 1200px autumn-rain distance; widths
+   are odd (263/197) so the streaks don't line up in columns */
+[data-theme="rainycafe"]::before {
+  inset: -1200px 0 0 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='400' viewBox='0 0 263 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23efe2d4' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23efe2d4' stop-opacity='0.75'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='65.7' y='130.2' width='1.3' height='50.9' rx='.65' fill='url(%23g)'/%3E%3Crect x='157.6' y='26.1' width='1.3' height='54.3' rx='.65' fill='url(%23g)'/%3E%3Crect x='9.3' y='89.3' width='1.3' height='63.2' rx='.65' fill='url(%23g)'/%3E%3Crect x='64.8' y='155.5' width='1.3' height='69.8' rx='.65' fill='url(%23g)'/%3E%3Crect x='216.0' y='223.8' width='1.3' height='48.0' rx='.65' fill='url(%23g)'/%3E%3C/svg%3E") 0 0 / 263px 400px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='197' height='300' viewBox='0 0 197 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23efe2d4' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23efe2d4' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='91.7' y='38.4' width='1.3' height='43.7' rx='.65' fill='url(%23g)'/%3E%3Crect x='166.3' y='136.6' width='1.3' height='28.3' rx='.65' fill='url(%23g)'/%3E%3Crect x='172.2' y='148.4' width='1.3' height='31.4' rx='.65' fill='url(%23g)'/%3E%3Crect x='120.1' y='103.4' width='1.3' height='29.7' rx='.65' fill='url(%23g)'/%3E%3Crect x='136.1' y='181.7' width='1.3' height='47.0' rx='.65' fill='url(%23g)'/%3E%3Crect x='35.1' y='32.2' width='1.3' height='38.0' rx='.65' fill='url(%23g)'/%3E%3C/svg%3E") 89px 143px / 197px 300px;
+  opacity: var(--rain-opacity);
+  animation: autumn-rain 45s linear infinite;
+}
+
+@keyframes autumn-rain {
+  to {
+    transform: translateY(1200px);
+  }
+}
+
+/* droplets beaded on the glass (static) + a faint fogged-window glow */
+[data-theme="rainycafe"]::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='289' viewBox='0 0 331 289'%3E%3Cellipse cx='225.3' cy='181.4' rx='1.9' ry='2.1' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M223.8 181.9a1.5 1.5 0 0 0 3.0 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='224.6' cy='180.6' r='0.5' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='76.0' cy='224.4' rx='2.7' ry='3.2' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M73.9 225.2a2.2 2.2 0 0 0 4.4 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='75.1' cy='223.3' r='0.7' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='169.4' cy='145.9' rx='3.7' ry='4.2' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M166.5 147.0a2.9 2.9 0 0 0 5.9 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='168.1' cy='144.4' r='0.9' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='9.0' cy='109.3' rx='2.1' ry='2.4' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M7.4 109.9a1.6 1.6 0 0 0 3.3 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='8.3' cy='108.5' r='0.5' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='29.8' cy='224.7' rx='3.0' ry='3.5' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M27.4 225.6a2.4 2.4 0 0 0 4.9 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='28.8' cy='223.5' r='0.8' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='81.3' cy='19.6' rx='2.1' ry='2.4' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M79.7 20.2a1.6 1.6 0 0 0 3.3 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='80.6' cy='18.7' r='0.5' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='240.7' cy='246.9' rx='4.2' ry='4.8' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M237.3 248.1a3.4 3.4 0 0 0 6.7 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='239.2' cy='245.2' r='1.0' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='18.7' cy='97.8' rx='3.1' ry='3.6' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M16.2 98.7a2.5 2.5 0 0 0 5.0 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='17.6' cy='96.5' r='0.8' fill='%23fff8ee' fill-opacity='.6'/%3E%3Cellipse cx='44.5' cy='267.9' rx='2.8' ry='3.2' fill='%23efe2d4' fill-opacity='.16'/%3E%3Cpath d='M42.2 268.7a2.2 2.2 0 0 0 4.5 0' fill='none' stroke='%23efe2d4' stroke-opacity='.3' stroke-width='.7'/%3E%3Ccircle cx='43.5' cy='266.8' r='0.7' fill='%23fff8ee' fill-opacity='.6'/%3E%3C/svg%3E") 0 0 / 331px 289px,
+    radial-gradient(90% 50% at 50% 0%, rgb(240 220 200 / 0.07), transparent 70%),
+    radial-gradient(70% 40% at 10% 100%, rgb(224 176 122 / 0.08), transparent 70%);
+  opacity: var(--rain-opacity);
+}
+
+/* soft steam curls rising from the bottom-left, as if from a cup just out
+   of view. they breathe up and down rather than travelling */
+[data-theme="rainycafe"] body::before {
+  inset: auto auto 0 3%;
+  width: clamp(110px, 12vw, 180px);
+  height: clamp(200px, 34vh, 330px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 300'%3E%3Cg fill='none' stroke='%23f3e6d8' stroke-linecap='round'%3E%3Cpath d='M52 296C30 256 74 232 54 192S30 128 58 92S66 40 50 8' stroke-width='9' stroke-opacity='.5'/%3E%3Cpath d='M92 296C110 262 78 238 96 204S124 150 100 118S88 70 108 36' stroke-width='7' stroke-opacity='.4'/%3E%3Cpath d='M128 296C116 270 140 252 128 226S112 186 130 160' stroke-width='5' stroke-opacity='.3'/%3E%3C/g%3E%3C/svg%3E") 50% 100% / contain no-repeat;
+  filter: blur(3px);
+  mask-image: linear-gradient(to top, black 35%, transparent);
+  opacity: calc(var(--rain-opacity) * 0.8);
+  transform-origin: 50% 100%;
+  animation: autumn-steam 11s ease-in-out infinite alternate;
+}
+
+@keyframes autumn-steam {
+  from {
+    transform: translateY(6px) skewX(3deg);
+  }
+  to {
+    transform: translateY(-12px) skewX(-3deg);
+  }
+}
+
+/* cozysweater: cable-knit texture - V-stitch ribs either side of a braided
+   cable, purl ditches between. one 96x48 tile, static */
+[data-theme="cozysweater"]::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='%237a4a36' fill-opacity='.16'%3E%3Crect x='22' y='0' width='3' height='48'/%3E%3Crect x='71' y='0' width='3' height='48'/%3E%3C/g%3E%3Cg fill='%23fffaf5' fill-opacity='.55' stroke='%238a5a46' stroke-opacity='.28' stroke-width='.8'%3E%3Cellipse cx='7.8' cy='6' rx='3' ry='6.2' transform='rotate(-32 7.8 6)'/%3E%3Cellipse cx='14.2' cy='6' rx='3' ry='6.2' transform='rotate(32 14.2 6)'/%3E%3Cellipse cx='7.8' cy='18' rx='3' ry='6.2' transform='rotate(-32 7.8 18)'/%3E%3Cellipse cx='14.2' cy='18' rx='3' ry='6.2' transform='rotate(32 14.2 18)'/%3E%3Cellipse cx='7.8' cy='30' rx='3' ry='6.2' transform='rotate(-32 7.8 30)'/%3E%3Cellipse cx='14.2' cy='30' rx='3' ry='6.2' transform='rotate(32 14.2 30)'/%3E%3Cellipse cx='7.8' cy='42' rx='3' ry='6.2' transform='rotate(-32 7.8 42)'/%3E%3Cellipse cx='14.2' cy='42' rx='3' ry='6.2' transform='rotate(32 14.2 42)'/%3E%3Cellipse cx='81.8' cy='6' rx='3' ry='6.2' transform='rotate(-32 81.8 6)'/%3E%3Cellipse cx='88.2' cy='6' rx='3' ry='6.2' transform='rotate(32 88.2 6)'/%3E%3Cellipse cx='81.8' cy='18' rx='3' ry='6.2' transform='rotate(-32 81.8 18)'/%3E%3Cellipse cx='88.2' cy='18' rx='3' ry='6.2' transform='rotate(32 88.2 18)'/%3E%3Cellipse cx='81.8' cy='30' rx='3' ry='6.2' transform='rotate(-32 81.8 30)'/%3E%3Cellipse cx='88.2' cy='30' rx='3' ry='6.2' transform='rotate(32 88.2 30)'/%3E%3Cellipse cx='81.8' cy='42' rx='3' ry='6.2' transform='rotate(-32 81.8 42)'/%3E%3Cellipse cx='88.2' cy='42' rx='3' ry='6.2' transform='rotate(32 88.2 42)'/%3E%3C/g%3E%3Cpath d='M57 -1C57 13 39 11 39 24' fill='none' stroke='%238a5a46' stroke-opacity='.35' stroke-width='10.4' stroke-linecap='butt'/%3E%3Cpath d='M57 -1C57 13 39 11 39 24' fill='none' stroke='%23fffaf5' stroke-opacity='.6' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M57 -1C57 13 39 11 39 24' fill='none' stroke='%238a5a46' stroke-opacity='.18' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cpath d='M57 24C57 37 39 35 39 49' fill='none' stroke='%238a5a46' stroke-opacity='.35' stroke-width='10.4' stroke-linecap='butt'/%3E%3Cpath d='M57 24C57 37 39 35 39 49' fill='none' stroke='%23fffaf5' stroke-opacity='.6' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M57 24C57 37 39 35 39 49' fill='none' stroke='%238a5a46' stroke-opacity='.18' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cpath d='M39 -1C39 13 57 11 57 24' fill='none' stroke='%238a5a46' stroke-opacity='.35' stroke-width='10.4' stroke-linecap='butt'/%3E%3Cpath d='M39 -1C39 13 57 11 57 24' fill='none' stroke='%23fffaf5' stroke-opacity='.6' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M39 -1C39 13 57 11 57 24' fill='none' stroke='%238a5a46' stroke-opacity='.18' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cpath d='M39 24C39 37 57 35 57 49' fill='none' stroke='%238a5a46' stroke-opacity='.35' stroke-width='10.4' stroke-linecap='butt'/%3E%3Cpath d='M39 24C39 37 57 35 57 49' fill='none' stroke='%23fffaf5' stroke-opacity='.6' stroke-width='8' stroke-linecap='butt'/%3E%3Cpath d='M39 24C39 37 57 35 57 49' fill='none' stroke='%238a5a46' stroke-opacity='.18' stroke-width='1' stroke-dasharray='3 4'/%3E%3C/svg%3E") 0 0 / 96px 48px;
+  opacity: var(--knit-opacity);
+}
+
+/* calm: keep the scene, stop the motion, drop the moving layers to 0.6 */
+[data-calm="true"][data-theme="maple"] body::before,
+[data-calm="true"][data-theme="maple"] body::after,
+[data-calm="true"][data-theme="harvest"]::before,
+[data-calm="true"][data-theme="harvest"]::after,
+[data-calm="true"][data-theme="rainycafe"]::before,
+[data-calm="true"][data-theme="rainycafe"] body::before {
+  animation: none;
+}
+
+[data-calm="true"][data-theme="maple"] body::before {
+  opacity: min(var(--leaf-opacity), 0.6);
+}
+
+[data-calm="true"][data-theme="maple"] body::after {
+  opacity: calc(min(var(--leaf-opacity), 0.6) * 0.7);
+}
+
+[data-calm="true"][data-theme="harvest"]::before {
+  opacity: calc(min(var(--wheat-opacity), 0.6) * 0.75);
+}
+
+[data-calm="true"][data-theme="harvest"]::after {
+  opacity: min(var(--wheat-opacity), 0.6);
+}
+
+[data-calm="true"][data-theme="rainycafe"]::before {
+  opacity: min(var(--rain-opacity), 0.6);
+}
+
+[data-calm="true"][data-theme="rainycafe"] body::before {
+  opacity: calc(min(var(--rain-opacity), 0.6) * 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="maple"] body::before,
+  [data-theme="maple"] body::after,
+  [data-theme="harvest"]::before,
+  [data-theme="harvest"]::after,
+  [data-theme="rainycafe"]::before,
+  [data-theme="rainycafe"] body::before {
+    animation: none;
+  }
+}

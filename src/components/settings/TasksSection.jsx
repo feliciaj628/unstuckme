@@ -1,45 +1,57 @@
-import { useState } from "react";
-import Section from "./Section";
+import { useCategories } from "../../providers/categories";
+import { usePrefs } from "../../providers/prefs";
+import DrillSection from "./DrillSection";
 import CategoriesPanel from "./CategoriesPanel";
 import CompletionPanel from "./CompletionPanel";
 
-const TABS = [
-  { id: "categories", name: "Categories" },
-  { id: "completion", name: "Completion" },
+// the completion switches, counted for the row summary
+const COMPLETION_PREFS = [
+  "confirmComplete",
+  "confetti",
+  "completionChime",
+  "stacking",
 ];
 
-// task categories + completion behaviour in one section; a tab switch shows
-// one panel at a time
+// task categories + completion behaviour as two sub-pages of one section
 export default function TasksSection({ open, onToggle }) {
-  const [tab, setTab] = useState("categories");
+  const { categories } = useCategories();
+  const prefs = usePrefs();
+  const onCount = COMPLETION_PREFS.filter((k) => prefs[k]).length;
+
+  const views = [
+    {
+      id: "categories",
+      title: "Categories",
+      icon: (
+        <>
+          <path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.8 7.8a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-7.8-7.8a1 1 0 0 1-.3-.7z" />
+          <circle cx="8" cy="8" r="1.3" />
+        </>
+      ),
+      summary: `${categories.length} ${categories.length === 1 ? "category" : "categories"}`,
+      render: () => <CategoriesPanel />,
+    },
+    {
+      id: "completion",
+      title: "Completion",
+      icon: (
+        <>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M8.5 12l2.5 2.5 4.5-5" />
+        </>
+      ),
+      summary: `${onCount} of ${COMPLETION_PREFS.length} on`,
+      render: () => <CompletionPanel />,
+    },
+  ];
 
   return (
-    <Section
+    <DrillSection
       title="Tasks"
-      desc="Your task categories and how checking off goals behaves."
+      icon="tasks"
       open={open}
       onToggle={onToggle}
-    >
-      <div role="tablist" className="flex gap-2 mb-4">
-        {TABS.map((t) => {
-          const active = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setTab(t.id)}
-              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
-                active ? "button" : "pill pill-hover text-soft"
-              }`}
-            >
-              {t.name}
-            </button>
-          );
-        })}
-      </div>
-      {tab === "categories" ? <CategoriesPanel /> : <CompletionPanel />}
-    </Section>
+      views={views}
+    />
   );
 }

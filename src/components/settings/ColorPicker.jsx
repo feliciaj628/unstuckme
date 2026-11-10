@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   THEMES,
   PREMIUM_THEMES,
@@ -8,6 +8,8 @@ import {
   applyTheme,
 } from "../../lib/themes";
 import Chevron from "../ui/Chevron";
+import Segmented from "./Segmented";
+import { ViewSwap } from "./ViewSwap";
 
 const byId = (ids) =>
   ids.map((id) => THEMES.find((t) => t.id === id)).filter(Boolean);
@@ -38,7 +40,7 @@ function buildPacks() {
     },
     ...SEASONS.map((s) => ({
       id: `season-${s.id}`,
-      label: `${s.name} · Seasonal`,
+      label: s.name,
       list: byId(s.themes),
     })),
   ].filter(({ list }) => list.length);
@@ -53,15 +55,8 @@ export default function ColorPicker() {
   const [variant, setVariant] = useState(
     () => document.documentElement.dataset.variant || "balanced",
   );
-  // one theme pack open at a time; its themes show in a panel under the
-  // pack grid so opening one never reflows the other pack cards
+  // null: the pack list; a pack id: that pack's themes in place of the list
   const [openPack, setOpenPack] = useState(null);
-  // on one column the panel can land far below the tapped card; bring it up
-  const panelRef = useRef(null);
-  useEffect(() => {
-    if (openPack)
-      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [openPack]);
   const pickTheme = (themeId, variantId = variant) => {
     setTheme(themeId);
     setVariant(variantId);
@@ -71,44 +66,76 @@ export default function ColorPicker() {
 
   return (
     <>
-      {/* intensity bar, sticky so it stays in reach while scrolling themes */}
-      <div className="sticky top-3 z-10 -mx-2 px-2 pb-3 mb-4 backdrop-blur-sm">
-        <div className="card p-3 flex items-center gap-3 shadow-lg">
-          <span className="text-xs font-semibold text-soft uppercase tracking-wide shrink-0">
-            Intensity
-          </span>
-          <div className="flex gap-2 flex-1">
-            {VARIANTS.map((v) => {
-              const active = variant === v.id;
+      <Segmented
+        label="Intensity"
+        options={VARIANTS.map((v) => ({ id: v.id, label: v.name }))}
+        value={variant}
+        onChange={(id) => pickTheme(theme, id)}
+      />
+
+      <ViewSwap viewKey={openPack ?? "packs"}>
+      {open ? (
+        <>
+          <div className="flex flex-col items-start gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => setOpenPack(null)}
+              className="flex items-center gap-1 pill pill-hover rounded-full pl-2 pr-3 py-1 text-xs text-soft cursor-pointer"
+            >
+              <Chevron open={false} className="rotate-90!" />
+              All packs
+            </button>
+            <span className="text-sm font-medium text-main">{open.label}</span>
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-x-3 gap-y-4">
+            {open.list.map((t) => {
+              const active = theme === t.id;
               return (
                 <button
-                  key={v.id}
+                  key={t.id}
                   type="button"
-                  onClick={() => pickTheme(theme, v.id)}
-                  className={`flex-1 py-1.5 rounded-lg text-sm transition-all ${
-                    active ? "button" : "pill pill-hover text-soft"
-                  }`}
+                  aria-pressed={active}
+                  onClick={() => pickTheme(t.id)}
+                  className="group flex flex-col items-center gap-1.5 text-center"
                 >
-                  {v.name}
+                  {/* mini preview of the theme */}
+                  <span
+                    className={`relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-sm transition-all group-hover:brightness-105 ${
+                      active
+                        ? "ring-2 ring-(--btn-bottom) ring-offset-2 ring-offset-(--card-bg)"
+                        : "ring-1 ring-(--card-border)"
+                    }`}
+                    style={{ background: t.bg }}
+                  >
+                    <span
+                      className="absolute inset-x-2 top-2 bottom-5 rounded-md"
+                      style={{ background: t.card }}
+                    />
+                    <span
+                      className="absolute right-2 bottom-1.5 w-5 h-2.5 rounded-sm"
+                      style={{ background: t.button }}
+                    />
+                  </span>
+                  <span
+                    className={`text-xs leading-tight ${active ? "text-main font-medium" : "text-soft"}`}
+                  >
+                    {t.name}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </div>
-      </div>
+        </>
+      ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {PACKS.map(({ id: group, label, list }) => {
-          const packOpen = openPack === group;
           const current = list.find((t) => t.id === theme);
           return (
             <button
               key={group}
               type="button"
-              onClick={() => setOpenPack(packOpen ? null : group)}
-              aria-expanded={packOpen}
-              className={`card w-full h-full p-3 flex items-center gap-3 text-left transition-all hover:brightness-110 cursor-pointer ${
-                packOpen ? "ring-2 ring-(--btn-bottom)" : ""
-              }`}
+              onClick={() => setOpenPack(group)}
+              className="card w-full h-full p-3 flex items-center gap-3 text-left transition-all hover:brightness-110 cursor-pointer"
             >
               <span className="flex-1 min-w-0">
                 <span className="block font-bold text-sm text-main sm:truncate">
@@ -139,59 +166,13 @@ export default function ColorPicker() {
                   </span>
                 )}
               </span>
-              <Chevron open={packOpen} />
+              <Chevron open={false} />
             </button>
           );
         })}
       </div>
-      {open && (
-        <div ref={panelRef} className="mt-4 scroll-mt-24">
-          <p className="text-xs font-semibold text-soft uppercase tracking-wide mb-2">
-            {open.label}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {open.list.map((t) => {
-              const active = theme === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => pickTheme(t.id)}
-                  className={`card p-4 flex items-center gap-3 text-left transition-all hover:brightness-110 ${
-                    active ? "ring-2 ring-(--btn-bottom)" : ""
-                  }`}
-                >
-                  {/* mini preview of the theme */}
-                  <span
-                    className="relative w-12 h-12 rounded-lg shrink-0 overflow-hidden shadow-inner"
-                    style={{ background: t.bg }}
-                  >
-                    <span
-                      className="absolute inset-x-1.5 top-1.5 bottom-4 rounded-md"
-                      style={{ background: t.card }}
-                    />
-                    <span
-                      className="absolute right-1.5 bottom-1.5 w-4 h-2.5 rounded-sm"
-                      style={{ background: t.button }}
-                    />
-                  </span>
-
-                  <span className="flex-1">
-                    <span className="block font-bold text-sm text-main leading-tight">
-                      {t.name}
-                    </span>
-                    <span className="block text-xs text-soft">
-                      {active ? "Currently applied" : "Tap to apply"}
-                    </span>
-                  </span>
-
-                  {active && <span className="text-lg">✓</span>}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       )}
+      </ViewSwap>
     </>
   );
 }
