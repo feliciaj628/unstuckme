@@ -10,6 +10,7 @@ const ICONS = {
       <circle cx="15" cy="7.5" r="1" />
     </>
   ),
+  fonts: <path d="M4 19l5-14 5 14M5.8 14h6.4M16 12.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18.5 12v7" />,
   tasks: (
     <>
       <rect x="4" y="4" width="16" height="16" rx="3" />

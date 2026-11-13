@@ -14,7 +14,14 @@ import { useRoughDay } from "../../utils/roughDay";
 import RoughDay from "../hub/RoughDay";
 
 // view settings popover - rendered in the widget header via Hub's actions slot
-export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
+export function ListViewActions({
+  groupBy,
+  setGroupBy,
+  layout,
+  setLayout,
+  showUpcoming,
+  setShowUpcoming,
+}) {
   return (
     <Popover
       align="right"
@@ -82,6 +89,14 @@ export function ListViewActions({ groupBy, setGroupBy, layout, setLayout }) {
             ))}
           </div>
         </div>
+        <label className="flex items-center gap-2 px-2 text-sm text-soft cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showUpcoming}
+            onChange={(e) => setShowUpcoming(e.target.checked)}
+          />
+          Show Coming up
+        </label>
       </div>
     </Popover>
   );
@@ -109,6 +124,8 @@ export default function TodayGoalsList({
   addFromProject,
   inTodayOf,
   profile,
+  showUpcoming,
+  onHideUpcoming,
 }) {
   const { categories } = useCategories();
   // Calm Mode opens with Goals and Completed folded, so adding a goal doesn't
@@ -233,19 +250,30 @@ export default function TodayGoalsList({
         </>
       )}
 
-      {!listFolded && upcomingTasks.length > 0 && (
-        <div className="mt-6">
-          <button
-            onClick={() => toggleCategory("section-upcoming")}
-            type="button"
-            className="flex items-center gap-2 font-bold text-md text-soft mb-3 cursor-pointer"
-          >
-            <Chevron open={!upcomingCollapsed} />
-            Coming up
-            <span className="text-sm font-normal">
-              ({upcomingTasks.length})
-            </span>
-          </button>
+      {!listFolded && showUpcoming && upcomingTasks.length > 0 && (
+        <div className="mt-8">
+          <div className="flex items-center justify-between mb-3">
+            <button
+              onClick={() => toggleCategory("section-upcoming")}
+              type="button"
+              aria-expanded={!upcomingCollapsed}
+              className="flex items-center gap-2 font-semibold text-xs text-soft uppercase tracking-wide cursor-pointer"
+            >
+              <Chevron open={!upcomingCollapsed} />
+              Coming up
+              <span className="text-faint font-normal normal-case tracking-normal">
+                ({upcomingTasks.length})
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={onHideUpcoming}
+              title="Hide Coming up (turn it back on under View ▾)"
+              className="text-xs text-faint hover:text-main cursor-pointer"
+            >
+              Hide
+            </button>
+          </div>
           {!upcomingCollapsed && (
             <CategorySection
               tasks={upcomingTasks}

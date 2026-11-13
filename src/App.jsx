@@ -43,6 +43,8 @@ import "./styles/seasons/spring.css";
 import "./styles/seasons/summer.css";
 import "./styles/seasons/autumn.css";
 import "./styles/seasons/valentines.css";
+// premium collections kept in their own sheets, loaded after App.css too
+import "./styles/packs/daysky.css";
 
 // pages load on first visit, so the first paint doesn't wait for every
 // page's code (dnd-kit, confetti…)
@@ -58,6 +60,7 @@ const Challenges = lazy(() => import("./pages/Challenges"));
 const Progress = lazy(() => import("./pages/Progress"));
 const Login = lazy(() => import("./pages/Login"));
 const Settings = lazy(() => import("./pages/Settings"));
+const Themes = lazy(() => import("./pages/Themes"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // apply saved theme+font+text size+calm before first paint; keeps React
@@ -395,6 +398,7 @@ function AppInner() {
         <Route path="/progress" element={<Progress progress={progress} />} />
         <Route path="/login" element={<Login />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/themes" element={<Themes />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

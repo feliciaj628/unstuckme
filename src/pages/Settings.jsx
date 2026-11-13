@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import PageTitle from "../components/ui/PageTitle";
 import ThemeSection from "../components/settings/ThemeSection";
+import FontsSection from "../components/settings/FontsSection";
 import TasksSection from "../components/settings/TasksSection";
 import CheckInsSection from "../components/settings/CheckInsSection";
 import CalmSection from "../components/settings/CalmSection";
@@ -9,10 +10,15 @@ import AccountSection from "../components/settings/AccountSection";
 
 function Settings() {
   const location = useLocation();
-  // sections start collapsed (account opens when linked as #account); each
-  // toggles independently
+  // sections start collapsed. account opens when linked as #account; the
+  // Themes page's Back can ask for a section via navigation state
+  // ({ open: "theme" }); each section then toggles independently
   const [open, setOpen] = useState(() =>
-    location.hash === "#account" ? { account: true } : {},
+    location.hash === "#account"
+      ? { account: true }
+      : location.state?.open
+        ? { [location.state.open]: true }
+        : {},
   );
   const toggleSection = (key) =>
     setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -35,10 +41,14 @@ function Settings() {
 
       {/* every section in one shared card, split by thin dividers */}
       <div className="mx-auto max-w-3xl card divide-y divide-(--card-border)">
-        {/* Theme: colors + fonts as subcategories */}
         <ThemeSection
           open={open.theme}
           onToggle={() => toggleSection("theme")}
+        />
+
+        <FontsSection
+          open={open.fonts}
+          onToggle={() => toggleSection("fonts")}
         />
 
         {/* Tasks: categories + completion */}

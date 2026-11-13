@@ -739,24 +739,26 @@ html[data-text-size="xl"] {
   --shadow-tint: #5a3218;
 }
 
-/* candy cane: crisp white with a soft blush at the bottom, candy-red accent,
-   red/white striped band under the navbar */
+/* candy cane: plain white page, candy-red accent, red/white striped band
+   under the navbar */
 [data-theme="candycane"] {
-  --bg: #fdf4f5;
+  --bg: #ffffff;
   --bg-1: #ffffff;
   --bg-2: #ffffff;
-  --bg-3: #f9e1e5;
+  --bg-3: #ffffff;
   --card-tint: rgb(255 255 255);
   --card-alpha: 0.85;
   --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(200 30 58 / 0.18);
+  /* red lines rather than the usual white ones, which vanish on white */
+  --card-border: rgb(200 30 58 / 0.3);
+  --hub-border: rgb(200 30 58 / 0.3);
   --pill-bg: rgb(255 255 255 / 0.9);
   --pill-hover: rgb(253 234 237 / 0.98);
   --panel-bg: rgb(255 255 255 / 0.97);
   --chip-bg: rgb(253 236 239 / 0.92);
   --field-border: #efb3bd;
-  /* the default button-red bloom reads as a bold red blot bottom-right */
-  --bloom-1: rgb(249 214 220 / 0.35);
+  /* the default button-red bloom tints the white page pink */
+  --bloom-1: rgb(255 255 255 / 0);
   --bloom-2: rgb(255 255 255 / 0);
   --text-main: #4a1d24;
   --text-soft: #5e2a32;
@@ -1062,33 +1064,6 @@ html[data-text-size="xl"] {
   --bloom-2: rgb(240 190 90 / 0.15);
 }
 
-[data-theme="prism"] {
-  --bg: #f1f2f7;
-  --bg-1: #ffffff;
-  --bg-3: #e4e6f0;
-  --card-tint: rgb(255 255 255);
-  --card-alpha: 0.64;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(255 255 255 / 0.88);
-  --pill-bg: rgb(255 255 255 / 0.8);
-  --pill-hover: rgb(255 255 255 / 0.97);
-  --panel-bg: rgb(255 255 255 / 0.95);
-  --chip-bg: rgb(240 241 248 / 0.9);
-  --field-border: #c5c8da;
-  --text-main: #2a2c3a;
-  --text-soft: #3e4152;
-  --text-faint: #5f6274;
-  --overlay-bg: rgb(250 250 253 / 0.82);
-  --nav-active: #4b4fb0;
-  --nav-text: #2a2c3a;
-  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #4b4fb0;
-  --shadow-tint: #383a55;
-  --bloom-1: rgb(255 255 255 / 0.3);
-  --bloom-2: rgb(210 215 250 / 0.18);
-}
-
 [data-theme="silk"] {
   --bg: #f1ddd0;
   --bg-1: #fcf4ec;
@@ -1164,48 +1139,21 @@ html[data-text-size="xl"] {
   --bg-3: #111017;
 }
 
-[data-theme="nacre"] {
-  --bg: #efe8dc;
-  --bg-1: #fbf8f2;
-  --bg-3: #e2d8c8;
-  --card-tint: rgb(255 253 249);
-  --card-alpha: 0.62;
-  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
-  --card-border: rgb(255 255 255 / 0.9);
-  --pill-bg: rgb(255 253 249 / 0.8);
-  --pill-hover: rgb(255 254 251 / 0.97);
-  --panel-bg: rgb(255 253 249 / 0.95);
-  --chip-bg: rgb(245 239 229 / 0.9);
-  --field-border: #d2c5b0;
-  --text-main: #3a3128;
-  --text-soft: #4f4438;
-  --text-faint: #716556;
-  --overlay-bg: rgb(252 249 243 / 0.82);
-  --nav-active: #6e5a4a;
-  --nav-text: #3a3128;
-  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
-  --title-shadow: rgb(255 255 255 / 0.9);
-  --btn-base: #6e5a4a;
-  --shadow-tint: #4a3d30;
-  --bloom-1: rgb(255 235 240 / 0.25);
-  --bloom-2: rgb(210 235 240 / 0.2);
-}
-
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"]) {
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"]) {
   --depth-opacity: 0.85;
 }
 
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])[data-variant="faded"] {
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])[data-variant="faded"] {
   --depth-opacity: 0.55;
 }
 
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])[data-variant="vivid"] {
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])[data-variant="vivid"] {
   --depth-opacity: 1;
 }
 
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])::before,
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])::after,
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"]) body::before {
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])::before,
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])::after,
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"]) body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -1214,7 +1162,7 @@ html[data-text-size="xl"] {
   opacity: var(--depth-opacity);
 }
 
-:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])::after {
+:is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])::after {
   z-index: -2;
 }
 
@@ -1372,32 +1320,7 @@ html[data-text-size="xl"] {
   animation: depth-glint 6s ease-in-out infinite alternate;
 }
 
-/* prism: soft spectrum bands far back (::after), sharp rainbow streaks
-   from a crystal sweeping slowly (::before), a few bright glints
-   (body::before) */
-[data-theme="prism"]::after {
-  inset: -10%;
-  background: linear-gradient(100deg, rgb(255 200 210 / 0.35), rgb(255 230 190 / 0.35) 20%, rgb(210 245 210 / 0.35) 40%, rgb(195 225 255 / 0.35) 60%, rgb(220 200 255 / 0.35) 80%, rgb(255 200 230 / 0.35));
-  filter: blur(40px);
-}
-
-[data-theme="prism"]::before {
-  inset: 0 -100% 0 -100%;
-  background:
-    linear-gradient(115deg, transparent 44.6%, rgb(255 120 140 / 0.3) 45%, rgb(255 200 90 / 0.3) 45.3%, rgb(120 220 140 / 0.3) 45.6%, rgb(100 170 255 / 0.3) 45.9%, rgb(170 120 255 / 0.3) 46.2%, transparent 46.6%),
-    linear-gradient(125deg, transparent 54%, rgb(255 120 140 / 0.2) 54.4%, rgb(255 200 90 / 0.2) 54.8%, rgb(120 220 140 / 0.2) 55.2%, rgb(100 170 255 / 0.2) 55.6%, rgb(170 120 255 / 0.2) 56%, transparent 56.5%);
-  animation: prism-sweep 24s ease-in-out infinite alternate;
-}
-
-[data-theme="prism"] body::before {
-  background:
-    radial-gradient(circle at 18% 22%, rgb(255 255 255) 0 2px, rgb(200 210 255 / 0.55) 4px, transparent 9px),
-    radial-gradient(circle at 82% 30%, rgb(255 255 255) 0 2.5px, rgb(255 210 230 / 0.55) 5px, transparent 11px),
-    radial-gradient(circle at 72% 84%, rgb(255 255 255) 0 2px, rgb(210 255 230 / 0.55) 4px, transparent 9px);
-  animation: depth-glint 4s ease-in-out infinite alternate;
-}
-
-@keyframes prism-sweep {
+@keyframes silk-sweep {
   from {
     transform: translateX(-8%);
   }
@@ -1432,7 +1355,7 @@ html[data-text-size="xl"] {
   inset: 0 -100% 0 -100%;
   background: linear-gradient(118deg, transparent 44%, rgb(255 255 255 / 0.35) 48%, rgb(255 240 225 / 0.2) 50%, transparent 54%);
   filter: blur(6px);
-  animation: prism-sweep 20s ease-in-out infinite alternate;
+  animation: silk-sweep 20s ease-in-out infinite alternate;
 }
 
 @keyframes silk-ripple {
@@ -1539,38 +1462,6 @@ html[data-text-size="xl"] {
   }
 }
 
-/* mother of pearl: nacre - a broad rainbow sheen deep inside (::after),
-   fine curved growth lines like the inside of a shell (::before), and a
-   slow glint sweeping across the surface (body::before) */
-[data-theme="nacre"]::after {
-  inset: -10%;
-  background:
-    linear-gradient(125deg, transparent 10%, rgb(255 205 220 / 0.55) 25%, rgb(205 230 245 / 0.55) 40%, rgb(215 245 225 / 0.5) 55%, rgb(240 220 250 / 0.5) 70%, transparent 88%);
-  filter: blur(30px);
-  animation: opal-shift 50s ease-in-out infinite alternate;
-}
-
-[data-theme="nacre"]::before {
-  background:
-    repeating-radial-gradient(circle at -10% 115%, transparent 0 26px, rgb(255 255 255 / 0.55) 27px, transparent 29px 44px, rgb(225 205 215 / 0.35) 45px, transparent 47px 60px);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, black 80%);
-}
-
-[data-theme="nacre"] body::before {
-  inset: 0 -100% 0 -100%;
-  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.4) 48%, rgb(255 240 248 / 0.25) 51%, transparent 57%);
-  animation: nacre-glint 18s ease-in-out infinite alternate;
-}
-
-@keyframes nacre-glint {
-  from {
-    transform: translateX(-30%);
-  }
-  to {
-    transform: translateX(30%);
-  }
-}
-
 @keyframes depth-drift-x {
   to {
     transform: translateX(1200px);
@@ -1583,16 +1474,16 @@ html[data-text-size="xl"] {
   }
 }
 
-:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="nacre"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"], [data-calm="true"][data-calm="true"][data-theme="prism"])::before,
-:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="nacre"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"], [data-calm="true"][data-calm="true"][data-theme="prism"])::after,
-:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="nacre"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"], [data-calm="true"][data-calm="true"][data-theme="prism"]) body::before {
+:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"])::before,
+:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"])::after,
+:is([data-calm="true"][data-theme="sunbeam"], [data-calm="true"][data-calm="true"][data-calm="true"][data-calm="true"][data-theme="opal"], [data-calm="true"][data-theme="bubblebath"], [data-calm="true"][data-theme="silk"], [data-calm="true"][data-theme="neonrim"], [data-calm="true"][data-theme="oilslick"], [data-calm="true"][data-calm="true"][data-theme="honeycomb"]) body::before {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])::before,
-  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"])::after,
-  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="nacre"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"], [data-theme="prism"]) body::before {
+  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])::before,
+  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"])::after,
+  :is([data-theme="sunbeam"], [data-theme="opal"], [data-theme="bubblebath"], [data-theme="silk"], [data-theme="neonrim"], [data-theme="oilslick"], [data-theme="honeycomb"]) body::before {
     animation: none;
   }
 }
@@ -2133,11 +2024,25 @@ body {
   box-shadow: var(--hub-lift);
 }
 
-/* the joined stats bar sits on top of the block: its own rounded shadow
-   layer would show rounded corners where it meets the cards below, so it
-   casts none (the block's shadow falls downward and sideways only) */
+/* with the stats bar on top, the bar and the block below each cast their
+   own half of the shadow, clipped at the seam: the block's shadow must not
+   spread up under the see-through bar (it greyed the bar), and the bar's
+   must not spread down onto the block. each layer runs 4rem past the seam
+   (more than the shadow's blur + offset) and is clipped back to it, so the
+   side shadows stay at full strength there instead of fading round a
+   corner on both sides, which left a pale line across the seam */
 .hub-joined.hub-strip::before {
-  content: none;
+  bottom: -4rem;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  clip-path: inset(-6rem -6rem 4rem -6rem);
+}
+
+.hub-joined.hub-under-strip::before {
+  top: -4rem;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  clip-path: inset(4rem -6rem -6rem -6rem);
 }
 
 
@@ -2637,6 +2542,10 @@ body {
 
 [data-dark] .hub-joined {
   --joined-line: rgb(255 255 255 / 0.2);
+}
+
+[data-theme="candycane"] .hub-joined {
+  --joined-line: rgb(200 30 58 / 0.3);
 }
 
 .hub-joined.flex > .card,
@@ -3241,9 +3150,17 @@ body {
 }
 
 /* candy cane: no page-wide stripes; a bold red/white striped band hangs
-   under the navbar instead, like gingerbread's icing edge */
+   under the navbar instead, like gingerbread's icing edge. one small cane
+   stands in each bottom corner, hooks turned inward (static). each is
+   white with diagonal red stripes (a pattern masked to the cane), shaded
+   like a cylinder: a blurred dark stroke offset down-right and a blurred
+   highlight offset up-left, plus a faint ground shadow */
 [data-theme="candycane"]::before {
-  content: none;
+  inset: auto 0 0 0;
+  height: 110px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 120'%3E%3Cdefs%3E%3Cpattern id='s' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(35)'%3E%3Crect width='4' height='8' fill='%23c81e3a'/%3E%3C/pattern%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' fill='none' stroke='%23fff' stroke-width='10' stroke-linecap='round'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='rotate(-8 22 114)'%3E%3Cellipse cx='22' cy='115.5' rx='9' ry='2.2' fill='%236a1f2c' fill-opacity='.14'/%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' fill='none' stroke='%236a1f2c' stroke-opacity='.18' stroke-width='11.5' stroke-linecap='round'/%3E%3Cg mask='url(%23m)'%3E%3Crect width='70' height='120' fill='%23fff'/%3E%3Crect width='70' height='120' fill='url(%23s)'/%3E%3Cg fill='none' stroke-linecap='round' filter='url(%23b)'%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' transform='translate(3.2 3.2)' stroke='%233a0a12' stroke-opacity='.16' stroke-width='6'/%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' transform='translate(-2.3 -2.3)' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left 18px bottom 8px / 56px 96px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 120'%3E%3Cdefs%3E%3Cpattern id='s' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(35)'%3E%3Crect width='4' height='8' fill='%23c81e3a'/%3E%3C/pattern%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cmask id='m'%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' fill='none' stroke='%23fff' stroke-width='10' stroke-linecap='round'/%3E%3C/mask%3E%3C/defs%3E%3Cg transform='translate(70 0) scale(-1 1)'%3E%3Cg transform='rotate(-8 22 114)'%3E%3Cellipse cx='22' cy='115.5' rx='9' ry='2.2' fill='%236a1f2c' fill-opacity='.14'/%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' fill='none' stroke='%236a1f2c' stroke-opacity='.18' stroke-width='11.5' stroke-linecap='round'/%3E%3Cg mask='url(%23m)'%3E%3Crect width='70' height='120' fill='%23fff'/%3E%3Crect width='70' height='120' fill='url(%23s)'/%3E%3Cg fill='none' stroke-linecap='round' filter='url(%23b)'%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' transform='translate(3.2 3.2)' stroke='%233a0a12' stroke-opacity='.16' stroke-width='6'/%3E%3Cpath d='M20 114V38a15 15 0 0 1 30 0v8' transform='translate(-2.3 -2.3)' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 18px bottom 8px / 56px 96px no-repeat;
 }
 
 [data-theme="candycane"] nav {

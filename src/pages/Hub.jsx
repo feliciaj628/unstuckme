@@ -116,6 +116,14 @@ function Hub({
   const [listLayout, setListLayout] = useState(
     () => localStorage.getItem("listLayout") || "stacked",
   );
+  // the Coming up section can be hidden from its header; View ▾ brings it back
+  const [showUpcoming, setShowUpcoming] = useState(
+    () => localStorage.getItem("listShowUpcoming") !== "false",
+  );
+  const changeShowUpcoming = (on) => {
+    setShowUpcoming(on);
+    localStorage.setItem("listShowUpcoming", String(on));
+  };
   const widthCls = WIDTH_OPTIONS.find((o) => o.id === width).cls;
   // { id, source }: source is the widget that asked, so a goal shown in both
   // Current focus and Goals only gets one confirm overlay
@@ -247,6 +255,8 @@ function Hub({
         setFocus={setFocus}
         groupBy={listGroupBy}
         layout={listLayout}
+        showUpcoming={showUpcoming}
+        onHideUpcoming={() => changeShowUpcoming(false)}
         pinArmed={pinArmed}
         onPinChange={setPinArmed}
         addInputRef={addInputRef}
@@ -275,6 +285,8 @@ function Hub({
         setGroupBy={setListGroupBy}
         layout={listLayout}
         setLayout={setListLayout}
+        showUpcoming={showUpcoming}
+        setShowUpcoming={changeShowUpcoming}
       />
     ),
   };

@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   FONTS,
   PREMIUM_FONTS,
   TEXT_SIZES,
   applyFont,
   applyTextSize,
-  loadAllFontPreviews,
 } from "../../lib/themes";
 import Segmented from "./Segmented";
 
@@ -16,11 +15,6 @@ export default function FontPicker() {
   const [textSize, setTextSize] = useState(
     () => document.documentElement.dataset.textSize || "default",
   );
-
-  // the cards preview every font; fetch them once the picker shows
-  useEffect(() => {
-    loadAllFontPreviews();
-  }, []);
 
   const pickFont = (id) => {
     setFont(id);

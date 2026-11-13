@@ -1,0 +1,488 @@
+/* ---- day sky (premium collection: dawn, sunrise, midday, cumulus,
+   goldenafternoon, bluehour; pinksunset's tokens stay in App.css) ----
+   the daytime counterpart to Night Sky: themes flagged daysky share one sky
+   layer under [data-daysky] (sun + drifting clouds), tuned per theme by
+   variables. loaded after App.css (see App.jsx), so these [data-theme]
+   blocks win over the shared defaults there.
+   the page stops (--bg-1/2/3) and --card-bg sit in a :not(faded/vivid)
+   block: loaded this late, a plain [data-theme] block would also beat the
+   computed faded/vivid mixes in App.css. bluehour is dark (data-dark); the
+   light five use dark ink titles with a white edge. */
+
+/* shared defaults for the sky layer (see "the shared sky layer" below);
+   each theme block overrides what its sky needs */
+[data-daysky] {
+  --daysky-strength: 1;
+  --daysky-sun-x: 50%;
+  --daysky-sun-y: 120%;
+  --daysky-sun-r: 10vmin;
+  --daysky-sun-core: transparent;
+  --daysky-sun-rim: transparent;
+  --daysky-sun-halo: transparent;
+  --daysky-sun-haze: transparent;
+  --daysky-flare: transparent;
+  --daysky-glow: transparent;
+  --daysky-sun-opacity: 1;
+  --daysky-stars: linear-gradient(transparent, transparent);
+  --daysky-cloud-top: rgb(255 255 255);
+  --daysky-cloud-base: rgb(220 230 242);
+  --daysky-low-top: var(--daysky-cloud-top);
+  --daysky-low-base: var(--daysky-cloud-base);
+  --daysky-far: 0.6;
+  --daysky-near: 0.5;
+  --daysky-big: 0;
+  --daysky-far-y: 7vh;
+  --daysky-low-y: 56vh;
+  --daysky-near-y: 12vh;
+  --daysky-big-y: 38vh;
+}
+
+/* dawn: the sky just before sunrise - lavender overhead warming to peach at
+   the horizon, a faint warm glow where the sun is about to come up */
+[data-theme="dawn"] {
+  --bg: #e7c8dc;
+  --card-tint: rgb(255 250 251);
+  --card-alpha: 0.62;
+  --card-border: rgb(255 255 255 / 0.86);
+  --pill-bg: rgb(255 251 252 / 0.76);
+  --pill-hover: rgb(255 251 252 / 0.95);
+  --panel-bg: rgb(253 248 251 / 0.95);
+  --chip-bg: rgb(246 236 246 / 0.9);
+  --field-border: #d8c0da;
+  --text-main: #2e2341;
+  --text-soft: #43345a;
+  --text-faint: #685a7a;
+  --overlay-bg: rgb(250 244 249 / 0.82);
+  --nav-active: #6a4a8c;
+  --nav-text: #2e2341;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #72508f calc(l - 0.035) c h);
+  --shadow-tint: #4a3560;
+  --bloom-1: rgb(255 204 176 / 0.38);
+  --bloom-2: rgb(255 255 255 / 0.22);
+  /* sun still below the horizon: only its halo shows */
+  --daysky-sun-x: 64%;
+  --daysky-sun-y: 118%;
+  --daysky-sun-r: 11vmin;
+  --daysky-sun-core: rgb(255 238 216 / 0.85);
+  --daysky-sun-rim: rgb(255 220 192 / 0.6);
+  --daysky-sun-halo: rgb(255 196 172 / 0.4);
+  --daysky-sun-haze: rgb(246 190 206 / 0.18);
+  --daysky-glow: rgb(255 204 172 / 0.7);
+  --daysky-sun-opacity: 0.9;
+  --daysky-cloud-top: rgb(252 240 250);
+  --daysky-cloud-base: rgb(214 186 222);
+  --daysky-low-top: rgb(255 230 218);
+  --daysky-low-base: rgb(238 178 176);
+  --daysky-far: 0.55;
+  --daysky-near: 0.42;
+}
+
+[data-theme="dawn"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #cbc0e7;
+  --bg-3: #fcd8c0;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* sunrise: gold and coral, the sun half-risen on the bottom edge with a
+   warm halo; clouds lit pink-gold from below */
+[data-theme="sunrise"] {
+  --bg: #f7aa8d;
+  --card-tint: rgb(255 248 242);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.86);
+  --pill-bg: rgb(255 250 246 / 0.76);
+  --pill-hover: rgb(255 250 246 / 0.95);
+  --panel-bg: rgb(255 248 242 / 0.95);
+  --chip-bg: rgb(255 236 224 / 0.9);
+  --field-border: #f0b39b;
+  --text-main: #451d12;
+  --text-soft: #5a2a1c;
+  --text-faint: #7a4838;
+  --overlay-bg: rgb(255 244 236 / 0.82);
+  --nav-active: #a0361e;
+  --nav-text: #451d12;
+  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #ad3d24 calc(l - 0.035) c h);
+  --shadow-tint: #6a2c1a;
+  --bloom-1: rgb(255 214 140 / 0.4);
+  --bloom-2: rgb(255 236 220 / 0.25);
+  --daysky-sun-x: 78%;
+  --daysky-sun-y: 100%;
+  --daysky-sun-r: 14vmin;
+  --daysky-sun-core: rgb(255 249 224);
+  --daysky-sun-rim: rgb(255 224 150 / 0.92);
+  --daysky-sun-halo: rgb(255 184 112 / 0.5);
+  --daysky-sun-haze: rgb(255 146 112 / 0.22);
+  --daysky-glow: rgb(255 204 128 / 0.5);
+  --daysky-sun-opacity: 0.95;
+  --daysky-cloud-top: rgb(255 238 230);
+  --daysky-cloud-base: rgb(240 156 134);
+  --daysky-low-top: rgb(255 226 176);
+  --daysky-low-base: rgb(242 146 112);
+  --daysky-far: 0.55;
+  --daysky-near: 0.48;
+}
+
+[data-theme="sunrise"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #f7cdb9;
+  --bg-3: #ffc67e;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* midday: deep clear blue overhead fading paler to the horizon, a bright
+   white-gold sun high in the top right, a few small clouds */
+[data-theme="midday"] {
+  --bg: #86c1f4;
+  --card-tint: rgb(250 253 255);
+  --card-alpha: 0.62;
+  --card-border: rgb(255 255 255 / 0.86);
+  --pill-bg: rgb(250 253 255 / 0.76);
+  --pill-hover: rgb(250 253 255 / 0.95);
+  --panel-bg: rgb(248 252 255 / 0.95);
+  --chip-bg: rgb(232 244 253 / 0.9);
+  --field-border: #a6cdee;
+  --text-main: #0f2a47;
+  --text-soft: #1b3a5c;
+  --text-faint: #42607e;
+  --overlay-bg: rgb(240 248 255 / 0.82);
+  --nav-active: #0d4f94;
+  --nav-text: #0b2545;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #1d5ea8 calc(l - 0.035) c h);
+  --shadow-tint: #1a3d66;
+  --bloom-1: rgb(255 255 255 / 0.35);
+  --bloom-2: rgb(255 252 230 / 0.22);
+  --daysky-sun-x: 86%;
+  --daysky-sun-y: 9%;
+  --daysky-sun-r: 5.5vmin;
+  --daysky-sun-core: rgb(255 254 246);
+  --daysky-sun-rim: rgb(255 250 222 / 0.95);
+  --daysky-sun-halo: rgb(255 248 214 / 0.5);
+  --daysky-sun-haze: rgb(255 255 240 / 0.22);
+  --daysky-glow: rgb(255 255 255 / 0.4);
+  --daysky-sun-opacity: 1;
+  --daysky-cloud-top: rgb(255 255 255);
+  --daysky-cloud-base: rgb(208 226 244);
+  --daysky-low-top: rgb(255 255 255);
+  --daysky-low-base: rgb(220 234 248);
+  /* only the small clouds: wisps up high and a low row near the horizon */
+  --daysky-far: 0.85;
+  --daysky-near: 0;
+}
+
+[data-theme="midday"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #58a2ec;
+  --bg-3: #d3eafc;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* cumulus: a bright fair-weather sky full of big soft cumulus; the sun is
+   a soft glow peeking out top left. gets an extra layer of big clouds
+   (html::before) on top of the shared ones */
+[data-theme="cumulus"] {
+  --bg: #a9d1f5;
+  --card-tint: rgb(255 255 255);
+  --card-alpha: 0.62;
+  --card-border: rgb(255 255 255 / 0.9);
+  --pill-bg: rgb(255 255 255 / 0.76);
+  --pill-hover: rgb(255 255 255 / 0.95);
+  --panel-bg: rgb(250 253 255 / 0.95);
+  --chip-bg: rgb(234 245 253 / 0.9);
+  --field-border: #abd0ef;
+  --text-main: #102c4a;
+  --text-soft: #1d3c5e;
+  --text-faint: #44617f;
+  --overlay-bg: rgb(242 249 255 / 0.82);
+  --nav-active: #1b5592;
+  --nav-text: #102c4a;
+  --title-base: color-mix(in oklch, var(--text-main) 58%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #2c64a0 calc(l - 0.035) c h);
+  --shadow-tint: #23476f;
+  --bloom-1: rgb(255 255 255 / 0.4);
+  --bloom-2: rgb(255 255 255 / 0.25);
+  --daysky-sun-x: 12%;
+  --daysky-sun-y: 4%;
+  --daysky-sun-r: 6vmin;
+  --daysky-sun-core: rgb(255 255 248 / 0.9);
+  --daysky-sun-rim: rgb(255 252 232 / 0.7);
+  --daysky-sun-halo: rgb(255 250 226 / 0.4);
+  --daysky-sun-haze: rgb(255 255 245 / 0.2);
+  --daysky-glow: rgb(255 255 255 / 0.45);
+  --daysky-sun-opacity: 0.8;
+  --daysky-cloud-top: rgb(255 255 255);
+  --daysky-cloud-base: rgb(198 216 236);
+  --daysky-low-top: rgb(255 255 255);
+  --daysky-low-base: rgb(214 228 244);
+  --daysky-far: 0.85;
+  --daysky-near: 0.92;
+  --daysky-big: 0.9;
+}
+
+[data-theme="cumulus"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #7cb6ec;
+  --bg-3: #e6f2fc;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* golden afternoon: warm hazy honey light, the sun lower in the sky on the
+   right with a long soft glow stretched across the haze */
+[data-theme="goldenafternoon"] {
+  --bg: #f5c987;
+  --card-tint: rgb(255 250 240);
+  --card-alpha: 0.66;
+  --card-border: rgb(255 255 255 / 0.86);
+  --pill-bg: rgb(255 251 243 / 0.76);
+  --pill-hover: rgb(255 251 243 / 0.95);
+  --panel-bg: rgb(255 250 240 / 0.95);
+  --chip-bg: rgb(253 238 210 / 0.9);
+  --field-border: #e8c48e;
+  --text-main: #3d2508;
+  --text-soft: #533410;
+  --text-faint: #74542e;
+  --overlay-bg: rgb(255 248 234 / 0.82);
+  --nav-active: #874a0b;
+  --nav-text: #3d2508;
+  --title-base: color-mix(in oklch, var(--text-main) 55%, var(--nav-active));
+  --title-shadow: rgb(255 255 255 / 0.9);
+  /* a touch deeper than the accent so Vivid's light top end keeps 4.5:1 */
+  --btn-base: oklch(from #92530f calc(l - 0.035) c h);
+  --shadow-tint: #6b4313;
+  --bloom-1: rgb(255 196 120 / 0.35);
+  --bloom-2: rgb(255 240 200 / 0.25);
+  --daysky-sun-x: 90%;
+  --daysky-sun-y: 64%;
+  --daysky-sun-r: 8vmin;
+  --daysky-sun-core: rgb(255 250 226);
+  --daysky-sun-rim: rgb(255 232 168 / 0.88);
+  --daysky-sun-halo: rgb(255 210 122 / 0.42);
+  --daysky-sun-haze: rgb(255 192 112 / 0.22);
+  --daysky-flare: rgb(255 226 160 / 0.35);
+  --daysky-glow: rgb(255 212 150 / 0.45);
+  --daysky-sun-opacity: 0.9;
+  --daysky-cloud-top: rgb(255 246 226);
+  --daysky-cloud-base: rgb(232 180 124);
+  --daysky-low-top: rgb(255 236 200);
+  --daysky-low-base: rgb(236 168 110);
+  --daysky-far: 0.5;
+  --daysky-near: 0.4;
+}
+
+[data-theme="goldenafternoon"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #f8e0ae;
+  --bg-3: #eeab6c;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* blue hour (dark): deep blue just after sunset, the last warm light low on
+   the horizon and the first faint stars; cloud undersides still catch the
+   afterglow */
+[data-theme="bluehour"] {
+  --bg: #2a3f73;
+  --card-tint: rgb(28 42 80);
+  --card-alpha: 0.62;
+  --card-border: rgb(170 190 235 / 0.28);
+  --pill-bg: rgb(44 62 106 / 0.65);
+  --pill-hover: rgb(60 80 130 / 0.85);
+  --panel-bg: rgb(24 36 70 / 0.95);
+  --chip-bg: rgb(44 62 106 / 0.7);
+  --field-border: #405894;
+  --text-main: #e2e8f6;
+  --text-soft: #bac6de;
+  --text-faint: #95a3c1;
+  --overlay-bg: rgb(10 16 36 / 0.75);
+  --nav-active: #f4c79a;
+  --nav-text: #dfe6f5;
+  --title-text: color-mix(in oklch, #f3f5fc 72%, var(--nav-active));
+  --title-base: color-mix(in oklch, #f3f5fc 72%, var(--nav-active));
+  --btn-base: #f2bd8c;
+  --bloom-1: rgb(240 150 110 / 0.22);
+  --bloom-2: rgb(120 140 220 / 0.12);
+  --daysky-sun-x: 30%;
+  --daysky-sun-y: 124%;
+  --daysky-sun-r: 12vmin;
+  --daysky-sun-core: rgb(255 186 124 / 0.6);
+  --daysky-sun-rim: rgb(250 154 112 / 0.45);
+  --daysky-sun-halo: rgb(230 122 122 / 0.24);
+  --daysky-sun-haze: rgb(170 110 150 / 0.14);
+  --daysky-glow: rgb(248 150 104 / 0.3);
+  --daysky-sun-opacity: 1;
+  /* the first stars: a bright one high up and two faint ones */
+  --daysky-stars:
+    radial-gradient(circle at 72% 11%, rgb(255 250 236) 0 1.3px, rgb(255 246 224 / 0.25) 2.6px, transparent 5px),
+    radial-gradient(circle at 17% 21%, rgb(232 238 255 / 0.75) 0 0.9px, transparent 2.5px),
+    radial-gradient(circle at 91% 31%, rgb(232 238 255 / 0.55) 0 0.8px, transparent 2.2px);
+  --daysky-cloud-top: rgb(64 80 128);
+  --daysky-cloud-base: rgb(168 118 150);
+  --daysky-low-top: rgb(116 98 142);
+  --daysky-low-base: rgb(226 146 128);
+  --daysky-far: 0.42;
+  --daysky-near: 0.34;
+}
+
+[data-theme="bluehour"]:not([data-variant="faded"], [data-variant="vivid"]) {
+  --bg-1: #121f42;
+  --bg-3: #5a5b8b;
+  --card-bg: rgb(from var(--card-tint) r g b / var(--card-alpha));
+}
+
+/* pink sunset (tokens + sun in App.css): dusky violet cloud tops with
+   undersides lit pink-gold; its own sun on ::before, so the shared one
+   stays off */
+[data-theme="pinksunset"] {
+  --daysky-sun-opacity: 0;
+  --daysky-cloud-top: rgb(150 100 168);
+  --daysky-cloud-base: rgb(255 168 172);
+  --daysky-low-top: rgb(255 178 168);
+  --daysky-low-base: rgb(255 204 146);
+  --daysky-far: 0.45;
+  --daysky-near: 0.36;
+}
+
+/* faded: soften the button toward the theme's own sky rather than the
+   generic gray, so the label keeps 4.5:1 and the hue stays */
+[data-theme="dawn"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #e7c8dc);
+}
+
+[data-theme="sunrise"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f7aa8d);
+}
+
+[data-theme="midday"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #86c1f4);
+}
+
+[data-theme="cumulus"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #a9d1f5);
+}
+
+[data-theme="goldenafternoon"][data-variant="faded"] {
+  --btn-bottom: color-mix(in oklch, var(--btn-base) 92%, #f5c987);
+}
+
+/* ---- the shared sky layer ----
+   html::after (z -2): the sun, its halo and the horizon glow, static.
+   body::before (z -1): far clouds - high thin wisps and a low row of small
+   cumulus near the horizon. body::after (z -1): near clouds, bigger and a
+   little quicker. cumulus adds big clouds on html::before (pinksunset's sun
+   owns that slot on its theme).
+   cloud shapes are SVG masks (circles clipped flat at the base, displaced by
+   noise, blurred, with a noise texture for patchy density); the fill is a
+   per-theme gradient from --daysky-cloud-top down to --daysky-cloud-base,
+   sized to each tile so every cloud is lit on top and shaded underneath.
+   moving layers extend 1200px past the left edge and shift by exactly
+   1200px (daysky-drift); every tile is 1200px wide.
+   --daysky-strength scales everything per variant. */
+[data-daysky][data-variant="faded"] {
+  --daysky-strength: 0.65;
+}
+
+[data-daysky][data-variant="vivid"] {
+  --daysky-strength: 1.2;
+}
+
+[data-daysky]::after,
+[data-daysky] body::before,
+[data-daysky] body::after,
+[data-theme="cumulus"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-daysky]::after {
+  z-index: -2;
+  background:
+    var(--daysky-stars),
+    radial-gradient(
+      circle at var(--daysky-sun-x) var(--daysky-sun-y),
+      var(--daysky-sun-core) 0 var(--daysky-sun-r),
+      var(--daysky-sun-rim) calc(var(--daysky-sun-r) * 1.12),
+      var(--daysky-sun-halo) calc(var(--daysky-sun-r) * 2.2),
+      var(--daysky-sun-haze) calc(var(--daysky-sun-r) * 4.5),
+      transparent calc(var(--daysky-sun-r) * 8)
+    ),
+    radial-gradient(
+      90vw 32vh at var(--daysky-sun-x) var(--daysky-sun-y),
+      var(--daysky-flare),
+      transparent 70%
+    ),
+    radial-gradient(150% 50% at 50% 112%, var(--daysky-glow), transparent 72%);
+  opacity: calc(var(--daysky-sun-opacity) * var(--daysky-strength));
+}
+
+[data-daysky] body::before,
+[data-daysky] body::after,
+[data-theme="cumulus"]::before {
+  left: -1200px;
+}
+
+[data-daysky] body::before {
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='220' viewBox='0 0 1200 220'%3E%3Cdefs%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='220'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='4' seed='23'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='26' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='5' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0140' numOctaves='2' seed='28'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 .45'/%3E%3CfeComposite in='s' operator='in'/%3E%3C/filter%3E%3Cfilter id='w' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='220'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0100 0.0320' numOctaves='3' seed='25'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='42' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='13 7'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23fff'%3E%3Cg filter='url(%23f)' fill-opacity='0.85'%3E%3Cellipse cx='250' cy='112' rx='78' ry='16'/%3E%3Ccircle cx='205' cy='100' r='22'/%3E%3Ccircle cx='240' cy='88' r='30'/%3E%3Ccircle cx='282' cy='92' r='26'/%3E%3Ccircle cx='312' cy='104' r='18'/%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.6'%3E%3Cellipse cx='860' cy='168' rx='52' ry='11'/%3E%3Ccircle cx='832' cy='160' r='15'/%3E%3Ccircle cx='858' cy='150' r='21'/%3E%3Ccircle cx='886' cy='156' r='16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 var(--daysky-far-y) / 1200px 220px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='160' viewBox='0 0 1200 160'%3E%3Cdefs%3E%3CclipPath id='b0'%3E%3Crect width='1200' height='125'/%3E%3C/clipPath%3E%3CclipPath id='b1'%3E%3Crect width='1200' height='115'/%3E%3C/clipPath%3E%3CclipPath id='b2'%3E%3Crect width='1200' height='130'/%3E%3C/clipPath%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='160'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='37'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='20' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='3.5' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0210' numOctaves='2' seed='42'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 .45'/%3E%3CfeComposite in='s' operator='in'/%3E%3C/filter%3E%3Cfilter id='w' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='160'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0150 0.0480' numOctaves='3' seed='39'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='32' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='9 5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23fff'%3E%3Cg filter='url(%23f)' fill-opacity='0.8'%3E%3Cg clip-path='url(%23b0)'%3E%3Cellipse cx='210' cy='112' rx='100' ry='16'/%3E%3Ccircle cx='144' cy='94' r='21'/%3E%3Ccircle cx='165' cy='87' r='27'/%3E%3Ccircle cx='176' cy='71' r='12'/%3E%3Ccircle cx='185' cy='80' r='34'/%3E%3Ccircle cx='184' cy='59' r='20'/%3E%3Ccircle cx='214' cy='72' r='41'/%3E%3Ccircle cx='212' cy='46' r='25'/%3E%3Ccircle cx='229' cy='77' r='37'/%3E%3Ccircle cx='216' cy='54' r='22'/%3E%3Ccircle cx='257' cy='85' r='29'/%3E%3Ccircle cx='260' cy='67' r='17'/%3E%3Ccircle cx='281' cy='91' r='23'/%3E%3Ccircle cx='285' cy='77' r='12'/%3E%3Ccircle cx='159' cy='99' r='12'/%3E%3Ccircle cx='260' cy='100' r='10'/%3E%3C/g%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.75'%3E%3Cg clip-path='url(%23b1)'%3E%3Cellipse cx='640' cy='105' rx='75' ry='12'/%3E%3Ccircle cx='584' cy='87' r='19'/%3E%3Ccircle cx='577' cy='75' r='11'/%3E%3Ccircle cx='599' cy='80' r='27'/%3E%3Ccircle cx='595' cy='64' r='15'/%3E%3Ccircle cx='619' cy='76' r='29'/%3E%3Ccircle cx='608' cy='58' r='14'/%3E%3Ccircle cx='638' cy='79' r='25'/%3E%3Ccircle cx='633' cy='64' r='12'/%3E%3Ccircle cx='659' cy='83' r='23'/%3E%3Ccircle cx='662' cy='69' r='11'/%3E%3Ccircle cx='674' cy='89' r='17'/%3E%3Ccircle cx='668' cy='78' r='9'/%3E%3Ccircle cx='692' cy='94' r='13'/%3E%3Ccircle cx='586' cy='94' r='11'/%3E%3Ccircle cx='589' cy='94' r='10'/%3E%3C/g%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.8'%3E%3Cg clip-path='url(%23b2)'%3E%3Cellipse cx='980' cy='116' rx='115' ry='18'/%3E%3Ccircle cx='893' cy='90' r='27'/%3E%3Ccircle cx='894' cy='74' r='14'/%3E%3Ccircle cx='935' cy='81' r='35'/%3E%3Ccircle cx='944' cy='59' r='16'/%3E%3Ccircle cx='959' cy='76' r='38'/%3E%3Ccircle cx='946' cy='53' r='19'/%3E%3Ccircle cx='990' cy='83' r='32'/%3E%3Ccircle cx='983' cy='63' r='16'/%3E%3Ccircle cx='1027' cy='91' r='28'/%3E%3Ccircle cx='1033' cy='74' r='14'/%3E%3Ccircle cx='1057' cy='99' r='20'/%3E%3Ccircle cx='918' cy='100' r='15'/%3E%3Ccircle cx='1057' cy='101' r='14'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 600px var(--daysky-low-y) / 1200px 160px repeat-x;
+  background:
+    linear-gradient(var(--daysky-cloud-top) 30%, var(--daysky-cloud-base) 75%) 0 var(--daysky-far-y) / 1200px 220px repeat-x,
+    linear-gradient(var(--daysky-low-top) 30%, var(--daysky-low-base) 78%) 600px var(--daysky-low-y) / 1200px 160px repeat-x;
+  opacity: calc(var(--daysky-far) * var(--daysky-strength));
+  animation: daysky-drift 420s linear infinite;
+}
+
+[data-daysky] body::after {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='420' viewBox='0 0 1200 420'%3E%3Cdefs%3E%3CclipPath id='b0'%3E%3Crect width='1200' height='335'/%3E%3C/clipPath%3E%3CclipPath id='b1'%3E%3Crect width='1200' height='290'/%3E%3C/clipPath%3E%3CclipPath id='b2'%3E%3Crect width='1200' height='350'/%3E%3C/clipPath%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='420'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.022' numOctaves='4' seed='11'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='4.5' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0154' numOctaves='2' seed='16'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 .45'/%3E%3CfeComposite in='s' operator='in'/%3E%3C/filter%3E%3Cfilter id='w' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='420'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0110 0.0352' numOctaves='3' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='54' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='12 6'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23fff'%3E%3Cg filter='url(%23f)' fill-opacity='0.97'%3E%3Cg clip-path='url(%23b0)'%3E%3Cellipse cx='250' cy='297' rx='190' ry='46'/%3E%3Ccircle cx='126' cy='253' r='56'/%3E%3Ccircle cx='169' cy='229' r='78'/%3E%3Ccircle cx='188' cy='180' r='37'/%3E%3Ccircle cx='223' cy='209' r='93'/%3E%3Ccircle cx='219' cy='151' r='44'/%3E%3Ccircle cx='267' cy='187' r='110'/%3E%3Ccircle cx='279' cy='119' r='64'/%3E%3Ccircle cx='332' cy='205' r='93'/%3E%3Ccircle cx='350' cy='147' r='48'/%3E%3Ccircle cx='387' cy='224' r='79'/%3E%3Ccircle cx='359' cy='175' r='46'/%3E%3Ccircle cx='107' cy='257' r='39'/%3E%3Ccircle cx='122' cy='258' r='36'/%3E%3C/g%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.9'%3E%3Cg clip-path='url(%23b1)'%3E%3Cellipse cx='650' cy='267' rx='110' ry='29'/%3E%3Ccircle cx='563' cy='230' r='38'/%3E%3Ccircle cx='560' cy='206' r='21'/%3E%3Ccircle cx='598' cy='212' r='60'/%3E%3Ccircle cx='586' cy='175' r='28'/%3E%3Ccircle cx='628' cy='203' r='64'/%3E%3Ccircle cx='631' cy='164' r='29'/%3E%3Ccircle cx='644' cy='206' r='58'/%3E%3Ccircle cx='624' cy='170' r='29'/%3E%3Ccircle cx='669' cy='212' r='58'/%3E%3Ccircle cx='689' cy='176' r='28'/%3E%3Ccircle cx='696' cy='227' r='43'/%3E%3Ccircle cx='693' cy='200' r='24'/%3E%3Ccircle cx='730' cy='239' r='32'/%3E%3Ccircle cx='715' cy='243' r='21'/%3E%3Ccircle cx='594' cy='244' r='19'/%3E%3C/g%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.95'%3E%3Cg clip-path='url(%23b2)'%3E%3Cellipse cx='1010' cy='319' rx='145' ry='37'/%3E%3Ccircle cx='897' cy='259' r='67'/%3E%3Ccircle cx='900' cy='217' r='32'/%3E%3Ccircle cx='939' cy='250' r='69'/%3E%3Ccircle cx='919' cy='207' r='39'/%3E%3Ccircle cx='978' cy='236' r='79'/%3E%3Ccircle cx='960' cy='187' r='41'/%3E%3Ccircle cx='1005' cy='235' r='90'/%3E%3Ccircle cx='991' cy='179' r='51'/%3E%3Ccircle cx='1053' cy='260' r='61'/%3E%3Ccircle cx='1070' cy='222' r='31'/%3E%3Ccircle cx='1082' cy='276' r='47'/%3E%3Ccircle cx='1124' cy='290' r='37'/%3E%3Ccircle cx='1112' cy='286' r='32'/%3E%3Ccircle cx='914' cy='288' r='30'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 300px var(--daysky-near-y) / 1200px 420px repeat-x;
+  background: linear-gradient(var(--daysky-cloud-top) 35%, var(--daysky-cloud-base) 78%) 300px var(--daysky-near-y) / 1200px 420px repeat-x;
+  opacity: calc(var(--daysky-near) * var(--daysky-strength));
+  animation: daysky-drift 240s linear -60s infinite;
+}
+
+[data-theme="cumulus"]::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='560' viewBox='0 0 1200 560'%3E%3Cdefs%3E%3CclipPath id='b0'%3E%3Crect width='1200' height='470'/%3E%3C/clipPath%3E%3CclipPath id='b1'%3E%3Crect width='1200' height='430'/%3E%3C/clipPath%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='560'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' seed='53'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='44' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='5.5' result='s'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0126' numOctaves='2' seed='58'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 .45'/%3E%3CfeComposite in='s' operator='in'/%3E%3C/filter%3E%3Cfilter id='w' filterUnits='userSpaceOnUse' x='0' y='0' width='1200' height='560'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0090 0.0288' numOctaves='3' seed='55'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='70' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='14 8'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23fff'%3E%3Cg filter='url(%23f)' fill-opacity='0.98'%3E%3Cg clip-path='url(%23b0)'%3E%3Cellipse cx='310' cy='411' rx='260' ry='73'/%3E%3Ccircle cx='112' cy='347' r='80'/%3E%3Ccircle cx='185' cy='312' r='112'/%3E%3Ccircle cx='181' cy='243' r='56'/%3E%3Ccircle cx='231' cy='277' r='147'/%3E%3Ccircle cx='287' cy='186' r='86'/%3E%3Ccircle cx='304' cy='265' r='141'/%3E%3Ccircle cx='254' cy='177' r='82'/%3E%3Ccircle cx='356' cy='248' r='156'/%3E%3Ccircle cx='309' cy='151' r='75'/%3E%3Ccircle cx='429' cy='265' r='154'/%3E%3Ccircle cx='431' cy='169' r='89'/%3E%3Ccircle cx='494' cy='293' r='132'/%3E%3Ccircle cx='457' cy='211' r='66'/%3E%3Ccircle cx='477' cy='350' r='55'/%3E%3Ccircle cx='129' cy='350' r='55'/%3E%3C/g%3E%3C/g%3E%3Cg filter='url(%23f)' fill-opacity='0.96'%3E%3Cg clip-path='url(%23b1)'%3E%3Cellipse cx='880' cy='381' rx='200' ry='59'/%3E%3Ccircle cx='736' cy='287' r='106'/%3E%3Ccircle cx='705' cy='221' r='52'/%3E%3Ccircle cx='783' cy='262' r='125'/%3E%3Ccircle cx='738' cy='185' r='71'/%3E%3Ccircle cx='851' cy='239' r='139'/%3E%3Ccircle cx='822' cy='152' r='69'/%3E%3Ccircle cx='905' cy='272' r='108'/%3E%3Ccircle cx='879' cy='205' r='63'/%3E%3Ccircle cx='965' cy='291' r='99'/%3E%3Ccircle cx='963' cy='230' r='54'/%3E%3Ccircle cx='1021' cy='318' r='80'/%3E%3Ccircle cx='990' cy='335' r='39'/%3E%3Ccircle cx='983' cy='335' r='39'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 900px var(--daysky-big-y) / 1200px 560px repeat-x;
+  background: linear-gradient(var(--daysky-cloud-top) 40%, var(--daysky-cloud-base) 82%) 900px var(--daysky-big-y) / 1200px 560px repeat-x;
+  opacity: calc(var(--daysky-big) * var(--daysky-strength));
+  animation: daysky-drift 320s linear -150s infinite;
+}
+
+@keyframes daysky-drift {
+  to {
+    transform: translateX(1200px);
+  }
+}
+
+/* calm: stop the drift and drop the clouds to 0.6 of their strength; the
+   sun is static and stays as it is */
+[data-calm="true"][data-daysky] body::before,
+[data-calm="true"][data-daysky] body::after,
+[data-calm="true"][data-theme="cumulus"]::before {
+  animation: none;
+}
+
+[data-calm="true"][data-daysky] body::before {
+  opacity: calc(var(--daysky-far) * var(--daysky-strength) * 0.6);
+}
+
+[data-calm="true"][data-daysky] body::after {
+  opacity: calc(var(--daysky-near) * var(--daysky-strength) * 0.6);
+}
+
+[data-calm="true"][data-theme="cumulus"]::before {
+  opacity: calc(var(--daysky-big) * var(--daysky-strength) * 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-daysky] body::before,
+  [data-daysky] body::after,
+  [data-theme="cumulus"]::before {
+    animation: none;
+  }
+}
