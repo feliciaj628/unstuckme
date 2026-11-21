@@ -5,7 +5,7 @@ import { currentCalm } from "../lib/themes";
 // constant reminder and can be dragged across to the other column; the rest
 // reorder within their own
 export const MAIN = ["goals", "focus", "tasks"];
-export const SIDE = ["strategies", "challenges", "links"];
+export const SIDE = ["reminders", "strategies", "challenges", "links"];
 // cards on the board (what the column orders hold)
 export const BOARD_KEYS = [...MAIN, ...SIDE];
 // everything that can be shown or hidden. "quotes" isn't a card: today's
@@ -15,7 +15,7 @@ export const ALL_KEYS = [...BOARD_KEYS, "quotes"];
 // in ALL_KEYS. every key in ALL_KEYS must appear exactly once
 export const SECTION_GROUPS = [
   { label: "Top of page", keys: ["strip", "quotes"] },
-  { label: "Your goals", keys: ["goals", "focus", "tasks"] },
+  { label: "Your goals", keys: ["goals", "focus", "tasks", "reminders"] },
   {
     label: "Saved for you",
     keys: ["strategies", "challenges", "links"],
@@ -40,11 +40,11 @@ export const LAYOUT_COLUMNS = {
 };
 // where widgets start in the three-column layout (all movable after):
 // focus and today's list in the wider middle, saved strategies/challenges
-// on the left, long-term goals and links on the right
+// on the left, long-term goals, reminders and links on the right
 const THREE_DEFAULTS = {
   c1: ["strategies", "challenges"],
   c2: ["focus", "tasks"],
-  c3: ["goals", "links"],
+  c3: ["goals", "reminders", "links"],
 };
 
 export const LABELS = {
@@ -54,6 +54,7 @@ export const LABELS = {
   strategies: "Favorite strategies",
   challenges: "Favorite challenges",
   links: "Pinned links",
+  reminders: "Reminders",
   quotes: "Quote under the title",
 };
 
@@ -193,14 +194,15 @@ export function loadLayout(profile) {
 // App.css)
 export const SPACING_OPTIONS = [
   { id: "none", label: "None", gap: "gap-0", top: "mt-6", joined: true },
-  { id: "standard", label: "Standard", gap: "gap-3", top: "mt-3" },
-  { id: "spacious", label: "Spacious", gap: "gap-6", top: "mt-6" },
+  { id: "standard", label: "Small", gap: "gap-3", top: "mt-3" },
+  { id: "spacious", label: "Large", gap: "gap-6", top: "mt-6" },
 ];
 export const SPACING_KEY = "hubSpacing";
 
-// "tight" was the 12px gap before it became the default "standard"
+// default is "none" (one joined block). "tight" was the old 12px gap, now
+// "standard"
 export function loadSpacing(profile) {
   const saved = localStorage.getItem(profileKey(SPACING_KEY, profile));
   if (saved === "tight") return "standard";
-  return SPACING_OPTIONS.some((o) => o.id === saved) ? saved : "standard";
+  return SPACING_OPTIONS.some((o) => o.id === saved) ? saved : "none";
 }

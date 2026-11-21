@@ -1,10 +1,11 @@
 import { DAY_LABELS } from "../../../utils/TaskConstants";
 import { localDateKey } from "../../../utils/dates";
 
-// "Tomorrow" / weekday if within a week / short date - shown as a meta chip
+// "Tomorrow" / weekday if within a week / short date - shown as a meta chip;
+// null once the date has arrived (the task is back in Today)
 export function deferredLabel(dateKey) {
   const today = localDateKey();
-  if (dateKey === today) return null;
+  if (dateKey <= today) return null;
   const d = new Date(dateKey + "T12:00:00");
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);

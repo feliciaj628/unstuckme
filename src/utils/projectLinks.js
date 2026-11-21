@@ -47,6 +47,38 @@ export function addProjectItemToToday(
 export const isInToday = (item, tasks) =>
   !!item?.todayId && tasks.some((t) => t.id === item.todayId);
 
+// project tasks due today (or overdue: the app may not have been opened on
+// the day) get a linked copy in Today on their own. `autoTodayFor` records
+// the due date it was sent for, so a copy the user deletes stays deleted
+// until the due date changes. returns { tasks, projects } - the same arrays
+// when nothing was due
+export function addDueToToday({ tasks, projects }, todayKey) {
+  const added = [];
+  let changed = false;
+  const nextProjects = projects.map((p) => {
+    if (!p.tasks?.some((t) => isDueUnsent(t, todayKey))) return p;
+    changed = true;
+    return {
+      ...p,
+      tasks: p.tasks.map((t) => {
+        if (!isDueUnsent(t, todayKey)) return t;
+        if (isInToday(t, tasks)) return { ...t, autoTodayFor: t.due };
+        const todayId = newId();
+        added.push({ id: todayId, done: false, ...toTodayGoal(t) });
+        return { ...t, todayId, autoTodayFor: t.due };
+      }),
+    };
+  });
+  if (!changed) return { tasks, projects };
+  return {
+    tasks: added.length ? [...tasks, ...added] : tasks,
+    projects: nextProjects,
+  };
+}
+
+const isDueUnsent = (t, todayKey) =>
+  !!t.due && !t.done && t.due <= todayKey && t.autoTodayFor !== t.due;
+
 // every linked project item: { project, task, subtask?, item }
 function linkedItems(projects) {
   const out = [];

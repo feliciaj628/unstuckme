@@ -13,6 +13,7 @@ import {
   buildEmail,
   daysBetween,
   type GoalProject,
+  goalsFromSettings,
   nextStepText,
   reminderDue,
 } from "./schedule.ts";
@@ -82,10 +83,11 @@ Deno.serve(async (req) => {
   const today = new Date().toISOString().slice(0, 10);
 
   let projects: GoalProject[];
+  let settings: { user_id: string; goals: string | null }[];
   let sentToday: { user_id: string; project_id: number }[];
   let optedOut: { user_id: string }[];
   try {
-    [projects, sentToday, optedOut] = await Promise.all([
+    [projects, settings, sentToday, optedOut] = await Promise.all([
       fetchAll<GoalProject>((from, to) =>
         db
           .from("projects")
@@ -95,6 +97,14 @@ Deno.serve(async (req) => {
           .gte("due_date", today)
           .order("user_id")
           .order("id")
+          .range(from, to)
+      ),
+      // the Hub's own dated goals (not projects), from synced settings
+      fetchAll<{ user_id: string; goals: string | null }>((from, to) =>
+        db
+          .from("user_settings")
+          .select("user_id,goals:data->>longGoals")
+          .order("user_id")
           .range(from, to)
       ),
       fetchAll<{ user_id: string; project_id: number }>((from, to) =>
@@ -114,6 +124,9 @@ Deno.serve(async (req) => {
     return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 });
   }
   const already = new Set(sentToday.map((r) => `${r.user_id}:${r.project_id}`));
+  // goal ids share goal_reminder_log.project_id with project ids: both come
+  // from the app's newId(), so they don't collide
+  projects = projects.concat(settings.flatMap((s) => goalsFromSettings(s.user_id, s.goals, today)));
   const off = new Set(optedOut.map((r) => r.user_id));
 
   const byUser = new Map<string, GoalProject[]>();

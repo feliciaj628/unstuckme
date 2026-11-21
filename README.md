@@ -62,6 +62,9 @@ columns exist. Each file is safe to re-run.
 6. `2026-11-04-service-role-grants.sql`: lets the edge functions (which use
    `service_role`) read projects and read/write `goal_reminder_log` and
    `reminder_opt_outs`. Without it they fail with "permission denied".
+7. `2026-11-16-hub-goal-reminders.sql`: lets `goal-reminders` read
+   `user_settings`, where the Hub's own dated goals live (they're no longer
+   always projects). Run it before deploying that function.
 
 ## Edge functions
 
@@ -69,8 +72,10 @@ All in `supabase/functions/`:
 
 - `goal-reminders`: daily job (pg_cron). Emails each user through Resend on
   the day their goal's reminder window opens, then 7, 3 and 1 days before the
-  due date. One email per user per day; `goal_reminder_log` prevents repeats.
-  Skips unconfirmed email addresses and users who opted out.
+  due date. Goals are projects with a due date, plus the Hub's own dated goals
+  (`user_settings.data.longGoals`) with reminders on. One email per user per
+  day; `goal_reminder_log` prevents repeats. Skips unconfirmed email
+  addresses and users who opted out.
 - `reminders-unsubscribe`: target of the signed "turn off reminder emails"
   link and the `List-Unsubscribe` header in each email. Records the opt-out in
   `reminder_opt_outs`; users turn reminders back on from Settings.

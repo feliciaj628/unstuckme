@@ -30,6 +30,7 @@ import {
   setProjectSections,
 } from "../utils/projectSections";
 import { forgetProjectNotes } from "../utils/projectNotes";
+import { forgetAutoAdd } from "../utils/goalAutoAdd";
 import {
   projectFromTemplate,
   useProjectTemplates,
@@ -456,6 +457,7 @@ export default function Projects({
     forget(id);
     forgetProjectSections(id);
     forgetProjectNotes(id);
+    forgetAutoAdd(id);
     if (selectedId === id) setSelectedId(null);
   };
 

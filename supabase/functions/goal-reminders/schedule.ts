@@ -34,6 +34,43 @@ export function nextStepText(p: GoalProject): string | null {
   return (p.tasks || []).find((t) => !t.done)?.text ?? null;
 }
 
+// the Hub's own long-term goals (not projects) live in the user's synced
+// settings: user_settings.data.longGoals, a JSON string (src/utils/
+// longGoals.js). the ones with a due date and reminders on, as GoalProjects.
+// anything malformed is skipped rather than failing the whole job
+export function goalsFromSettings(
+  userId: string,
+  raw: string | null,
+  todayKey: string,
+): GoalProject[] {
+  let list: unknown;
+  try {
+    list = JSON.parse(raw ?? "[]");
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(list)) return [];
+  const out: GoalProject[] = [];
+  for (const g of list) {
+    if (!g || typeof g !== "object") continue;
+    const { id, text, dueDate, remindDays, steps } = g as Record<string, unknown>;
+    if (typeof id !== "number" || typeof text !== "string") continue;
+    if (typeof dueDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) continue;
+    if (typeof remindDays !== "number" || dueDate < todayKey) continue;
+    out.push({
+      id,
+      user_id: userId,
+      name: text,
+      tasks: Array.isArray(steps)
+        ? steps.filter((s) => s && typeof s.text === "string").map((s) => ({ text: s.text, done: !!s.done }))
+        : [],
+      due_date: dueDate,
+      remind_days: remindDays,
+    });
+  }
+  return out;
+}
+
 const leftLabel = (left: number) =>
   left === 1 ? "due tomorrow" : left === 0 ? "due today" : `${left} days left`;
 

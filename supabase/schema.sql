@@ -140,6 +140,8 @@ grant select, insert, delete on public.reminder_opt_outs to authenticated;
 grant select on public.projects to service_role;
 grant select, insert, update on public.goal_reminder_log to service_role;
 grant select, insert, update on public.reminder_opt_outs to service_role;
+-- goal-reminders also reads the Hub's own dated goals from synced settings
+grant select on public.user_settings to service_role;
 
 -- ---- limits -----------------------------------------------------------------
 -- same as migrations/2026-11-04-hardening.sql. `not valid`: checks new and

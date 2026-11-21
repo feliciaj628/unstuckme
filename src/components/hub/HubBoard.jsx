@@ -15,19 +15,21 @@ function Column({ id, gap, children }) {
   );
 }
 
-// "saved for you" widgets: next to each other in a column, they share one
-// card as sections instead of a card each (in Customize too; each section
-// keeps its own drag handle)
-const GROUPABLE = ["strategies", "challenges", "links"];
+// "saved for you" widgets (and reminders): with "none" spacing, next to each
+// other in a column they share one card as sections instead of a card each
+// (in Customize too; each section keeps its own drag handle). with a gap,
+// each stays its own card so the spacing applies between them too
+const GROUPABLE = ["reminders", "strategies", "challenges", "links"];
 
-// split a column's keys into runs: a run of 2+ adjacent groupable keys
-// becomes one group, everything else stays a single widget
-function runsOf(keys) {
+// split a column's keys into runs: when grouping, a run of 2+ adjacent
+// groupable keys becomes one group; everything else stays a single widget
+function runsOf(keys, group) {
   const runs = [];
   for (const key of keys) {
+    const groupable = group && GROUPABLE.includes(key);
     const last = runs.at(-1);
-    if (GROUPABLE.includes(key) && last?.grouped) last.keys.push(key);
-    else runs.push({ grouped: GROUPABLE.includes(key), keys: [key] });
+    if (groupable && last?.grouped) last.keys.push(key);
+    else runs.push({ grouped: groupable, keys: [key] });
   }
   return runs;
 }
@@ -67,7 +69,7 @@ function HubBoard({
       : "lg:grid-cols-[2fr_1fr]";
 
   const renderColumn = (keys) =>
-    runsOf(keys).map((run) =>
+    runsOf(keys, joined).map((run) =>
       run.grouped && run.keys.length > 1 ? (
         <div
           key={run.keys.join("+")}

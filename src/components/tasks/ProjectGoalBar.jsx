@@ -1,6 +1,5 @@
 import { localDateKey } from "../../utils/dates";
 import {
-  DEFAULT_REMIND_DAYS,
   REMIND_OPTIONS,
   daysLeftLabel,
   daysUntil,
@@ -59,9 +58,10 @@ export default function ProjectGoalBar({ project, onChange, onClose }) {
               onClose();
               return;
             }
+            // reminders stay off until picked, like the Hub goal helpers
             onChange({
               dueDate: e.target.value,
-              remindDays: hasDate ? project.remindDays : DEFAULT_REMIND_DAYS,
+              remindDays: hasDate ? project.remindDays : null,
             });
           }}
           className="field px-2 py-1 text-sm cursor-pointer"

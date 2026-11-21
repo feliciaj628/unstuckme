@@ -29,6 +29,23 @@ export function isReminding(project, today = new Date()) {
   return left >= 0 && left <= project.remindDays;
 }
 
+// the days-before-due the reminder emails go out: the day the window opens,
+// then one week, three days and one day out. mirrors CHECKPOINTS in
+// supabase/functions/goal-reminders/schedule.ts
+const REMIND_CHECKPOINTS = [7, 3, 1];
+const reminderDays = (remindDays) =>
+  [remindDays, ...REMIND_CHECKPOINTS.filter((d) => d < remindDays)];
+
+const daysPhrase = (d) =>
+  d === 1 ? "1 day" : d % 7 === 0 ? `${d / 7} week${d === 7 ? "" : "s"}` : d === 30 ? "1 month" : `${d} days`;
+
+// "4 emails: 2 weeks, 1 week, 3 days and 1 day before it's due"
+export function reminderCadence(remindDays) {
+  const days = reminderDays(remindDays).map(daysPhrase);
+  const list = days.length > 1 ? `${days.slice(0, -1).join(", ")} and ${days.at(-1)}` : days[0];
+  return `${days.length} email${days.length === 1 ? "" : "s"}: ${list} before it's due`;
+}
+
 // first unfinished top-level task: the one step a reminder points at
 export function nextStep(project) {
   return project.tasks.find((t) => !t.done) || null;

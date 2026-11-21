@@ -22,6 +22,7 @@ export const ROUGH_STAGES = [
     steps: [
       { id: "shower", text: "Take a shower" },
       { id: "air", text: "Get some fresh air" },
+      { id: "meditate", text: "Put on meditation music" },
       { id: "five", text: "Put away 3 things" },
       { id: "surface", text: "Clear one surface" },
       { id: "bed", text: "Make your bed" },

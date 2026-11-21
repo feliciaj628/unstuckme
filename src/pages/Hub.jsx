@@ -9,12 +9,15 @@ import PinnedLinks from "../components/tasks/PinnedLinks";
 import PinnedChallenges from "../components/tasks/PinnedChallenges";
 import FavoriteQuotes from "../components/tasks/FavoriteQuotes";
 import LongGoals from "../components/hub/LongGoals";
+import Reminders from "../components/hub/Reminders";
 import HubCustomize from "../components/hub/HubCustomize";
 import HubBoard from "../components/hub/HubBoard";
 import HubQuote from "../components/hub/HubQuote";
 import { useLocalList } from "../utils/localList";
 import { useFavoriteStrategies } from "../utils/favoriteStrategies";
 import { useFavoriteChallenges } from "../utils/favoriteChallenges";
+import { useReminders } from "../utils/reminders";
+import { useLongGoals } from "../utils/longGoals";
 import {
   ProjectLinksContext,
   addProjectItemToToday,
@@ -97,13 +100,14 @@ function Hub({
     loadStrip,
     String,
   );
-  const ongoingGoals = useLocalList("longGoals");
+  const longGoals = useLongGoals();
   // owned here (not in each widget) so the Hub can tell which are empty
   const pinnedLinks = useLocalList("hubLinks");
   const favoriteQuotes = useLocalList("hubQuotes");
   const customStrategies = useLocalList("customStrategies");
   const favoriteStrategies = useFavoriteStrategies();
   const favoriteChallenges = useFavoriteChallenges();
+  const reminders = useReminders();
   const toggleCollapsed = (key) =>
     setCollapsed((c) => ({ ...c, [key]: !c[key] }));
   const [focusId, setFocusId] = useState(loadFocus);
@@ -225,10 +229,12 @@ function Hub({
     goals: (
       <LongGoals
         editMode={editMode}
-        ongoing={ongoingGoals}
+        goals={longGoals}
         projects={projects}
         setProjects={setProjects}
-        addToToday={addFromProject}
+        tasks={tasks}
+        setTasks={setTasks}
+        addFromProject={addFromProject}
         inTodayOf={inTodayOf}
       />
     ),
@@ -276,6 +282,7 @@ function Hub({
       <PinnedChallenges editMode={editMode} favorites={favoriteChallenges} />
     ),
     links: <PinnedLinks editMode={editMode} list={pinnedLinks} />,
+    reminders: <Reminders editMode={editMode} />,
   };
 
   const actions = {
@@ -295,12 +302,13 @@ function Hub({
   // Customize (focus and today's list always have something to do)
   const empty = {
     goals:
-      ongoingGoals.items.length === 0 &&
+      longGoals.items.length === 0 &&
       !projects.some((p) => p.isGoal && p.dueDate),
     strategies:
       favoriteStrategies.pinned.length === 0 &&
       customStrategies.items.length === 0,
     links: pinnedLinks.items.length === 0,
+    reminders: reminders.items.length === 0,
     challenges: favoriteChallenges.pinned.length === 0,
   };
 
@@ -344,45 +352,6 @@ function Hub({
               month: "long",
               day: "numeric",
             })}
-            action={
-              editMode ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditMode(false);
-                    setAddingKey(null);
-                    setEditingQuotes(false);
-                  }}
-                  aria-expanded
-                  className="button px-3 py-1 rounded text-sm cursor-pointer"
-                >
-                  Done
-                </button>
-              ) : (
-                // pencil + label, not a gear: the gear means Settings
-                <button
-                  type="button"
-                  onClick={() => setEditMode(true)}
-                  aria-expanded={false}
-                  className="pill pill-hover rounded-full pl-2.5 pr-3 py-1 text-xs text-soft hover:text-main flex items-center gap-1.5 cursor-pointer"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
-                    <path d="M14 8l2 2" />
-                  </svg>
-                  Edit layout
-                </button>
-              )
-            }
           >
             My Hub
           </PageTitle>
@@ -433,6 +402,46 @@ function Hub({
               </div>
               <FavoriteQuotes editMode list={favoriteQuotes} />
             </div>
+          )}
+        </div>
+        {/* Edit layout sits right above the board, not beside the title */}
+        <div className={`mx-auto ${widthCls} px-4 mb-2 flex justify-end`}>
+          {editMode ? (
+            <button
+              type="button"
+              onClick={() => {
+                setEditMode(false);
+                setAddingKey(null);
+                setEditingQuotes(false);
+              }}
+              aria-expanded
+              className="button px-3 py-1 rounded text-sm cursor-pointer"
+            >
+              Done
+            </button>
+          ) : (
+            // pencil + label, not a gear: the gear means Settings
+            <button
+              type="button"
+              onClick={() => setEditMode(true)}
+              aria-expanded={false}
+              className="pill pill-hover rounded-full pl-2.5 pr-3 py-1 text-xs text-soft hover:text-main flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
+                <path d="M14 8l2 2" />
+              </svg>
+              Edit layout
+            </button>
           )}
         </div>
 

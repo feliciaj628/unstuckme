@@ -15,7 +15,7 @@ export const VARIANTS = [
 export const PACKS = [
   { id: "classic", name: "Classic", kind: "core", premium: false, themes: ["ocean", "matcha", "lavender", "periwinkle", "blossom", "frost", "seaspray", "celadon", "night"] },
   { id: "nightsky", name: "Night Sky", kind: "core", premium: true, themes: ["moonlit", "nebula", "dusk", "constellations", "milkyway", "starlake", "meteor", "aurora"] },
-  { id: "daysky", name: "Day Sky", kind: "core", premium: true, themes: ["dawn", "sunrise", "midday", "cumulus", "goldenafternoon", "pinksunset", "bluehour"] },
+  { id: "daysky", name: "Day Sky", kind: "core", premium: true, themes: ["dawn", "sunrise", "midday", "cumulus", "pinksunset", "bluehour"] },
   { id: "iridescent", name: "Iridescent", kind: "core", premium: true, themes: ["opal", "bubblebath", "silk", "oilslick", "neonrim"] },
   { id: "depths", name: "Depths", kind: "core", premium: true, themes: ["forest", "abyss", "deepblue"] },
   // premium themes still waiting for a themed pack of their own
@@ -61,10 +61,9 @@ export const THEMES = [
   { id: "pinksunset", name: "Pink Sunset", bg: "linear-gradient(160deg,#784790,#e678a0 45%,#ffbd88)", card: "rgba(255,242,246,0.74)", button: "#c74068", daysky: true },
   // day sky (the daytime counterpart to Night Sky). swatches are measured
   { id: "dawn", name: "Dawn", bg: "linear-gradient(160deg,#cbc0e7,#e7c8dc 45%,#fcd8c0)", card: "rgba(255,250,251,0.62)", button: "#70518c", daysky: true },
-  { id: "sunrise", name: "Sunrise", bg: "linear-gradient(160deg,#f7cdb9,#f7aa8d 45%,#ffc67e)", card: "rgba(255,248,242,0.66)", button: "#a84029", daysky: true },
+  { id: "sunrise", name: "Sunrise", bg: "linear-gradient(160deg,#b3bdeb,#f59a8c 45%,#ffd27a)", card: "rgba(255,248,242,0.66)", button: "#a84029", daysky: true },
   { id: "midday", name: "Midday", bg: "linear-gradient(160deg,#58a2ec,#86c1f4 45%,#d3eafc)", card: "rgba(250,253,255,0.62)", button: "#235ea3", daysky: true },
   { id: "cumulus", name: "Cumulus", bg: "linear-gradient(160deg,#7cb6ec,#a9d1f5 45%,#e6f2fc)", card: "rgba(255,255,255,0.62)", button: "#30639c", daysky: true },
-  { id: "goldenafternoon", name: "Golden Afternoon", bg: "linear-gradient(160deg,#f8e0ae,#f5c987 45%,#eeab6c)", card: "rgba(255,250,240,0.66)", button: "#8f5419", daysky: true },
   { id: "bluehour", name: "Blue Hour", bg: "linear-gradient(160deg,#121f42,#2a3f73 45%,#5a5b8b)", card: "rgba(28,42,80,0.62)", button: "#f3c193", dark: true, daysky: true },
   { id: "sunbeam", name: "Sunbeam", bg: "linear-gradient(160deg,#fbecc8,#efd29a 45%,#dcaa5e)", card: "rgba(255,250,238,0.66)", button: "#a06427" },
   { id: "opal", name: "Opal", bg: "linear-gradient(160deg,#fbfaf8,#ece8f2 45%,#dfe6ef)", card: "rgba(255,255,255,0.6)", button: "#7364ae" },
@@ -269,6 +268,7 @@ const THEME_ALIASES = {
   nacre: "opal",
   prism: "opal",
   harvest: "maple",
+  goldenafternoon: "sunrise",
 };
 
 export function currentSettings() {

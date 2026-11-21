@@ -11,6 +11,7 @@ import {
   currentCalm,
 } from "./lib/themes";
 import CategoriesProvider from "./providers/CategoriesProvider";
+import ReminderBanner from "./components/hub/ReminderBanner";
 import CalmProvider from "./providers/CalmProvider";
 import PrefsProvider from "./providers/PrefsProvider";
 import AuthProvider from "./providers/AuthProvider";
@@ -32,10 +33,24 @@ import {
   writeGuestList,
   clearGuestLists,
 } from "./utils/guestData";
-import { syncLinkedDone } from "./utils/projectLinks";
+import { addDueToToday, syncLinkedDone } from "./utils/projectLinks";
+import {
+  autoAddToToday,
+  linkSteps,
+  useAutoAddAll,
+  writeAutoAdd,
+} from "./utils/goalAutoAdd";
+import {
+  goalAsProject,
+  isDated,
+  syncGoalSteps,
+  useLongGoalsAll,
+  writeLongGoals,
+} from "./utils/longGoals";
 import { useSettingsSync } from "./utils/settingsSync";
 import { useTaskTimer, stopTaskTimer } from "./utils/taskTimer";
 import { clock, useTitleTimer } from "./utils/useTitleTimer";
+import { useToday } from "./utils/useToday";
 import "./App.css";
 // seasonal packs keep their tokens + decorations in their own sheets; loaded
 // after App.css so their [data-theme] blocks win over its shared defaults
@@ -187,6 +202,48 @@ function AppInner() {
     setLoaded({ owner, status: "loading" });
     setAttempt((n) => n + 1);
   };
+
+  // project tasks due today join Today's goals on their own, once the lists
+  // are loaded (and again when the day rolls over or a due date changes).
+  // long-term goals (projects or Hub goals) with "Auto add" on get their step
+  // or work session too, and a Hub goal's step follows its Today copy
+  const todayKey = localDateKey(useToday());
+  const autoAdd = useAutoAddAll();
+  const longGoals = useLongGoalsAll();
+  useEffect(() => {
+    if (status !== "ready") return;
+    const due = addDueToToday({ tasks, projects }, todayKey);
+    const auto = autoAddToToday(
+      {
+        tasks: due.tasks,
+        owners: [...due.projects, ...longGoals.filter(isDated).map(goalAsProject)],
+        autoAdd,
+      },
+      todayKey,
+    );
+    const nextProjects = linkSteps(due.projects, auto.links, "tasks");
+    const nextGoals = syncGoalSteps(
+      linkSteps(longGoals, auto.links, "steps"),
+      auto.tasks,
+    );
+    if (
+      auto.tasks === tasks &&
+      nextProjects === projects &&
+      nextGoals === longGoals
+    )
+      return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (auto.autoAdd !== autoAdd) writeAutoAdd(auto.autoAdd);
+      if (nextGoals !== longGoals) writeLongGoals(nextGoals);
+      setTasks(auto.tasks);
+      setProjects(nextProjects);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [status, todayKey, tasks, projects, autoAdd, longGoals]);
 
   // depends on the user's id, not the user object: token refreshes hand out
   // a new object and mustn't reload (and overwrite) the lists
@@ -403,6 +460,7 @@ function AppInner() {
       </Routes>
       </Suspense>
       <SyncStatus />
+      <ReminderBanner />
       </PrefsProvider>
       </CalmProvider>
       </CategoriesProvider>

@@ -41,6 +41,9 @@ export default function RowMenu({
     updateTask(task.id, { deferredUntil: dateKey });
     close();
   };
+  // a deferral only counts until its date arrives; after that the task is a
+  // normal Today goal again and can be moved anew
+  const deferred = !!task.deferredUntil && task.deferredUntil > localDateKey();
   // deferring is for Today goals; project rows offer "Add to Today" instead
   const showDefer = !sendToToday && !inToday && !task.done;
   return (
@@ -239,16 +242,16 @@ export default function RowMenu({
                 ↰ Make its own task
               </button>
             )}
-            {showDefer && !task.deferredUntil && (
+            {showDefer && !deferred && (
               <button
                 type="button"
                 className="text-left px-2 py-1.5 text-sm rounded hover:pill cursor-pointer"
                 onClick={() => setView("defer")}
               >
-                → Move to…
+                → Reschedule…
               </button>
             )}
-            {task.deferredUntil && !task.done && (
+            {deferred && !task.done && (
               <button
                 type="button"
                 className="text-left px-2 py-1.5 text-sm rounded hover:pill cursor-pointer"
