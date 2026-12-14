@@ -1,11 +1,13 @@
 import { useSyncExternalStore } from "react";
+import { useCategories } from "../providers/categories";
+import { addCompletion, removeCompletion } from "./progress";
 import { createStore } from "./localStore";
 import { localDateKey } from "./dates";
 import { useToday } from "./useToday";
 import { CHECKIN_EVENT, loadTodayEnergy } from "./energy";
 import { loadTodayMood } from "./mood";
 
-// "Rough day": a warm-up ladder at the top of Today's goals for exhausted or
+// "Rough day": a warm-up ladder (the Start small page) for exhausted or
 // burnt-out days. it starts with basic care (water, food, teeth), then a tiny
 // reset, then one small real goal, and each step counts as a win ("Care" in
 // done today, the week and Progress). today's state lives in localStorage
@@ -72,17 +74,14 @@ const stateStore = createStore(STATE_KEY, parseState);
 
 // today's blank state. done: { stepId: completedAt } (the time is what
 // undoing a step takes back off the week);
-// thingId: the goal checked off as the "one small real thing" (that ends
-// the rough day, as does End); tinyId: a 2-minute version
-// written for it; showList: the full list unfolded
+// thingId: the goal checked off as the "one small real thing";
+// tinyId: a 2-minute version written for it
 const blank = (date) => ({
   date,
-  on: false,
   done: {},
   thingId: null,
   tinyId: null,
-  showList: false,
-  // the ladder stage being shown (one at a time, RoughDay's pager)
+  // the ladder stage being shown (one at a time, the page's pager)
   page: 0,
 });
 
@@ -96,6 +95,78 @@ export function useRoughDay() {
       : blank(todayKey);
   const update = (changes) => stateStore.write({ ...state, ...changes });
   return { state, update };
+}
+
+// ticks a ladder step on or off for today. a tick counts as a win under
+// "Care" even though it isn't one of the user's categories (otherwise it'd
+// land in "Uncategorized"); a quiet tick, no confetti: these are small
+// steps, checked in a row
+export function useToggleRoughStep(setProgress) {
+  const { categories } = useCategories();
+  const { state, update } = useRoughDay();
+  const buckets = [...categories, CARE_CATEGORY];
+  return (step) => {
+    const at = state.done[step.id];
+    if (at) {
+      update({
+        done: Object.fromEntries(
+          Object.entries(state.done).filter(([id]) => id !== step.id),
+        ),
+      });
+      setProgress((p) => removeCompletion(p, CARE_CATEGORY, buckets, at));
+      return;
+    }
+    const now = new Date().toISOString();
+    update({ done: { ...state.done, [step.id]: now } });
+    setProgress((p) => addCompletion(p, CARE_CATEGORY, buckets, now));
+  };
+}
+
+// the person's own take on the ladder, kept across days: used counts how
+// often each step got ticked (most-used lead their stage), hidden steps
+// are "not for me", custom are steps they wrote ({ id, stage, text })
+const STEPS_KEY = "roughDaySteps";
+const stepsStore = createStore(STEPS_KEY, parseState);
+const EMPTY_PREFS = { used: {}, hidden: [], custom: [] };
+
+export function useRoughSteps() {
+  const saved = useSyncExternalStore(stepsStore.subscribe, stepsStore.read);
+  const prefs = { ...EMPTY_PREFS, ...saved };
+  const write = (changes) => stepsStore.write({ ...prefs, ...changes });
+
+  const allFor = (stage) => [
+    ...(stage.steps || []),
+    ...prefs.custom
+      .filter((c) => c.stage === stage.id)
+      .map((c) => ({ ...c, custom: true })),
+  ];
+
+  return {
+    // most-used first, not counting today's ticks (todayDone), so a step
+    // doesn't jump while it's being checked; on a tie the person's own steps
+    // lead, then the built-in order (a stable sort)
+    ordered: (stage, todayDone = {}) => {
+      const uses = (s) => (prefs.used[s.id] || 0) - (todayDone[s.id] ? 1 : 0);
+      return allFor(stage)
+        .filter((s) => !prefs.hidden.includes(s.id))
+        .sort((a, b) => uses(b) - uses(a) || !!b.custom - !!a.custom);
+    },
+    hiddenFor: (stage) =>
+      allFor(stage).filter((s) => prefs.hidden.includes(s.id)),
+    countUse: (id, delta) =>
+      write({
+        used: {
+          ...prefs.used,
+          [id]: Math.max(0, (prefs.used[id] || 0) + delta),
+        },
+      }),
+    hide: (id) => write({ hidden: [...prefs.hidden, id] }),
+    unhide: (id) => write({ hidden: prefs.hidden.filter((h) => h !== id) }),
+    addCustom: (stage, text, id) =>
+      write({ custom: [...prefs.custom, { id, stage: stage.id, text }] }),
+    removeCustom: (id) =>
+      write({ custom: prefs.custom.filter((c) => c.id !== id) }),
+  };
 }
 
 // a low energy or mood check-in today: Today's goals then offers the

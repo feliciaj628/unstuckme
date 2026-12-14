@@ -2724,6 +2724,14 @@ body {
     background-color: var(--overlay-bg);
   }
 
+  /* icon badge on the plain home cards: a light wash of the accent, the
+     glyph in the accent pulled toward the text colour so it holds contrast
+     on light and dark themes alike */
+  .home-badge {
+    background-color: color-mix(in oklch, var(--btn-base) 16%, transparent);
+    color: color-mix(in oklch, var(--btn-base) 70%, var(--text-main));
+  }
+
   /* wheel result popup entrance */
   @keyframes wheel-pop {
     from {
@@ -2856,6 +2864,65 @@ body {
       transform: none;
       transition-duration: 0.01ms;
       transition-delay: 0s;
+    }
+  }
+
+  /* Start small page (pages/StartSmall): the card drifts up and fades in,
+     each stage's body fades in, a tick settles in softly. no overshoot,
+     long ease-outs. still motion (calm Reduce motion, OS setting) skips
+     them */
+  .rough-in {
+    animation: rough-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rough-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .rough-stage-in {
+    animation: rough-stage-in 0.45s ease-out both;
+  }
+  @keyframes rough-stage-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .rough-tick {
+    animation: rough-tick 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes rough-tick {
+    from {
+      opacity: 0.4;
+      transform: scale(0.7);
+    }
+  }
+  .rough-chip {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  /* 🎲 tips a little on hover and when pressed */
+  .rough-dice {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  .rough-dice:hover {
+    transform: rotate(-12deg);
+  }
+  .rough-dice:active {
+    transform: rotate(-30deg) scale(0.9);
+  }
+  [data-calm-still] :is(.rough-in, .rough-stage-in, .rough-tick) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rough-in,
+    .rough-stage-in,
+    .rough-tick {
+      animation: none;
     }
   }
 

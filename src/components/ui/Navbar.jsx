@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
-import { useLowCheckIn, useRoughDay } from "../../utils/roughDay";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import { useLowCheckIn } from "../../utils/roughDay";
 import { useCalm } from "../../providers/calm";
 import { useAuth } from "../../providers/auth";
 import { signOut } from "../../lib/session";
+import { isPreviewUser } from "../../lib/preview";
 import Toggle from "../ui/Toggle";
 import Popover from "../ui/Popover";
 
@@ -24,8 +25,10 @@ const PRIMARY = [
 
 // desktop "More" dropdown. calm mode keeps the top bar short: Play moves in
 // here instead of disappearing
-const moreLinks = (calmOn) =>
+const moreLinks = (calmOn, preview) =>
   [
+    { to: "/unstuck", label: "Unstuck (beta)", show: preview },
+    { to: "/start-v2", label: "Get Started (v2)", show: preview },
     { to: "/braindump", label: "Brain Dump", show: true },
     { to: "/play", label: "Play", show: calmOn },
     { to: "/progress", label: "Progress", show: !calmOn },
@@ -33,8 +36,14 @@ const moreLinks = (calmOn) =>
   ].filter((l) => l.show);
 
 // phone nav page: every destination in one list
-const sheetLinks = (calmOn) => [
+const sheetLinks = (calmOn, preview) => [
   ...PRIMARY,
+  ...(preview
+    ? [
+        { to: "/unstuck", label: "Unstuck (beta)" },
+        { to: "/start-v2", label: "Get Started (v2)" },
+      ]
+    : []),
   { to: "/play", label: "Play" },
   { to: "/braindump", label: "Brain Dump" },
   ...(calmOn ? [] : [{ to: "/progress", label: "Progress" }]),
@@ -47,9 +56,7 @@ const Navbar = () => {
   const calm = useCalm();
   const { user, ready } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   const lowToday = useLowCheckIn();
-  const { state: rough, update: updateRough } = useRoughDay();
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -145,7 +152,7 @@ const Navbar = () => {
               inert={!moreOpen}
               className="menu-panel absolute left-0 top-full mt-1 z-20 card-solid p-2 flex flex-col min-w-40"
             >
-              {moreLinks(calm.on).map((l, i) => (
+              {moreLinks(calm.on, isPreviewUser(user)).map((l, i) => (
                 <NavLink
                   key={l.to}
                   to={l.to}
@@ -167,20 +174,16 @@ const Navbar = () => {
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          {/* after a low energy/mood check-in: start the rough-day ladder
-              (Today's goals on My Hub), from any page */}
-          {lowToday && !rough.on && (
-            <button
-              type="button"
-              onClick={() => {
-                updateRough({ on: true });
-                if (location.pathname !== "/hub") navigate("/hub");
-              }}
+          {/* after a low energy/mood check-in: the Start small page (the
+              rough-day ladder), from any other page */}
+          {lowToday && location.pathname !== "/start-small" && (
+            <Link
+              to="/start-small"
               title="Low day? Start with small, easy steps"
-              className="calm-chip rounded-full px-3 py-1 text-sm cursor-pointer"
+              className="calm-chip rounded-full px-3 py-1 text-sm"
             >
               Start small
-            </button>
+            </Link>
           )}
           {/* calm-mode switch, always reachable. the label is a <label> for
               the switch, so clicking the words flips it too */}
@@ -289,7 +292,7 @@ const Navbar = () => {
             </button>
           </div>
           <div className="flex flex-col gap-1 px-4 pt-2 pb-8">
-            {sheetLinks(calm.on).map((l, i) => (
+            {sheetLinks(calm.on, isPreviewUser(user)).map((l, i) => (
               <NavLink
                 key={l.to}
                 to={l.to}

@@ -41,7 +41,7 @@ export function saveTodayEnergy(id) {
   } catch {
     /* private mode etc. */
   }
-  // Today's goals offers "Start small today" after a low check-in
+  // the navbar offers "Start small" after a low check-in
   window.dispatchEvent(new Event(CHECKIN_EVENT));
 }
 

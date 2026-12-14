@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { isPreviewUser } from "./lib/preview";
 import Navbar from "./components/ui/Navbar";
 import SyncStatus, { LoadGate, GuestNote } from "./components/ui/SyncStatus";
 import {
@@ -67,7 +68,10 @@ const Home = lazy(() => import("./pages/Home"));
 const Hub = lazy(() => import("./pages/Hub"));
 const Projects = lazy(() => import("./pages/Projects"));
 const BrainDump = lazy(() => import("./pages/BrainDump"));
+const StartSmall = lazy(() => import("./pages/StartSmall"));
 const Start = lazy(() => import("./pages/Start"));
+const StartV2 = lazy(() => import("./pages/StartV2"));
+const Unstuck = lazy(() => import("./pages/Unstuck"));
 const Bingo = lazy(() => import("./pages/Bingo"));
 const Wheel = lazy(() => import("./pages/Wheel"));
 const Play = lazy(() => import("./pages/Play"));
@@ -366,6 +370,9 @@ function AppInner() {
       {page}
     </LoadGate>
   );
+  // preview-only pages: wait for auth, then send everyone else home
+  const previewGate = (page) =>
+    !authReady ? null : isPreviewUser(user) ? gate(page) : <Navigate to="/" replace />;
 
   return (
     <BrowserRouter>
@@ -418,17 +425,36 @@ function AppInner() {
         <Route
           path="/braindump"
           element={gate(
-            <BrainDump
-              tasks={tasks}
-              setTasks={setTasks}
-              projects={projects}
-              setProjects={setProjects}
-            />,
+            <BrainDump setTasks={setTasks} />,
           )}
         />
         <Route
           path="/start"
           element={gate(<Start tasks={tasks} setTasks={setTasks} />)}
+        />
+        <Route
+          path="/start-v2"
+          element={previewGate(
+            <StartV2
+              tasks={tasks}
+              setTasks={setTasks}
+              setProgress={setProgress}
+            />,
+          )}
+        />
+        <Route
+          path="/start-small"
+          element={gate(
+            <StartSmall
+              tasks={tasks}
+              setTasks={setTasks}
+              setProgress={setProgress}
+            />,
+          )}
+        />
+        <Route
+          path="/unstuck"
+          element={previewGate(<Unstuck tasks={tasks} setTasks={setTasks} />)}
         />
         <Route
           path="/bingo"

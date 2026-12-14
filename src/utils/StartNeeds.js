@@ -82,7 +82,7 @@ export const START_NEEDS = [
     id: "full",
     emoji: "🧠",
     title: "Brain Dump",
-    desc: "Dump every thought, then sort what matters.",
+    desc: "Dump every thought, then pick 1–3 for today.",
     to: "/braindump",
   },
 ];
